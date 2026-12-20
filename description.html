@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>PAH 3D Cofactor Proximity Atlas UCSC Track Hub (GRCh38/hg38)</title>
+  <style>
+    body { font-family: system-ui, -apple-system, sans-serif; max-width: 900px; margin: 2rem auto; padding: 0 1.25rem; line-height: 1.6; color: #1a1a1a; }
+    h1, h2 { color: #00468B; }
+    .box { background: #FDF3E6; border: 1px solid #B8680F; border-radius: 6px; padding: 0.9rem 1.1rem; margin: 1rem 0; }
+    table { border-collapse: collapse; width: 100%; margin: 1rem 0; font-size: 0.94rem; }
+    th, td { border-bottom: 1px solid #d8dde4; padding: 0.5rem 0.6rem; text-align: left; }
+    th { border-top: 2px solid #1a1a1a; border-bottom: 1.5px solid #1a1a1a; }
+  </style>
+</head>
+<body>
+  <h1>Human <em>PAH</em> 3D Cofactor Proximity &amp; Sepiapterin Benchmark Track Hub (GRCh38/hg38)</h1>
+  <p><strong>Reference:</strong> <em>PAH</em> (<code>ENSG00000171759</code>, MANE Select <code>NM_000277.3</code> / <code>ENST00000553106.6</code>, <code>NP_000268.1</code>, UniProt <code>P00439</code>, <code>chr12:102,836,889-102,958,410</code>, minus strand, 13 exons, 452 residues).</p>
+  <p><strong>Interactive Web Portal:</strong> <a href="https://drscirak-cloud.github.io/pah-ucsc-trackhub-2026/">https://drscirak-cloud.github.io/pah-ucsc-trackhub-2026/</a></p>
+  <div class="box">
+    <strong>Academic &amp; Non-Commercial Use Only (CC BY-NC-SA 4.0):</strong> Free for academic research, university clinics, and non-commercial education. Any commercial use by companies or integration into commercial software/apps requires a prior written license from Ulm University Medical Center (<code>sebahattin.cirak@uniklinik-ulm.de</code>). Research resource only; not a certified medical device.
+  </div>
+  <h2>Tracks Included</h2>
+  <table>
+    <thead><tr><th>Track</th><th>Format</th><th>Content</th></tr></thead>
+    <tbody>
+      <tr><td>PAH Zones &amp; Domains</td><td>bigBed 9</td><td>Functional domains, active-site landmarks (Fe(II) triad, Glu286, Phe254, Leu249, Arg408), and 3-Zone classification across all 452 codons.</td></tr>
+      <tr><td>COS-7 Sepiapterin (57)</td><td>bigBed 9</td><td>Published COS-7 single-variant sepiapterin assays (green responders &ge; +2.0 pp; crimson proximal &le; 12 &Aring; non-responders; slate distal non-responders).</td></tr>
+      <tr><td>Clinical BH4 &amp; Sep</td><td>bigBed 9</td><td>16 clinical BH4 alleles (2,881 carriers; Himmelreich &amp; Blau, JIMD 2026) and missense alleles from 15 sepiapterin-treated patients (Lubout 2026; Pinto 2026).</td></tr>
+      <tr><td>3D BH4 Proximity</td><td>bigWig</td><td>Smooth proximity score <code>1 / (1 + d_Ligand / 12 &Aring;)</code> on PDB 6HYC BIOMOLECULE 1 tetramer (Thr22-Lys450).</td></tr>
+      <tr><td>BH4 Distance (A)</td><td>bigWig</td><td>Four-chain mean shortest heavy-atom distance <code>d_Ligand</code> (&Aring;) to 17-atom bound BH4.</td></tr>
+      <tr><td>Core Packing (8A)</td><td>bigWig</td><td>Intra-subunit heavy-atom packing density within 8 &Aring; (buried core metric).</td></tr>
+    </tbody>
+  </table>
+  <h2>Contact &amp; Citation</h2>
+  <p>Prof. Dr. med. Sebahattin Cirak, Division of Neuropediatrics, Metabolic Medicine, and Social Pediatric Center (SPZ), Ulm University Medical Center, Ulm, Germany (<code>sebahattin.cirak@uniklinik-ulm.de</code>).</p>
+</body>
+</html>

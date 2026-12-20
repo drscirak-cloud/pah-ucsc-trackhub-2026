@@ -1,0 +1,67 @@
+track PAH_Domains_and_3Zone_Architecture
+bigDataUrl PAH_Domains_and_3Zone_Architecture_GRCh38.bb
+shortLabel PAH Zones & Domains
+longLabel PAH Domains, Active-Site Landmarks & Three-Zone Structural Atlas (Crimson <=8A IA, Orange 8-12A IB, Navy ACT IIA, Teal Interface IIB, Slate IIC, Dark Amber Core/Hinge III)
+type bigBed 9
+itemRgb on
+visibility pack
+priority 1
+html PAH_TrackHub_Doc
+
+track PAH_COS7_Sepiapterin_Benchmark
+bigDataUrl PAH_COS7_Sepiapterin_Benchmark_GRCh38.bb
+shortLabel COS-7 Sepiapterin (57)
+longLabel Published COS-7 Single-Variant Sepiapterin Benchmark (57 Unique Missense; Green Responder >= +2 pp, Crimson Proximal <=12A Non-Responder, Slate Distal Non-Responder)
+type bigBed 9
+itemRgb on
+visibility pack
+priority 2
+html PAH_TrackHub_Doc
+
+track PAH_Clinical_BH4_and_Sepiapterin
+bigDataUrl PAH_Clinical_BH4_and_Sepiapterin_Alleles_GRCh38.bb
+shortLabel Clinical BH4 & Sep
+longLabel Clinical BH4 Response Rates (16 Alleles, 2,881 Carriers; Himmelreich & Blau 2026) and Published Sepiapterin Case-Series Missense Alleles (Lubout 2026; Pinto 2026)
+type bigBed 9
+itemRgb on
+visibility pack
+priority 3
+html PAH_TrackHub_Doc
+
+track PAH_Cofactor_Proximity_Score
+bigDataUrl PAH_Cofactor_Proximity_Score_GRCh38.bw
+shortLabel 3D BH4 Proximity
+longLabel Structural Proximity to 17-Atom Bound BH4 (1 / (1 + d_Ligand / 12 A), 0.0-1.0) on PDB 6HYC BIOMOLECULE 1 Full-Length Tetramer (Thr22-Lys450)
+type bigWig 0.0 1.0
+color 188,60,41
+visibility full
+autoScale off
+viewLimits 0.0:1.0
+maxHeightPixels 100:48:16
+priority 4
+html PAH_TrackHub_Doc
+
+track PAH_Cofactor_Distance_A
+bigDataUrl PAH_Cofactor_Distance_A_GRCh38.bw
+shortLabel BH4 Distance (A)
+longLabel Four-Chain Mean Shortest Heavy-Atom Distance d_Ligand (Angstroms) to 17-Atom Bound BH4 across Human PAH Coding Exons (NM_000277.3)
+type bigWig 0.0 55.0
+color 0,70,139
+visibility full
+autoScale off
+viewLimits 0.0:55.0
+maxHeightPixels 100:48:16
+priority 5
+html PAH_TrackHub_Doc
+
+track PAH_Packing_Density_8A
+bigDataUrl PAH_Packing_Density_8A_GRCh38.bw
+shortLabel Core Packing (8A)
+longLabel Intra-Subunit Heavy-Atom Packing Density within 8 A (Buried Core Collapse Metric, PDB 6HYC BIOMOLECULE 1)
+type bigWig 0.0 170.0
+color 13,148,136
+visibility full
+autoScale on
+maxHeightPixels 100:44:16
+priority 6
+html PAH_TrackHub_Doc

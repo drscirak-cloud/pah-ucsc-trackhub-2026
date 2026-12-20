@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://drscirak-cloud.github.io/pah-ucsc-trackhub-2026/sitemap.xml

@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Patient &amp; Clinician Guide | PAH 3D Variant Atlas</title>
+  <link rel="stylesheet" href="webapp/styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <div class="brand">
+        <span class="badge-pill">Plain-Language Guide &middot; Patients, Families &amp; Metabolic Clinicians</span>
+        <h1>Understanding the <em>PAH</em> 3D Variant Atlas</h1>
+        <p class="subtitle">Clear explanations of phenylketonuria (PKU), BH<sub>4</sub>, sepiapterin, laboratory cell tests, and how to read a variant entry.</p>
+      </div>
+      <div class="header-actions">
+        <a class="btn btn-primary" href="index.html">&larr; Back to Variant Atlas</a>
+        <a class="btn" href="biochemist-geneticist-guide.html">Biochemist &amp; Geneticist Guide</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="container prose-page">
+    <div class="notice-stack">
+      <div class="disclaimer-banner" role="note">
+        <strong>Medical &amp; Research Notice:</strong> This guide is provided for education and academic research only. It is not a certified medical device and cannot predict whether an individual patient will respond to sepiapterin or sapropterin. Never change PKU diet or medication without consulting your metabolic physician.
+      </div>
+      <div class="license-banner" role="note">
+        <strong>Academic &amp; Non-Commercial Use Only (CC BY-NC-SA 4.0):</strong> Commercial use by companies or incorporation into commercial apps requires prior written permission from Ulm University Medical Center (<code>sebahattin.cirak@uniklinik-ulm.de</code>).
+      </div>
+    </div>
+
+    <article class="prose-card">
+      <h2>1. What is PAH and how does sepiapterin work?</h2>
+      <p>Phenylalanine hydroxylase (PAH) is a liver enzyme that converts the amino acid phenylalanine (Phe) from food into tyrosine. In phenylketonuria (PKU), genetic changes (variants) in both copies of the <em>PAH</em> gene reduce how well this enzyme folds or works, causing Phe to build up in the blood.</p>
+      <p>PAH works as a four-part assembly (a tetramer) and requires a helper molecule called tetrahydrobiopterin (BH<sub>4</sub>) together with an iron atom at its center. Oral <strong>sepiapterin</strong> is a natural precursor of BH<sub>4</sub>. Inside cells, sepiapterin is converted to BH<sub>4</sub> more efficiently than oral sapropterin, raising intracellular BH<sub>4</sub> levels and helping unstable PAH variants fold and stay active (pharmacological chaperone action).</p>
+    </article>
+
+    <article class="prose-card">
+      <h2>2. What do the structural zones in this atlas mean?</h2>
+      <p>Every amino-acid position in the PAH enzyme has a specific three-dimensional distance to the BH<sub>4</sub> cofactor pocket. In our study of all 8,569 theoretical <em>PAH</em> missense variants, we grouped variants into plain-language structural regions:</p>
+      <ul>
+        <li><strong>Inner &amp; Proximal Cofactor Pocket (Zones IA &amp; IB, within 12 &Aring; of BH<sub>4</sub>):</strong> These changes sit right next to where BH<sub>4</sub> and iron bind. In published laboratory cell assays (COS-7 cells), none of the 18 tested variants in this zone gained measurable activity (0/18). <strong>Important:</strong> This does <em>not</em> mean patients cannot respond in real life. Several treated patients carrying variants in this zone (such as <code>p.Leu348Val</code>) still achieved meaningful blood Phe reductions on sepiapterin.</li>
+        <li><strong>Outer Regulatory Domain &amp; Subunit Interface (Zones IIA &amp; IIB, more than 12 &Aring; from BH<sub>4</sub>):</strong> These changes sit on the regulatory switch (ACT domain) or where the four enzyme subunits connect. Variants here frequently show clear activity gains in cell tests (such as <code>p.Ile65Thr</code>, <code>p.Leu48Ser</code>, <code>p.Val388Met</code>, and <code>p.Glu390Gly</code>).</li>
+        <li><strong>Outer Scaffold or Flexible Ends (Zone IIC):</strong> Located away from the active site on the outer surface or flexible protein tails; laboratory responses vary by specific variant.</li>
+        <li><strong>Deep Structural Core or Arg408 Hinge (Zone III):</strong> Predicted to severely destabilize the enzyme fold (for example <code>p.Arg408Trp</code>). Single-variant cell assays rarely show rescue, so clinical response depends primarily on the second <em>PAH</em> allele.</li>
+      </ul>
+    </article>
+
+    <article class="prose-card">
+      <h2>3. Why can a patient respond clinically even when a cell test is negative?</h2>
+      <p>This is the single most important clinical message of our study. Standard COS-7 laboratory assays incubate cells with sepiapterin for 48 hours, break the cells open, and then measure enzyme activity after adding the <strong>same fixed high concentration of BH<sub>4</sub> (75 &mu;M)</strong> to both treated and untreated samples.</p>
+      <p>Because the test adds identical excess BH<sub>4</sub> at the moment of measurement, it erases any boost in natural intracellular BH<sub>4</sub> levels produced by sepiapterin. In a living patient's liver, higher intracellular BH<sub>4</sub> can still saturate and activate variants with reduced cofactor affinity, even when the cell-lysate assay shows zero gain. For example, across 15 published sepiapterin-treated patients, five of six patients carrying only proximal-pocket or buried-core missense alleles (including both patients carrying <code>p.Leu348Val</code>) still improved clinically.</p>
+      <p><strong>Clinical takeaway:</strong> A negative single-variant COS-7 laboratory result should never be used on its own to deny a supervised clinical trial of sepiapterin.</p>
+    </article>
+
+    <article class="prose-card">
+      <h2>4. Why do both copies of the <em>PAH</em> gene matter?</h2>
+      <p>Most people with PKU inherit two different <em>PAH</em> variants (compound heterozygosity), one from each parent. Because the PAH enzyme is assembled from four protein subunits, both copies contribute to overall liver activity. Often, the milder allele drives most of the clinical response, although in some combinations (such as <code>p.Leu48Ser</code> paired with <code>p.Arg408Trp</code>) a severely destabilizing subunit can partially pull down the partner subunit.</p>
+    </article>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div><strong>PAH 3D Variant Atlas</strong> &middot; Prof. Dr. med. Sebahattin Cirak, Ulm University Medical Center, Ulm, Germany.</div>
+      <div>Academic &amp; Non-Commercial Use Only (<a href="LICENSE">CC BY-NC-SA 4.0</a>) &middot; No commercial app or corporate use without written license.</div>
+    </div>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,23 @@
+cff-version: 1.2.0
+title: "PAH 3D Cofactor Proximity Atlas & UCSC Track Hub (GRCh38/hg38)"
+message: "If you use this academic research atlas or UCSC Track Hub, please cite the accompanying study. Academic and non-commercial use only (CC BY-NC-SA 4.0)."
+type: dataset
+authors:
+  - family-names: Cirak
+    given-names: Sebahattin
+    orcid: "https://orcid.org/0009-0001-1011-2618"
+    affiliation: "Division of Neuropediatrics, Metabolic Medicine, and Social Pediatric Center (SPZ), Department of Pediatrics and Adolescent Medicine, Ulm University Medical Center, Ulm, Germany; German Center for Child and Adolescent Health (DZKJ), partner site Ulm"
+url: "https://drscirak-cloud.github.io/pah-ucsc-trackhub-2026/"
+repository-code: "https://github.com/drscirak-cloud/pah-ucsc-trackhub-2026"
+license: CC-BY-NC-SA-4.0
+version: "1.0.0"
+date-released: "2026-12-20"
+keywords:
+  - phenylketonuria
+  - PAH
+  - sepiapterin
+  - tetrahydrobiopterin
+  - pharmacological chaperone
+  - UCSC Track Hub
+  - GRCh38
+  - variant atlas

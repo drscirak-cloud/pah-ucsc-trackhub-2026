@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Biochemist &amp; Geneticist Technical Guide | PAH 3D Variant Atlas</title>
+  <link rel="stylesheet" href="webapp/styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <div class="brand">
+        <span class="badge-pill">Technical Documentation &middot; Clinical Biochemists, Geneticists &amp; Structural Biologists</span>
+        <h1>Biophysical Methodology, Benchmarks &amp; UCSC Track Specifications</h1>
+        <p class="subtitle">Reference transcript <code>NM_000277.3</code> / <code>ENST00000553106.6</code> / <code>NP_000268.1</code> / <code>UniProt P00439</code> (GRCh38 chr12 minus strand, 452 aa).</p>
+      </div>
+      <div class="header-actions">
+        <a class="btn btn-primary" href="index.html">&larr; Back to Variant Atlas</a>
+        <a class="btn" href="patient-clinician-guide.html">Patient &amp; Clinician Guide</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="container prose-page">
+    <div class="notice-stack">
+      <div class="license-banner" role="note">
+        <strong>Academic &amp; Non-Commercial Research License (CC BY-NC-SA 4.0):</strong> Free for academic research, university metabolic laboratories, and non-commercial education. Any commercial incorporation (diagnostic software, corporate apps, commercial AI training, proprietary databases) is prohibited without prior written license from Ulm University Medical Center (<code>sebahattin.cirak@uniklinik-ulm.de</code>).
+      </div>
+    </div>
+
+    <article class="prose-card">
+      <h2>1. Full-Length Biological Tetramer Architecture &amp; Three-Zone Classification</h2>
+      <p>Structural coordinates derive from the biological full-length human PAH tetramer (<code>PDB 6HYC REMARK 350 BIOMOLECULE 1</code>, residues Thr22-Lys450 across chains A-D, 1,716 modeled residues) with catalytic loop 137-142 grafted from <code>PDB 1J8U</code>. All 8,569 theoretical missense substitutions across residues 2-452 (excluding 19 Met1 start-loss entries; 8,588 total rows in <code>Supplementary Dataset S1</code>) are mapped as follows:</p>
+      <ul>
+        <li><strong>8,151 structurally mapped substitutions:</strong> 8,037 crystal-resolved in 6HYC and 114 on the grafted Tyr138 loop (137-142).</li>
+        <li><strong>418 sequence-only terminal substitutions:</strong> N-terminal residues 2-21 and C-terminal residues 451-452 (undefined <code>d_Ligand</code>).</li>
+        <li><strong>Primary continuous metric (<code>d_Ligand</code>):</strong> Four-chain mean shortest heavy-atom distance to all 17 heavy atoms of bound canonical N3-H (6<em>R</em>)-BH<sub>4</sub>. Sensitivity checks using the 10-atom pterin ring (0/14 vs. 16/42, <em>P</em> = 0.0054) and deposited 6HYC BH<sub>4</sub> coordinates (0/17 vs. 16/39, <em>P</em> = 0.0011) preserve the separation.</li>
+        <li><strong>Deterministic Six-Subzone Hierarchy:</strong> Zone IA (<code>d_Ligand &le; 8.0 &Aring;</code>, n = 988); Zone IB (<code>8.0 &lt; d_Ligand &le; 12.0 &Aring;</code> or <code>d_Fe &le; 10.0 &Aring;</code>, n = 1,159); Zone III (buried core with intra-subunit 8 &Aring; packing &ge; 110 heavy atoms and Grantham &ge; 95 or |&Delta;Vol| &ge; 50 &Aring;<sup>3</sup>, proline substitution, or Arg408 hinge, n = 1,528); Zone IIA (ACT regulatory domain 34-110, n = 1,463); Zone IIB (dimer/tetramer interface &le; 6.0 &Aring; or residue &ge; 385, n = 1,596); Zone IIC (distal scaffold/tail, n = 1,835).</li>
+      </ul>
+    </article>
+
+    <article class="prose-card">
+      <h2>2. Cellular, BIOPKU APV &amp; Clinical Benchmarks</h2>
+      <ul>
+        <li><strong>COS-7 Single-Variant Separation (Mendeley n = 56 resolved; FDA Table 56 n = 57 resolved):</strong> Within 12.0 &Aring; of BH<sub>4</sub>, 0/18 variants reached &ge; +2.0 percentage points (pp) at 20 &mu;M sepiapterin versus 16/38 distal variants (two-sided Fisher <em>P</em> = 0.00095; exact 52-split dynamic-programming multiplicity-adjusted <em>P</em> = 0.0077; unique residues 0/17 vs. 15/36, <em>P</em> = 0.0010). Leave-one-out Fisher <em>P</em> remained &le; 0.0010 across all 56 variants.</li>
+        <li><strong>Incremental Predictive Value &amp; AUROC Comparison (n = 47 APV-matched):</strong> Continuous <code>d_Ligand</code> added predictive information beyond zero-floored natural-log untreated baseline activity (likelihood-ratio &chi;<sup>2</sup> = 11.79, <em>P</em> = 0.00059) and outperformed BIOPKU APV (AUROC 0.838 vs. 0.588, paired bootstrap <em>P</em> = 0.0046). On the absolute &ge; +2.0 pp cutoff, differences versus untreated baseline (0.723, <em>P</em> = 0.23) and a post hoc 1D sequence rule (residues 34-110 or &ge; 385; 0.830, <em>P</em> = 0.85) were not significant. On the scale-invariant &ge; 2.0-fold endpoint (&ge; 1% WT baseline floor), <code>d_Ligand</code> outperformed APV and baseline and led 1D numerically (0.815 vs. 0.715 Mendeley; 0.919 vs. 0.826 APV-matched).</li>
+        <li><strong>Clinical BH<sub>4</sub> Bridge (Himmelreich &amp; Blau, <em>JIMD</em> 2026; 16 common alleles, 2,881 carriers):</strong> For clinical BH<sub>4</sub> response &ge; 50%, BIOPKU APV reached AUROC 1.000 (&rho; = 0.944), <code>d_Ligand</code> retained 0.859 (&rho; = 0.617, <em>P</em> = 0.011), whereas single-point COS-7 &Delta;20 &mu;M showed weak clinical agreement (AUROC 0.578, &rho; = 0.074).</li>
+        <li><strong>Fixed-75-&mu;M BH<sub>4</sub> Assay Architecture:</strong> Because treated and untreated COS-7 lysates are both assayed at a fixed 75 &mu;M exogenous BH<sub>4</sub> and 1 mM L-Phe, any elevation of intracellular BH<sub>4</sub> produced during 48 h sepiapterin pretreatment is erased at assay time regardless of variant <em>K</em><sub>m</sub>(BH<sub>4</sub>). This explains why clinical responders in Zones IA/IB (including both <code>p.Leu348Val</code> patients and <code>p.Ile306Val</code> / <code>p.Arg241His</code> in activity-profile studies) test negative in fixed-cofactor lysates.</li>
+        <li><strong>Co-expression &amp; Clinical Case Series:</strong> Across 15 co-expressed genotypes, observed 20 &mu;M activity tracked additive estimates (<em>r</em> = 0.877) with apparent negative complementation in <code>p.[Leu48Ser];[Arg408Trp]</code> (&minus;4.47 pp below additivity). Across 15 published sepiapterin patients (Lubout 2026; Pinto 2026), 5/6 patients with proximal or core-only missense alleles improved clinically.</li>
+      </ul>
+    </article>
+
+    <article class="prose-card">
+      <h2>3. Quantum Chemistry &amp; 54-Run Explicit-Solvent Tetramer Controls</h2>
+      <p>B3LYP-D3(BJ)/def2-TZVP PCM calculations showed higher aqueous polarity for unreduced (<em>S</em>)-sepiapterin than (6<em>R</em>)-BH<sub>4</sub> (13.35 vs. 7.16 Debye). Across 54 explicit-solvent tetramer trajectories (1,217 ns, 24,340 frames, 44,683,840 stereochemical checks with 0 inversions), sepiapterin increased combined direct or single-water-bridged Glu286 contact (+8.2 percentage points overall, <em>P</em> = 0.0054, primarily in chains A/C), whereas BH<sub>4</sub> anchored more tightly at Leu249. Crucially, 12 balanced [AA+BB] and reciprocal [BA+BA] swap controls demonstrated that crystallographic chain assignment (B/D vs. A/C) dominated direct Glu286 contacts over allele identity (+54.7 vs. signed +2.3 pp; mean absolute allelic contrast 20.0 pp), establishing a mandatory control for future heterotetrameric PAH simulations.</p>
+    </article>
+
+    <article class="prose-card">
+      <h2>4. UCSC Genome Browser Track Hub Coordinates (GRCh38/hg38)</h2>
+      <p>All 13 coding exons of <code>NM_000277.3</code> / <code>ENST00000553106.6</code> (1,359 bp CDS = 452 codons + stop on <code>chr12</code> minus strand, <code>chr12:102,839,175-102,917,130</code>) are compiled into read-back-verified <code>bigBed 9</code> and <code>bigWig</code> binaries hosted directly via GitHub Pages (<code>hub.txt</code>). Track hub URL: <code>https://drscirak-cloud.github.io/pah-ucsc-trackhub-2026/hub.txt</code>.</p>
+    </article>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div><strong>PAH 3D Variant Atlas</strong> &middot; Prof. Dr. med. Sebahattin Cirak, Ulm University Medical Center, Ulm, Germany.</div>
+      <div>Academic &amp; Non-Commercial Use Only (<a href="LICENSE">CC BY-NC-SA 4.0</a>) &middot; Commercial licensing: <code>sebahattin.cirak@uniklinik-ulm.de</code>.</div>
+    </div>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,496 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>PAH 3D Cofactor Proximity Atlas &amp; Sepiapterin Benchmark Portal (GRCh38)</title>
+  <meta name="description" content="Interactive GRCh38/hg38 structural atlas of all 8,569 human PAH missense variants (NM_000277.3 / P00439) with dual views for Patients &amp; Clinicians and Biochemists &amp; Geneticists, 3D tetramer viewer, and UCSC Genome Browser Track Hub. Academic &amp; Non-Commercial Use Only (CC BY-NC-SA 4.0).">
+  <meta name="author" content="Prof. Dr. med. Sebahattin Cirak">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://drscirak-cloud.github.io/pah-ucsc-trackhub-2026/">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%2300468B'/%3E%3Ctext x='16' y='21' text-anchor='middle' font-family='sans-serif' font-size='13' font-weight='700' fill='%23fff'%3EPAH%3C/text%3E%3C/svg%3E">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Dataset",
+    "name": "Human PAH 8,569-Variant 3D Cofactor Proximity Atlas & UCSC Track Hub (GRCh38/hg38)",
+    "description": "Academic non-commercial structural lookup atlas of all 8,569 human PAH missense substitutions (NM_000277.3 / NP_000268.1 / UniProt P00439) mapped onto PDB 6HYC BIOMOLECULE 1, benchmarked against COS-7 sepiapterin assays, BIOPKU APV, 16 clinical BH4 alleles (2,881 carriers), and 15 sepiapterin-treated patients.",
+    "url": "https://drscirak-cloud.github.io/pah-ucsc-trackhub-2026/",
+    "license": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+    "isAccessibleForFree": true,
+    "creator": {
+      "@type": "Person",
+      "name": "Sebahattin Cirak",
+      "sameAs": "https://orcid.org/0009-0001-1011-2618",
+      "affiliation": "Ulm University Medical Center, Ulm, Germany; German Center for Child and Adolescent Health (DZKJ), partner site Ulm"
+    }
+  }
+  </script>
+  <link rel="stylesheet" href="webapp/styles.css">
+  <script src="https://3dmol.org/build/3Dmol-min.js" defer></script>
+  <script src="webapp/app.js" defer></script>
+</head>
+<body data-view-mode="patient">
+  <header class="site-header">
+    <div class="container header-inner">
+      <div class="brand">
+        <div>
+          <span class="badge-pill">GRCh38 / hg38 &middot; NM_000277.3 &middot; NP_000268.1 &middot; UniProt P00439</span>
+          <span class="badge-pill badge-nc">Academic &amp; Non-Commercial Only (CC BY-NC-SA 4.0)</span>
+        </div>
+        <h1><em>PAH</em> 3D Cofactor Proximity &amp; Sepiapterin Variant Atlas</h1>
+        <p class="subtitle">
+          Interactive structural lookup for all 8,569 human phenylalanine hydroxylase (<em>PAH</em>) missense variants, cellular and clinical benchmarks, 3D tetramer explorer, and GRCh38 UCSC Track Hub.
+          Prof. Dr. med. Sebahattin Cirak (Ulm University Medical Center &amp; DZKJ partner site Ulm).
+        </p>
+      </div>
+      <div class="header-actions">
+        <a class="btn btn-primary" href="patient-clinician-guide.html">Patient &amp; Clinician Guide</a>
+        <a class="btn" href="biochemist-geneticist-guide.html">Biochemist &amp; Geneticist Guide</a>
+        <a class="btn" target="_blank" rel="noopener" href="https://genome.ucsc.edu/cgi-bin/hgTracks?db=hg38&amp;hubUrl=https://drscirak-cloud.github.io/pah-ucsc-trackhub-2026/hub.txt&amp;position=chr12:102836500-102918500">
+          Open in UCSC Browser
+        </a>
+        <a class="btn" href="webapp/data/PAH_All8588_Theoretical_Missense_3Zone_Atlas.csv" download>
+          Download Dataset S1 (CSV)
+        </a>
+        <button type="button" id="theme-toggle" class="btn btn-ghost" aria-label="Switch color theme">Theme: Auto</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="notice-stack">
+      <div class="disclaimer-banner" role="note" aria-label="Research and clinical disclaimer">
+        <strong>Research &amp; Educational Resource Only (Not a Certified Medical Device):</strong>
+        This portal supports academic research and scientific understanding of <em>PAH</em> variants in phenylketonuria (PKU). It is not an EU IVDR/MDR or US FDA certified medical device. <strong>A negative cellular laboratory test does not exclude clinical benefit from sepiapterin or BH<sub>4</sub>.</strong> Always discuss genetic results and treatment decisions with a metabolic physician.
+      </div>
+      <div class="license-banner" role="note" aria-label="Academic non-commercial license notice">
+        <strong>Academic &amp; Non-Commercial License (CC BY-NC-SA 4.0):</strong>
+        Free for academic research, university metabolic clinics, teaching, and patient information with citation. <strong>Commercial use is strictly prohibited without prior written license</strong>, including use by pharmaceutical, diagnostic, or software companies or embedding this atlas, classifications, or UCSC tracks in commercial apps, clinical software, proprietary databases, or commercial AI training (<a href="LICENSE">Full License</a> &middot; Contact: <code>sebahattin.cirak@uniklinik-ulm.de</code>).
+      </div>
+    </div>
+
+    <!-- DUAL-AUDIENCE MODE BAR -->
+    <div class="audience-bar" aria-label="Select portal view mode">
+      <div class="mode-group">
+        <span class="mode-label">Portal View:</span>
+        <div class="mode-switch" role="group" aria-label="Switch between Patients and Clinicians view or Biochemists and Geneticists view">
+          <button type="button" id="mode-patient" class="mode-btn" aria-pressed="true">Patients &amp; Clinicians (Simple)</button>
+          <button type="button" id="mode-expert" class="mode-btn" aria-pressed="false">Biochemists &amp; Geneticists (Full Data)</button>
+        </div>
+        <p class="mode-desc patient-only">Plain-language variant lookup, enzyme location, and clear clinical interpretation.</p>
+        <p class="mode-desc expert-only">Full 24-column biophysics, GRCh38 coordinates, statistical benchmarks, QM/MD chain controls, and CSV export.</p>
+      </div>
+      <div class="guide-links-row">
+        <a class="chip patient-only" href="patient-clinician-guide.html">New here? Patient &amp; Clinician Guide &rarr;</a>
+        <a class="chip expert-only" href="biochemist-geneticist-guide.html">Methods, Rules &amp; Saturation Analysis &rarr;</a>
+        <a class="chip" href="#license-section" id="jump-license">License &amp; Citation</a>
+      </div>
+    </div>
+
+    <!-- KPI SUMMARY CARDS -->
+    <section class="kpi-grid" aria-label="Key study metrics">
+      <article class="kpi-card">
+        <span class="kpi-label">Complete PAH Missense Atlas</span>
+        <strong class="kpi-value">8,569 variants</strong>
+        <span class="kpi-note patient-only">Every possible single amino-acid change across the PAH enzyme (plus 19 start-codon changes), searchable in plain language.</span>
+        <span class="kpi-note expert-only">8,151 mapped on PDB 6HYC BIOMOLECULE 1 (8,037 crystal + 114 loop 137-142) &amp; 418 sequence-only terminal; 8,588 total rows in Dataset S1.</span>
+      </article>
+      <article class="kpi-card">
+        <span class="kpi-label">Cofactor Pocket Boundary (12 &Aring;)</span>
+        <strong class="kpi-value">0/18 vs. 16/38</strong>
+        <span class="kpi-note patient-only">No variant within 12 &Aring; of the BH<sub>4</sub> cofactor responded in standard cell assays, compared with 16 of 38 variants located further away.</span>
+        <span class="kpi-note expert-only">COS-7 &ge; +2.0 pp at 20 &mu;M sepiapterin: Fisher P = 0.00095; exact 52-split DP adjusted P = 0.0077; AUROC 0.838 vs. APV 0.588 (P = 0.0046).</span>
+      </article>
+      <article class="kpi-card">
+        <span class="kpi-label">Clinical vs. Cell Assay Gap</span>
+        <strong class="kpi-value">5/6 improved</strong>
+        <span class="kpi-note patient-only">Five of six treated patients carrying inner-pocket or buried-core variants (including both p.Leu348Val carriers) still improved on sepiapterin.</span>
+        <span class="kpi-note expert-only">16 clinical BH<sub>4</sub> alleles (2,881 carriers): APV AUROC 1.000, d<sub>lig</sub> 0.859, single-point COS-7 0.578; fixed 75 &mu;M BH<sub>4</sub> lysates mask intracellular gains.</span>
+      </article>
+      <article class="kpi-card">
+        <span class="kpi-label">Tetramer Controls &amp; UCSC Hub</span>
+        <strong class="kpi-value">54 runs &middot; 6 tracks</strong>
+        <span class="kpi-note patient-only">Interactive 3D view of the four-part PAH enzyme and direct connection to the UCSC Genome Browser on chromosome 12.</span>
+        <span class="kpi-note expert-only">Sepiapterin Glu286 contact +8.2 pp (P = 0.0054); balanced [AA+BB]/swapped [BA+BA] controls expose +54.7 vs. +2.3 pp chain bias; 6 GRCh38 bigBed/bigWig tracks.</span>
+      </article>
+    </section>
+
+    <!-- MAIN TABS -->
+    <div class="tabs-shell">
+      <div class="tablist" role="tablist" aria-label="PAH Portal Sections">
+        <button type="button" role="tab" id="tab-atlas" class="tab-btn" aria-selected="true" data-target="panel-atlas">
+          Variant Lookup (8,569)
+        </button>
+        <button type="button" role="tab" id="tab-benchmarks" class="tab-btn" aria-selected="false" data-target="panel-benchmarks">
+          <span class="patient-only">Published Lab &amp; Patient Data</span>
+          <span class="expert-only">Benchmarks, Scatter &amp; Clinical Series</span>
+        </button>
+        <button type="button" role="tab" id="tab-structure" class="tab-btn" aria-selected="false" data-target="panel-structure">
+          3D PAH Tetramer Viewer
+        </button>
+        <button type="button" role="tab" id="tab-ucsc" class="tab-btn" aria-selected="false" data-target="panel-ucsc">
+          UCSC Hub, Downloads &amp; License
+        </button>
+      </div>
+
+      <!-- TAB 1: VARIANT LOOKUP -->
+      <section role="tabpanel" id="panel-atlas" class="tab-panel active" aria-labelledby="tab-atlas">
+        <details class="quickstart-box" open>
+          <summary class="patient-only">Start Here: How Patients &amp; Clinicians Can Use This Lookup in 3 Simple Steps</summary>
+          <summary class="expert-only">Technical Quickstart: Deterministic 3-Zone Atlas &amp; Multi-Scale Benchmark Integration</summary>
+          <div class="quickstart-grid patient-only">
+            <div class="quickstart-step">
+              <strong>1. Enter a PAH Variant</strong>
+              Type a variant from a genetic report (for example <code>p.Arg261Gln</code>, <code>p.Leu348Val</code>, <code>p.Ile65Thr</code>, or short code <code>R261Q</code>) or click a common variant button below.
+            </div>
+            <div class="quickstart-step">
+              <strong>2. Read the Plain-Language Card</strong>
+              Click any row to see where the change sits in the 3D enzyme, what published cell assays showed, and whether clinical patient data exist.
+            </div>
+            <div class="quickstart-step">
+              <strong>3. Talk to Your Metabolic Team</strong>
+              A negative laboratory cell test never rules out clinical benefit from sepiapterin or BH<sub>4</sub>. Both copies of <em>PAH</em> matter.
+            </div>
+          </div>
+          <div class="quickstart-grid expert-only">
+            <div class="quickstart-step">
+              <strong>1. Query All 8,588 Substitutions</strong>
+              Filter by 3-letter/1-letter HGVS (<code>NP_000268.1</code>), exon (1-13), domain, structural zone (<code>IA-III</code>), COS-7 testing status, BIOPKU APV, or clinical BH<sub>4</sub> bridge.
+            </div>
+            <div class="quickstart-step">
+              <strong>2. Inspect Full 3D &amp; Physicochemical Metrics</strong>
+              Click any row for <code>d_Ligand</code>, <code>d_Fe</code>, <code>d_Glu286</code>, <code>d_Dimer</code>, <code>d_Tetramer</code>, 8 &Aring; packing, Grantham, &Delta;Vol/&Delta;Charge/&Delta;KD, GRCh38 codon coordinates, and 3D zoom.
+            </div>
+            <div class="quickstart-step">
+              <strong>3. Export or Open in UCSC Browser</strong>
+              Export any filtered view directly to CSV (non-commercial academic use only) or jump to the exact GRCh38 codon in the UCSC Track Hub.
+            </div>
+          </div>
+        </details>
+
+        <div class="controls-bar">
+          <label class="field field-grow">
+            <span>Search Variant, Protein Change, or Residue</span>
+            <input type="search" id="atlas-search" placeholder="e.g. p.Arg261Gln, p.Leu348Val, I65T, 408, Exon 7" autocomplete="off">
+          </label>
+          <label class="field">
+            <span>Structural Zone</span>
+            <select id="atlas-zone">
+              <option value="ALL">All Zones (8,569 missense + 19 Met1)</option>
+              <option value="Zone_IA">Zone IA: Inner Pocket (&le; 8 &Aring;, 988)</option>
+              <option value="Zone_IB">Zone IB: Proximal Shell (8-12 &Aring;, 1,159)</option>
+              <option value="Zone_IIA">Zone IIA: ACT Regulatory (1,463)</option>
+              <option value="Zone_IIB">Zone IIB: Interface / &ge;385 (1,596)</option>
+              <option value="Zone_IIC">Zone IIC: Distal Scaffold / Tail (1,835)</option>
+              <option value="Zone_III">Zone III: Core / Arg408 Hinge (1,528)</option>
+            </select>
+          </label>
+          <label class="field">
+            <span>Evidence Filter</span>
+            <select id="atlas-subset">
+              <option value="ALL">All substitutions (8,588)</option>
+              <option value="COS7">Tested in COS-7 assays (57)</option>
+              <option value="COS7_RESP">COS-7 Responders &ge; +2 pp (16)</option>
+              <option value="CLIN_BH4">Clinical BH4 16-Allele Bridge (16)</option>
+              <option value="CLIN_SEP">Published Sepiapterin Patient Series</option>
+              <option value="APV">Has BIOPKU APV (48)</option>
+            </select>
+          </label>
+          <label class="field expert-only">
+            <span>Domain</span>
+            <select id="atlas-domain">
+              <option value="ALL">All Domains (1-452)</option>
+              <option value="N-Autoregulatory Tail (1-33)">N-Autoregulatory Tail (1-33)</option>
+              <option value="ACT Regulatory Domain (34-110)">ACT Regulatory Domain (34-110)</option>
+              <option value="Regulatory-Catalytic Linker (111-142)">Regulatory-Catalytic Linker (111-142)</option>
+              <option value="Catalytic Core (143-400)">Catalytic Core (143-400)</option>
+              <option value="Tetramer Hinge Loop (401-410)">Tetramer Hinge Loop (401-410)</option>
+              <option value="Oligomerization Helix (411-452)">Oligomerization Helix (411-452)</option>
+            </select>
+          </label>
+          <label class="field">
+            <span>Rows</span>
+            <select id="atlas-limit">
+              <option value="50" selected>Top 50</option>
+              <option value="150">Top 150</option>
+              <option value="500">Top 500</option>
+            </select>
+          </label>
+        </div>
+
+        <div class="preset-row" aria-label="Common clinical PKU variants">
+          <span class="preset-label">Common PKU variants:</span>
+          <button type="button" class="chip" data-preset="p.Arg261Gln">p.Arg261Gln</button>
+          <button type="button" class="chip" data-preset="p.Leu348Val">p.Leu348Val</button>
+          <button type="button" class="chip" data-preset="p.Ile65Thr">p.Ile65Thr</button>
+          <button type="button" class="chip" data-preset="p.Arg408Trp">p.Arg408Trp</button>
+          <button type="button" class="chip" data-preset="p.Tyr414Cys">p.Tyr414Cys</button>
+          <button type="button" class="chip" data-preset="p.Leu48Ser">p.Leu48Ser</button>
+          <button type="button" class="chip" data-preset="p.Ile306Val">p.Ile306Val</button>
+          <button type="button" class="chip" data-preset="p.Ala403Val">p.Ala403Val</button>
+          <button type="button" class="chip" data-preset="p.Val388Met">p.Val388Met</button>
+          <button type="button" class="chip" data-preset="p.Glu390Gly">p.Glu390Gly</button>
+          <button type="button" class="chip" data-preset="">Reset</button>
+        </div>
+
+        <!-- SELECTED VARIANT DETAIL CARD -->
+        <div id="variant-detail" class="detail-card" hidden></div>
+
+        <div class="results-meta">
+          <span id="atlas-count">Loading 8,588 PAH variants...</span>
+          <div class="header-actions">
+            <button type="button" id="btn-export-csv" class="btn btn-sm expert-only">Export Filtered Rows (CSV)</button>
+          </div>
+        </div>
+
+        <div class="table-wrap">
+          <table class="data-table" id="atlas-table">
+            <thead>
+              <tr>
+                <th>Variant (HGVS)</th>
+                <th class="expert-only">Short</th>
+                <th class="expert-only">Exon / GRCh38</th>
+                <th>Enzyme Region</th>
+                <th>Structural Zone</th>
+                <th class="num">BH<sub>4</sub> Dist (&Aring;)</th>
+                <th class="num expert-only">Fe (&Aring;)</th>
+                <th class="num expert-only">Glu286 (&Aring;)</th>
+                <th class="num expert-only">Pack 8&Aring;</th>
+                <th class="num expert-only">Grantham</th>
+                <th>Lab &amp; Clinical Data</th>
+              </tr>
+            </thead>
+            <tbody id="atlas-tbody"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- TAB 2: BENCHMARKS & CLINICAL SERIES -->
+      <section role="tabpanel" id="panel-benchmarks" class="tab-panel" aria-labelledby="tab-benchmarks">
+        <div class="subtabs" role="tablist">
+          <button type="button" class="subtab-btn active" data-sub="sub-cos7">COS-7 Single Variants (57)</button>
+          <button type="button" class="subtab-btn" data-sub="sub-bh4">Clinical BH<sub>4</sub> Bridge (16 Alleles / 2,881 Carriers)</button>
+          <button type="button" class="subtab-btn" data-sub="sub-cases">Sepiapterin Patient Series (15 Patients)</button>
+          <button type="button" class="subtab-btn" data-sub="sub-coexpr">Co-Expressed Genotypes (15)</button>
+          <button type="button" class="subtab-btn expert-only" data-sub="sub-md">QM &amp; 54-Run MD Chain Controls</button>
+        </div>
+
+        <div id="sub-cos7" class="subpanel active">
+          <div class="card" style="margin-block-end:0.9rem;">
+            <h3>Cofactor Distance vs. Cellular Sepiapterin Activity Change (n = 56 Resolved COS-7 Variants)</h3>
+            <p class="patient-only">Each circle represents one published laboratory cell test. Variants to the left of the dashed 12 &Aring; line sit close to the BH<sub>4</sub> cofactor pocket and showed no measurable activity increase in fixed-cofactor cells (0/18). Click any circle to inspect that variant.</p>
+            <p class="expert-only">Four-chain mean heavy-atom distance <code>d_Ligand</code> (&Aring;) versus 20 &mu;M sepiapterin activity change (&Delta;20 &mu;M, pp; vertical dashed line at 12.0 &Aring; exploratory boundary: 0/18 vs. 16/38, Fisher <em>P</em> = 0.00095, exact 52-split DP adjusted <em>P</em> = 0.0077; AUROC 0.838 vs. APV 0.588, <em>P</em> = 0.0046). Click any point to open the variant card.</p>
+            <div class="scatter-wrap" id="cos7-scatter"></div>
+          </div>
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Variant</th>
+                  <th class="expert-only">cDNA (NM_000277.3)</th>
+                  <th>Zone</th>
+                  <th class="num">d<sub>lig</sub> (&Aring;)</th>
+                  <th class="num">0 &mu;M (%WT)</th>
+                  <th class="num">20 &mu;M (%WT)</th>
+                  <th class="num">&Delta;20 &mu;M (pp)</th>
+                  <th>COS-7 Status</th>
+                  <th class="num">BIOPKU APV</th>
+                  <th class="num">Clin BH<sub>4</sub> (%)</th>
+                </tr>
+              </thead>
+              <tbody id="cos7-tbody"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <div id="sub-bh4" class="subpanel">
+          <div class="card" style="margin-block-end:0.9rem;">
+            <h3>Clinical BH<sub>4</sub> Response Rates Across 16 Common <em>PAH</em> Alleles (2,881 Carriers)</h3>
+            <p class="patient-only">Published patient outcomes from Himmelreich &amp; Blau (<em>JIMD</em> 2026) show why single-point cell assays can miss clinically responsive variants such as <code>p.Ala403Val</code>, <code>p.Ala300Ser</code>, <code>p.Tyr414Cys</code>, and <code>p.Arg241His</code>.</p>
+            <p class="expert-only">External clinical BH<sub>4</sub> bridge (Himmelreich &amp; Blau, <em>JIMD</em> 2026;49:e70220, Table 4 &amp; Fig. 6): for &ge; 50% clinical response, BIOPKU APV achieved AUROC 1.000 (&rho; = 0.944, <em>P</em> = 4.3&times;10<sup>&minus;8</sup>), continuous <code>d_Ligand</code> retained 0.859 (&rho; = 0.617, <em>P</em> = 0.011), whereas single-point COS-7 &Delta;20 &mu;M showed weak clinical agreement (AUROC 0.578, &rho; = 0.074, <em>P</em> = 0.79).</p>
+          </div>
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Variant</th>
+                  <th class="expert-only">cDNA</th>
+                  <th>Zone</th>
+                  <th class="num">d<sub>lig</sub> (&Aring;)</th>
+                  <th class="num">BIOPKU APV</th>
+                  <th class="num">Carriers (n)</th>
+                  <th class="num">Clinical BH<sub>4</sub> Rate (%)</th>
+                  <th class="num">COS-7 &Delta;20 &mu;M (pp)</th>
+                  <th>COS-7 Call</th>
+                </tr>
+              </thead>
+              <tbody id="bh4-tbody"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <div id="sub-cases" class="subpanel">
+          <div class="card" style="margin-block-end:0.9rem;">
+            <h3>Published Sepiapterin-Treated PKU Patients (n = 15; Lubout et al. 2026 &amp; Pinto et al. 2026)</h3>
+            <p>Five of six patients carrying only proximal-pocket (Zone IA/IB) or buried-core/hinge (Zone III) missense alleles, including both <code>p.Leu348Val</code> carriers (<code>Lubout_P8</code> and <code>Pinto_P7</code>), still achieved meaningful clinical blood Phe reductions or dietary tolerance gains under oral sepiapterin.</p>
+          </div>
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Case ID</th>
+                  <th>Series</th>
+                  <th>Allele 1 (Zone / d<sub>lig</sub>)</th>
+                  <th>Allele 2 (Zone / d<sub>lig</sub>)</th>
+                  <th class="num">GPV</th>
+                  <th>Endpoint</th>
+                  <th>Baseline</th>
+                  <th>On Sepiapterin</th>
+                  <th class="expert-only">Clinical Notes</th>
+                </tr>
+              </thead>
+              <tbody id="cases-tbody"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <div id="sub-coexpr" class="subpanel">
+          <div class="card" style="margin-block-end:0.9rem;">
+            <h3>Co-Expressed Compound-Heterozygous PKU Genotypes in COS-7 Cells (n = 15)</h3>
+            <p>Observed 20 &mu;M sepiapterin activity tracked simple two-allele additive predictions (<em>r</em> = 0.877, <em>P</em> = 1.8&times;10<sup>&minus;5</sup>). Notable exception: <code>p.[Leu48Ser];[Arg408Trp]</code> scored &minus;4.47 pp below additivity (apparent negative interallelic complementation), whereas <code>p.[Arg408Trp];[Tyr414Cys]</code> exceeded additivity by +3.23 pp.</p>
+          </div>
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Genotype</th>
+                  <th>Partner Zone</th>
+                  <th class="num">Obs 0 &mu;M (%WT)</th>
+                  <th class="num">Obs 20 &mu;M (%WT)</th>
+                  <th class="num">Obs &Delta;20 (pp)</th>
+                  <th class="num">Additive Pred 20 &mu;M</th>
+                  <th class="num">Excess vs. Additive (pp)</th>
+                  <th>COS-7 Call</th>
+                </tr>
+              </thead>
+              <tbody id="coexpr-tbody"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <div id="sub-md" class="subpanel">
+          <div class="two-col">
+            <div class="card">
+              <h3>Quantum Chemistry (B3LYP-D3(BJ)/def2-TZVP PCM)</h3>
+              <p>Unreduced canonical N3-H (<em>S</em>)-sepiapterin carries an aqueous dipole moment of <strong>13.35 Debye</strong> versus <strong>7.16 Debye</strong> for (6<em>R</em>)-BH<sub>4</sub>, driven by its conjugated <code>N5=C6-C1'=O</code> carbonyl moiety.</p>
+              <p>Rigid-fragment electrostatic and dispersion benchmarks on Phe254 &pi;-stacking and Glu286 hydrogen bonding establish baseline gas-phase and implicit-solvent reference energies without confounding conformational drift.</p>
+            </div>
+            <div class="card">
+              <h3>54 Explicit-Solvent Tetramer Runs &amp; Chain-Bias Controls</h3>
+              <p>Across 54 full-length <code>Thr22-Lys450</code> tetramer trajectories (1,217 ns, 24,340 frames, 44,683,840 stereochemical checks with 0 chiral inversions), sepiapterin increased combined direct or single-water-bridged Glu286 contact by <strong>+8.2 pp overall (<em>P</em> = 0.0054)</strong>, primarily in chains A/C, while BH<sub>4</sub> anchored tighter at Leu249.</p>
+              <p>Across 12 NCS-balanced <code>[AA+BB]</code> heterotetramers and reciprocal <code>[BA+BA]</code> swaps, <strong>crystallographic chain assignment (B/D vs. A/C) dominated direct Glu286 contact (+54.7 pp) over allele identity (signed +2.3 pp; mean absolute 20.0 pp)</strong>. Subunit-placement controls are mandatory in mixed PAH tetramer simulations.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 3: INTERACTIVE 3D STRUCTURE VIEWER -->
+      <section role="tabpanel" id="panel-structure" class="tab-panel" aria-labelledby="tab-structure">
+        <div class="viewer-toolbar">
+          <label class="field" style="min-inline-size:210px;">
+            <span>Bound Cofactor Structure</span>
+            <select id="pdb-select">
+              <option value="webapp/pdb/WT_BioMol1_BH4_N3H_canonical.pdb">Full-Length WT Tetramer + (6R)-BH4</option>
+              <option value="webapp/pdb/WT_BioMol1_Sepiapterin_N3H_canonical.pdb">Full-Length WT Tetramer + (S)-Sepiapterin</option>
+            </select>
+          </label>
+          <label class="field" style="min-inline-size:200px;">
+            <span>Color Scheme</span>
+            <select id="pdb-color">
+              <option value="zones">By 3-Zone Proximity Law</option>
+              <option value="chains">By Tetramer Chains (A, B, C, D)</option>
+              <option value="domains">By Functional Domains</option>
+            </select>
+          </label>
+          <label class="field" style="min-inline-size:145px;">
+            <span>Focus Residue (22-450)</span>
+            <input type="number" id="pdb-res-input" min="22" max="450" placeholder="e.g. 348">
+          </label>
+          <button type="button" id="btn-pdb-focus" class="btn btn-primary">Highlight &amp; Zoom</button>
+          <button type="button" id="btn-pdb-pocket" class="btn">Zoom Active Pocket</button>
+          <button type="button" id="btn-pdb-reset" class="btn">Full Tetramer</button>
+        </div>
+
+        <div class="preset-row">
+          <span class="preset-label">Jump to residue in 3D:</span>
+          <button type="button" class="chip" data-res="348">Leu348 (Zone IB)</button>
+          <button type="button" class="chip" data-res="261">Arg261 (Zone IIB)</button>
+          <button type="button" class="chip" data-res="65">Ile65 (Zone IIA)</button>
+          <button type="button" class="chip" data-res="408">Arg408 (Zone III Hinge)</button>
+          <button type="button" class="chip" data-res="306">Ile306 (Zone IA)</button>
+          <button type="button" class="chip" data-res="414">Tyr414 (Zone IIB)</button>
+          <button type="button" class="chip" data-res="286">Glu286 (Active Pocket)</button>
+        </div>
+
+        <div id="mol-viewer" class="viewer-shell" aria-label="Interactive 3D PAH Tetramer Viewer">
+          <div style="padding:2rem;color:#525b66;">Loading interactive 3D full-length PAH tetramer (PDB 6HYC BIOMOLECULE 1, Thr22-Lys450)...</div>
+        </div>
+        <p id="pdb-status" class="results-meta" style="margin-block-start:0.5rem;">
+          Biological full-length tetramer (PDB 6HYC REMARK 350 BIOMOLECULE 1; Thr22-Lys450; 4 chains, Fe(II) magenta spheres, cofactor sticks). Drag to rotate, scroll to zoom.
+        </p>
+      </section>
+
+      <!-- TAB 4: UCSC HUB, DOWNLOADS & LICENSE -->
+      <section role="tabpanel" id="panel-ucsc" class="tab-panel" aria-labelledby="tab-ucsc">
+        <div class="two-col">
+          <div class="card">
+            <h3>UCSC Genome Browser Track Hub (GRCh38 / hg38)</h3>
+            <p>Load all six read-back-verified binary tracks (<code>bigBed 9</code> with color coding and continuous <code>bigWig</code> biophysical profiles) across human <em>PAH</em> coding exons (<code>NM_000277.3</code>, <code>chr12:102,836,500-102,918,500</code>, minus strand):</p>
+            <p><code>https://drscirak-cloud.github.io/pah-ucsc-trackhub-2026/hub.txt</code></p>
+            <div class="header-actions" style="margin-block-start:0.65rem;">
+              <a class="btn btn-primary" target="_blank" rel="noopener" href="https://genome.ucsc.edu/cgi-bin/hgTracks?db=hg38&amp;hubUrl=https://drscirak-cloud.github.io/pah-ucsc-trackhub-2026/hub.txt&amp;position=chr12:102836500-102918500">
+                Open Full PAH Gene in UCSC Browser
+              </a>
+              <a class="btn" href="hub.txt" target="_blank" rel="noopener">View hub.txt</a>
+              <a class="btn" href="GRCh38/trackDb.txt" target="_blank" rel="noopener">View trackDb.txt</a>
+            </div>
+          </div>
+
+          <div class="card">
+            <h3>Direct Academic Data Downloads</h3>
+            <p>All files are verified against the manuscript and open for non-commercial academic research:</p>
+            <ul>
+              <li><a href="webapp/data/PAH_All8588_Theoretical_Missense_3Zone_Atlas.csv" download><strong>Supplementary Dataset S1 (CSV, 3.0 MB):</strong></a> Complete 8,588-row structural atlas (8,569 missense + 19 Met1, three-letter HGVS <code>NP_000268.1</code>).</li>
+              <li><a href="webapp/data/PAH_452Residues_6HYC_BioMol1_Structural_Atlas.csv" download><strong>452-Residue Structural Table (CSV, 70 KB):</strong></a> Per-residue distances, packing, and coordinate provenance.</li>
+              <li><a href="webapp/pdb/WT_BioMol1_BH4_N3H_canonical.pdb" download><strong>WT Tetramer + (6R)-BH<sub>4</sub> (PDB, 1.1 MB)</strong></a> &amp; <a href="webapp/pdb/WT_BioMol1_Sepiapterin_N3H_canonical.pdb" download><strong>WT Tetramer + (S)-Sepiapterin (PDB, 1.1 MB)</strong></a>.</li>
+              <li><a href="https://github.com/drscirak-cloud/pah-ucsc-trackhub-2026" target="_blank" rel="noopener"><strong>GitHub Source Repository:</strong></a> <code>drscirak-cloud/pah-ucsc-trackhub-2026</code>.</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="card" id="license-section" style="border-color:var(--crimson);">
+          <h3 style="color:var(--crimson);">Academic &amp; Non-Commercial License Terms (CC BY-NC-SA 4.0)</h3>
+          <p><strong>Permitted (Free with Citation):</strong> Academic researchers, university metabolic centers, clinical geneticists, educators, and patients/families may freely search, download, and use this portal, the 8,569-variant lookup atlas, and the GRCh38 UCSC Track Hub for non-commercial research, clinical education, and patient information under <a href="LICENSE">Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International (CC BY-NC-SA 4.0)</a>.</p>
+          <p><strong>Strictly Prohibited Without Written Commercial License:</strong> Commercial use by pharmaceutical, biotechnology, diagnostic, medical-device, or software companies is expressly reserved. Integrating the dataset, structural zone assignments, UCSC tracks, or source code into commercial apps, clinical decision-support software, commercial variant interpretation pipelines, proprietary databases, or commercial AI/ML training requires a prior written license agreement with Ulm University Medical Center and Prof. Dr. med. Sebahattin Cirak (<code>sebahattin.cirak@uniklinik-ulm.de</code>).</p>
+          <p><strong>Citation:</strong> Cirak S. <em>Three-Dimensional Cofactor Proximity Outperforms Allelic Phenotype Value in Cellular Sepiapterin Assays While Tetramer Controls Expose Chain Bias in Phenylketonuria</em> (2026). Ulm University Medical Center, Ulm, Germany; German Center for Child and Adolescent Health (DZKJ), partner site Ulm.</p>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div>
+        <strong>PAH 3D Cofactor Proximity &amp; Sepiapterin Variant Atlas (GRCh38 / NM_000277.3)</strong><br>
+        Prof. Dr. med. Sebahattin Cirak &middot; Ulm University Medical Center &middot; DZKJ partner site Ulm &middot; ORCID: <a href="https://orcid.org/0009-0001-1011-2618" target="_blank" rel="noopener">0009-0001-1011-2618</a>
+      </div>
+      <div>
+        <strong>Academic &amp; Non-Commercial Use Only</strong> (<a href="LICENSE">CC BY-NC-SA 4.0</a>)<br>
+        Commercial licensing inquiries: <code>sebahattin.cirak@uniklinik-ulm.de</code> &middot; Not a certified medical device.
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

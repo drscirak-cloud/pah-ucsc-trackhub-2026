@@ -1,0 +1,46 @@
+Academic & Non-Commercial Research License
+Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International (CC BY-NC-SA 4.0)
+with Commercial Licensing Restriction Notice
+
+Copyright (c) 2026 Prof. Dr. med. Sebahattin Cirak
+Division of Neuropediatrics, Metabolic Medicine, and Social Pediatric Center (SPZ)
+Department of Pediatrics and Adolescent Medicine, Ulm University Medical Center, Ulm, Germany
+
+1. PERMITTED ACADEMIC & NON-COMMERCIAL USE
+This web portal, source code, UCSC Genome Browser Track Hub (GRCh38/hg38), and the
+8,569-variant human PAH structural lookup atlas (PAH_All8588_Theoretical_Missense_3Zone_Atlas.csv
+and derived JSON/bigBed/bigWig files) are made freely available under the Creative Commons
+Attribution-NonCommercial-ShareAlike 4.0 International License (CC BY-NC-SA 4.0;
+https://creativecommons.org/licenses/by-nc-sa/4.0/) strictly for:
+  - Academic and non-profit biomedical research
+  - University metabolic clinics and non-commercial patient or clinician education
+  - Peer review, reproducibility verification, and academic teaching
+
+Any permitted use must provide clear attribution to:
+  Cirak S. Three-Dimensional Cofactor Proximity Outperforms Allelic Phenotype Value in
+  Cellular Sepiapterin Assays While Tetramer Controls Expose Chain Bias in Phenylketonuria
+  (2026). Ulm University Medical Center, Ulm, Germany.
+
+2. PROHIBITION OF COMMERCIAL USE WITHOUT WRITTEN LICENSE
+All commercial rights are expressly reserved. Without a prior written commercial license
+agreement executed with Ulm University Medical Center and the copyright holder, it is
+strictly prohibited for any commercial entity (including pharmaceutical, biotechnology,
+clinical diagnostic, health-technology, medical-device, or software companies) to:
+  - Incorporate, redistribute, mirror, or wrap the atlas data, structural zone rules,
+    UCSC tracks, or portal software inside commercial apps, websites, APIs, clinical
+    decision-support products, diagnostic reporting pipelines, or proprietary databases
+  - Use the dataset or derived classifications to train, fine-tune, or validate commercial
+    machine-learning or artificial-intelligence models or commercial SaaS tools
+  - Charge fees for access to or interpretation derived from this resource
+
+For commercial licensing or industry collaboration inquiries, contact:
+  Prof. Dr. med. Sebahattin Cirak
+  Department of Pediatrics and Adolescent Medicine, Ulm University Medical Center
+  Eythstrasse 24, 89075 Ulm, Germany
+  Email: sebahattin.cirak@uniklinik-ulm.de
+
+3. RESEARCH RESOURCE DISCLAIMER (NOT A MEDICAL DEVICE)
+This resource is provided strictly "AS IS" without warranty of any kind for research and
+educational purposes only. It is NOT a certified medical device under EU IVDR/MDR or US FDA
+regulations and must never be used as a standalone basis for clinical diagnosis, prescribing,
+or altering phenylketonuria dietary or pharmacological therapy.

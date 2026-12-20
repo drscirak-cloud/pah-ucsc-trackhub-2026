@@ -1,0 +1,70 @@
+{
+  "n_missense": 8569,
+  "n_met1": 19,
+  "n_total_rows": 8588,
+  "n_mapped": 8151,
+  "n_sequence_only": 418,
+  "n_cos7": 57,
+  "n_coexpr": 15,
+  "n_clinical_bh4_alleles": 16,
+  "n_clinical_bh4_carriers": 2881,
+  "n_clinical_cases": 15,
+  "auroc_dlig_vs_apv": [
+    0.838,
+    0.588,
+    0.0046
+  ],
+  "auroc_clinical_bh4_ge50": {
+    "APV": 1.0,
+    "dLig": 0.859,
+    "COS7": 0.578
+  },
+  "tracks_written": {
+    "domains_bb": 483,
+    "cos7_bb": 59,
+    "clinical_bb": 28,
+    "prox_bw": 435,
+    "dlig_bw": 435,
+    "pack_bw": 434
+  },
+  "biopku_bridge": {
+    "n_variants": 16,
+    "total_carriers": 2881,
+    "BIOPKU_APV": {
+      "spearman_rho": 0.9435,
+      "spearman_p": 4.257e-08,
+      "auroc_ge50": 1.0,
+      "auroc_ge30": 0.975
+    },
+    "d_Ligand_Mean_A": {
+      "spearman_rho": 0.6165,
+      "spearman_p": 0.01097,
+      "auroc_ge50": 0.8594,
+      "auroc_ge30": 0.8167
+    },
+    "Baseline_0uM": {
+      "spearman_rho": 0.646,
+      "spearman_p": 0.00686,
+      "auroc_ge50": 0.7969,
+      "auroc_ge30": 0.95
+    },
+    "Seq1D_Indicator": {
+      "spearman_rho": 0.4079,
+      "spearman_p": 0.1167,
+      "auroc_ge50": 0.75,
+      "auroc_ge30": 0.6333
+    },
+    "COS7_Delta20_pp": {
+      "spearman_rho": 0.0737,
+      "spearman_p": 0.7861,
+      "auroc_ge50": 0.5781,
+      "auroc_ge30": 0.5167
+    },
+    "COS7_Responder_2pp": {
+      "spearman_rho": 0.1614,
+      "spearman_p": 0.5505,
+      "auroc_ge50": 0.5625,
+      "auroc_ge30": 0.6167
+    }
+  }
+}
