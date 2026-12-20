@@ -24,6 +24,6 @@ This open academic portal accompanies the study:
 
 ## License & Commercial Restriction (CC BY-NC-SA 4.0)
 
-**Academic and Non-Commercial Research Use Only.** Free for academic research, university clinics, non-commercial teaching, and patient information under [CC BY-NC-SA 4.0](LICENSE) with proper citation. **Commercial use is strictly prohibited without prior written authorization**, including embedding this atlas, structural classifications, UCSC tracks, or software in commercial apps, diagnostic pipelines, proprietary databases, or commercial AI training. Contact `sebahattin.cirak@uniklinik-ulm.de` for licensing inquiries.
+**Academic and Non-Commercial Research Use Only.** Free for academic research, university clinics, non-commercial teaching, and patient information under [CC BY-NC-SA 4.0](LICENSE) with proper citation. **Commercial use is strictly prohibited without prior written authorization**, including embedding this atlas, structural classifications, UCSC tracks, or software in commercial apps, diagnostic pipelines, proprietary databases, or commercial AI training. Contact `sebahattin.cirak@uni-ulm.de` for licensing inquiries.
 
 **Not a Medical Device:** This portal is an academic research and educational resource and does not replace medical evaluation, genetic counseling, or specialist metabolic care.

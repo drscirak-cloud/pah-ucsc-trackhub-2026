@@ -2,5 +2,5 @@ hub PAH_Sepiapterin_Structural_Atlas_2026
 shortLabel PAH 3D Variant Atlas
 longLabel Human PAH (NM_000277.3 / P00439) 8,569-Variant Cofactor Proximity Atlas, COS-7 Sepiapterin & Clinical BH4 Benchmarks (GRCh38/hg38, Academic Non-Commercial CC BY-NC-SA 4.0)
 genomesFile genomes.txt
-email sebahattin.cirak@uniklinik-ulm.de
+email sebahattin.cirak@uni-ulm.de
 descriptionUrl description.html

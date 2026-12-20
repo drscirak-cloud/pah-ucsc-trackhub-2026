@@ -381,7 +381,7 @@ def main() -> None:
         "shortLabel PAH 3D Variant Atlas\n"
         "longLabel Human PAH (NM_000277.3 / P00439) 8,569-Variant Cofactor Proximity Atlas, COS-7 Sepiapterin & Clinical BH4 Benchmarks (GRCh38/hg38, Academic Non-Commercial CC BY-NC-SA 4.0)\n"
         "genomesFile genomes.txt\n"
-        "email sebahattin.cirak@uniklinik-ulm.de\n"
+        "email sebahattin.cirak@uni-ulm.de\n"
         "descriptionUrl description.html\n",
         encoding="utf-8",
     )
