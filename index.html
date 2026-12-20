@@ -6,9 +6,19 @@
   <meta name="color-scheme" content="light dark">
   <title>PAH 3D Cofactor Proximity Atlas &amp; Sepiapterin Benchmark Portal (GRCh38)</title>
   <meta name="description" content="Interactive GRCh38/hg38 structural atlas of all 8,569 human PAH missense variants (NM_000277.3 / P00439) with dual views for Patients &amp; Clinicians and Biochemists &amp; Geneticists, 3D tetramer viewer, and UCSC Genome Browser Track Hub. Academic &amp; Non-Commercial Use Only (CC BY-NC-SA 4.0).">
+  <meta name="keywords" content="PAH, phenylketonuria, PKU, sepiapterin, Sephience, BH4, sapropterin, NM_000277.3, NP_000268.1, P00439, GRCh38, hg38, UCSC Track Hub, PDB 6HYC, BIOPKU, allelic phenotype value, APV, p.Arg408Trp, p.Arg261Gln, p.Tyr414Cys, p.Leu348Val, p.Ile65Thr, p.Leu48Ser, p.Ile306Val, p.Ala403Val, p.Glu390Gly, p.Val388Met, p.Arg241His, p.Arg158Gln, p.Arg243Gln, p.Pro281Leu, p.Ala300Ser">
   <meta name="author" content="Prof. Dr. med. Sebahattin Cirak">
   <meta name="robots" content="index, follow">
   <link rel="canonical" href="https://drscirak-cloud.github.io/pah-ucsc-trackhub-2026/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="PAH 3D Cofactor Proximity Atlas &amp; Sepiapterin Benchmark Portal (GRCh38)">
+  <meta property="og:description" content="Interactive GRCh38/hg38 structural atlas of all 8,569 human PAH missense variants (NM_000277.3 / P00439) with Patients &amp; Clinicians and Biochemists &amp; Geneticists views, 3D tetramer explorer, and UCSC Track Hub.">
+  <meta property="og:url" content="https://drscirak-cloud.github.io/pah-ucsc-trackhub-2026/">
+  <meta property="og:image" content="https://drscirak-cloud.github.io/pah-ucsc-trackhub-2026/webapp/preview.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="PAH 3D Cofactor Proximity Atlas &amp; Sepiapterin Benchmark Portal (GRCh38)">
+  <meta name="twitter:description" content="8,569 human PAH missense variants mapped onto PDB 6HYC BIOMOLECULE 1, COS-7 sepiapterin and BIOPKU clinical benchmarks, 3D tetramer viewer, and UCSC Track Hub (CC BY-NC-SA 4.0).">
+  <meta name="twitter:image" content="https://drscirak-cloud.github.io/pah-ucsc-trackhub-2026/webapp/preview.png">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%2300468B'/%3E%3Ctext x='16' y='21' text-anchor='middle' font-family='sans-serif' font-size='13' font-weight='700' fill='%23fff'%3EPAH%3C/text%3E%3C/svg%3E">
   <script type="application/ld+json">
   {
@@ -48,6 +58,7 @@
       <div class="header-actions">
         <a class="btn btn-primary" href="patient-clinician-guide.html">Patient &amp; Clinician Guide</a>
         <a class="btn" href="biochemist-geneticist-guide.html">Biochemist &amp; Geneticist Guide</a>
+        <a class="btn" href="variants/index.html">Variant &amp; Exon Directory</a>
         <a class="btn" target="_blank" rel="noopener" href="https://genome.ucsc.edu/cgi-bin/hgTracks?db=hg38&amp;hubUrl=https://drscirak-cloud.github.io/pah-ucsc-trackhub-2026/hub.txt&amp;position=chr12:102836500-102918500">
           Open in UCSC Browser
         </a>
@@ -478,6 +489,43 @@
         </div>
       </section>
     </div>
+
+    <section class="card" style="margin-top:1.25rem;" aria-label="Searchable PAH variant and exon catalog directory">
+      <h2 style="font-size:1.05rem;margin-top:0;">Direct Variant Pages &amp; Exon Catalogs (All 8,569 <em>PAH</em> Missense Variants)</h2>
+      <p style="font-size:0.86rem;color:var(--fg-muted);margin:0.25rem 0 0.65rem;">
+        Browse dedicated summary pages for benchmarked clinical variants or static exon-by-exon tables covering every amino-acid substitution across <code>NM_000277.3</code>:
+      </p>
+      <div class="preset-row" style="margin-bottom:0.55rem;">
+        <span class="preset-label">Featured variants:</span>
+        <a class="chip" href="variants/p.Leu348Val.html">p.Leu348Val (L348V)</a>
+        <a class="chip" href="variants/p.Arg261Gln.html">p.Arg261Gln (R261Q)</a>
+        <a class="chip" href="variants/p.Arg408Trp.html">p.Arg408Trp (R408W)</a>
+        <a class="chip" href="variants/p.Ile65Thr.html">p.Ile65Thr (I65T)</a>
+        <a class="chip" href="variants/p.Tyr414Cys.html">p.Tyr414Cys (Y414C)</a>
+        <a class="chip" href="variants/p.Leu48Ser.html">p.Leu48Ser (L48S)</a>
+        <a class="chip" href="variants/p.Ile306Val.html">p.Ile306Val (I306V)</a>
+        <a class="chip" href="variants/p.Ala403Val.html">p.Ala403Val (A403V)</a>
+        <a class="chip" href="variants/p.Glu390Gly.html">p.Glu390Gly (E390G)</a>
+        <a class="chip" href="variants/p.Val388Met.html">p.Val388Met (V388M)</a>
+        <a class="chip" href="variants/index.html"><strong>All Featured Variants &rarr;</strong></a>
+      </div>
+      <div class="preset-row">
+        <span class="preset-label">By Exon (NM_000277.3):</span>
+        <a class="chip" href="exons/exon-1.html">Exon 1</a>
+        <a class="chip" href="exons/exon-2.html">Exon 2</a>
+        <a class="chip" href="exons/exon-3.html">Exon 3</a>
+        <a class="chip" href="exons/exon-4.html">Exon 4</a>
+        <a class="chip" href="exons/exon-5.html">Exon 5</a>
+        <a class="chip" href="exons/exon-6.html">Exon 6</a>
+        <a class="chip" href="exons/exon-7.html">Exon 7</a>
+        <a class="chip" href="exons/exon-8.html">Exon 8</a>
+        <a class="chip" href="exons/exon-9.html">Exon 9</a>
+        <a class="chip" href="exons/exon-10.html">Exon 10</a>
+        <a class="chip" href="exons/exon-11.html">Exon 11</a>
+        <a class="chip" href="exons/exon-12.html">Exon 12</a>
+        <a class="chip" href="exons/exon-13.html">Exon 13</a>
+      </div>
+    </section>
   </main>
 
   <footer class="site-footer">

@@ -81,6 +81,7 @@
   let bh4Rows = [];
   let caseRows = [];
   let coexprRows = [];
+  let featuredSet = new Set();
   let filteredRows = [];
   let selectedVar = null;
 
@@ -286,6 +287,7 @@
           <span style="margin-inline-start:0.5rem;font-size:0.86rem;color:var(--fg-muted);">${esc(d.dom)}</span>
         </div>
         <div class="header-actions">
+          ${featuredSet.has(d.var) ? `<a class="btn btn-sm" href="variants/${esc(d.hgvs3)}.html">Variant Summary Page</a>` : `<a class="btn btn-sm" href="exons/exon-${d.exon}.html">Exon ${d.exon} Catalog</a>`}
           ${d.pos >= 22 && d.pos <= 450 ? `<button type="button" class="btn btn-primary btn-sm" id="detail-zoom-3d">Inspect Position ${d.pos} in 3D</button>` : ""}
           <a class="btn btn-sm" target="_blank" rel="noopener" href="${ucscUrl(d.gstart, d.gend)}">View in UCSC Browser</a>
           <button type="button" class="btn btn-sm btn-ghost" id="detail-close">Close</button>
@@ -320,6 +322,7 @@
           <span style="margin-inline-start:0.5rem;font-size:0.84rem;color:var(--fg-muted);">${esc(d.dom)} &middot; Provenance: ${esc(d.prov)}</span>
         </div>
         <div class="header-actions">
+          ${featuredSet.has(d.var) ? `<a class="btn btn-sm" href="variants/${esc(d.hgvs3)}.html">Static Variant Page</a>` : `<a class="btn btn-sm" href="exons/exon-${d.exon}.html">Exon ${d.exon} Catalog</a>`}
           ${d.pos >= 22 && d.pos <= 450 ? `<button type="button" class="btn btn-primary btn-sm" id="detail-zoom-3d">Zoom Residue ${d.pos} in 3D</button>` : ""}
           <a class="btn btn-sm" target="_blank" rel="noopener" href="${ucscUrl(d.gstart, d.gend)}">Open Codon in UCSC</a>
           <button type="button" class="btn btn-sm btn-ghost" id="detail-close">Close</button>
@@ -642,12 +645,13 @@
     });
 
     // Load all verified JSON bundles in parallel
-    const [atlasJson, c57, bh16, cs15, co15] = await Promise.all([
+    const [atlasJson, c57, bh16, cs15, co15, featList] = await Promise.all([
       fetch("webapp/data/atlas_8588.json").then((r) => r.json()),
       fetch("webapp/data/cos7_57.json").then((r) => r.json()),
       fetch("webapp/data/clinical_bh4_16.json").then((r) => r.json()),
       fetch("webapp/data/clinical_cases_15.json").then((r) => r.json()),
       fetch("webapp/data/coexpr_15.json").then((r) => r.json()),
+      fetch("webapp/data/featured_variants.json").then((r) => (r.ok ? r.json() : [])).catch(() => []),
     ]);
 
     atlasRows = atlasJson.rows.map(unpackRow);
@@ -655,6 +659,7 @@
     bh4Rows = bh16;
     caseRows = cs15;
     coexprRows = co15;
+    featuredSet = new Set(Array.isArray(featList) ? featList : []);
 
     // Bind atlas search & filters
     ["atlas-search", "atlas-zone", "atlas-subset", "atlas-domain", "atlas-limit"].forEach((id) => {
@@ -681,6 +686,11 @@
         selectedVar = d;
         renderDetailCard(d);
         renderAtlasTable();
+        try {
+          const u = new URL(window.location.href);
+          u.searchParams.set("variant", d.var);
+          window.history.replaceState({}, "", u.toString());
+        } catch (_) {}
       }
     });
 
@@ -712,9 +722,46 @@
       });
     });
 
+    const params = new URLSearchParams(window.location.search);
+    const pMode = (params.get("mode") || "").toLowerCase();
+    if (pMode === "patient" || pMode === "expert") savedMode = pMode;
+
     setMode(savedMode);
-    applyFilters();
     renderBenchmarks();
+
+    // Deep-link handling: ?variant=L348V or ?variant=p.Leu348Val, ?tab=structure, ?res=348
+    const pVar = (params.get("variant") || "").trim();
+    const pTab = (params.get("tab") || "").toLowerCase();
+    const pRes = parseInt(params.get("res") || "", 10);
+
+    if (pVar) {
+      const qLow = pVar.toLowerCase();
+      const qNoP = qLow.replace(/^p\./, "");
+      const exact = atlasRows.find((x) => x.var.toLowerCase() === qNoP || x.hgvs3.toLowerCase() === qLow);
+      $("atlas-search").value = exact ? exact.hgvs3 : pVar;
+      applyFilters();
+      if (exact) {
+        selectedVar = exact;
+        renderDetailCard(exact);
+        renderAtlasTable();
+        if (exact.pos >= 22 && exact.pos <= 450) {
+          focusedResidue = exact.pos;
+          $("pdb-res-input").value = exact.pos;
+        }
+      }
+    } else {
+      applyFilters();
+    }
+
+    if (pRes >= 22 && pRes <= 450) {
+      focusedResidue = pRes;
+      $("pdb-res-input").value = pRes;
+    }
+
+    const tabMap = { atlas: "panel-atlas", benchmarks: "panel-benchmarks", structure: "panel-structure", ucsc: "panel-ucsc" };
+    if (tabMap[pTab]) {
+      switchTab(tabMap[pTab]);
+    }
   }
 
   document.addEventListener("DOMContentLoaded", boot);
