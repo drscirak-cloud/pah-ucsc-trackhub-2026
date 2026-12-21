@@ -278,38 +278,97 @@
     const cdnaStr = d.biopkuCdna ? `, ${d.biopkuCdna}` : "";
     const genoDe = a2 ? `Genotyp: ${d.hgvs3} (${d.var}${cdnaStr}) in trans mit ${a2}` : `Variante: ${d.hgvs3} (${d.var}${cdnaStr})`;
     const genoEn = a2 ? `Genotype: ${d.hgvs3} (${d.var}${cdnaStr}) in trans with ${a2}` : `Variant: ${d.hgvs3} (${d.var}${cdnaStr})`;
-    const distDe = d.dLig !== null ? `d_Ligand = ${fmt(d.dLig, 2)} A zum BH4-Kofaktor (${zm.short}, ${d.dom}, Exon ${d.exon})` : `sequenzbasierte Endregion ohne Kristallkoordinaten (${zm.short}, ${d.dom}, Exon ${d.exon})`;
-    const distEn = d.dLig !== null ? `d_Ligand = ${fmt(d.dLig, 2)} A from bound BH4 (${zm.short}, ${d.dom}, Exon ${d.exon})` : `sequence-only terminal region (${zm.short}, ${d.dom}, Exon ${d.exon})`;
-    const apvDe = d.apv !== null ? `BIOPKU Allelic Phenotype Value (APV): ${fmt(d.apv, 1)}${d.pheno ? " (" + d.pheno + ")" : ""} [Garbade et al., Genet Med 2019, PMID 29997390].` : "Kein BIOPKU-APV-Wert hinterlegt.";
-    const apvEn = d.apv !== null ? `BIOPKU Allelic Phenotype Value (APV): ${fmt(d.apv, 1)}${d.pheno ? " (" + d.pheno + ")" : ""} [Garbade et al., Genet Med 2019, PMID 29997390].` : "No curated BIOPKU APV entry listed.";
+    const citMap = (litData && litData.pmid_citations) ? litData.pmid_citations : {};
 
-    const kuvDe = d.kuvan
-      ? `Kuvan / Sapropterin (BH4)-Ansprechen (Literatur): ${d.kuvan.cases_label_de || d.kuvan.cases_label}. ${d.kuvan.summary_de}`
-      : "Kuvan / Sapropterin (BH4)-Ansprechen (Literatur): Keine kuratierten klinischen Fallzahlen in der Top-16-BIOPKU-/Gundorova-Tabelle hinterlegt.";
-    const kuvEn = d.kuvan
-      ? `Kuvan / Sapropterin (BH4) clinical response: ${d.kuvan.cases_label}. ${d.kuvan.summary_en}`
-      : "Kuvan / Sapropterin (BH4) clinical response: No curated allele-level clinical carrier counts in the Top-16 BIOPKU / Gundorova reference tables.";
+    // Collect ordered, deduplicated mutant-specific full references
+    const refKeys = [];
+    const refTextMap = {};
+    const addRef = (key, fullText) => {
+      if (!refTextMap[key]) {
+        refKeys.push(key);
+        refTextMap[key] = fullText;
+      }
+      return refKeys.indexOf(key) + 1;
+    };
+    const addPmid = (pmid) => {
+      const p = String(pmid);
+      const txt = citMap[p] || `PubMed PMID: ${p} (https://pubmed.ncbi.nlm.nih.gov/${p}/).`;
+      return addRef("PMID_" + p, txt);
+    };
+    const citePmids = (pmids) => {
+      if (!pmids || !pmids.length) return "";
+      const nums = pmids.map((p) => addPmid(p));
+      return " [" + [...new Set(nums)].join(", ") + "]";
+    };
 
-    const sepDe = d.sep
-      ? `Sepiapterin (Sephience)-Ansprechen (klinische Fallserien): ${d.sep.cases_label_de || d.sep.cases_label}. ${d.sep.summary_de}`
-      : "Sepiapterin (Sephience)-Ansprechen (klinische Fallserien): Bislang keine genotypisierte klinische Einzelfallserie publiziert.";
-    const sepEn = d.sep
-      ? `Sepiapterin (Sephience) clinical response: ${d.sep.cases_label}. ${d.sep.summary_en}`
-      : "Sepiapterin (Sephience) clinical response: No genotyped clinical case series published to date.";
+    // 1. Structural mapping citation (PDB 6HYC, Flydal et al. 2019 + this atlas)
+    const rStruct = d.dLig !== null ? addPmid("31118288") : null;
+    const distDe = d.dLig !== null
+      ? `d_Ligand = ${fmt(d.dLig, 2)} Å zum BH4-Kofaktor (${zm.short}, ${d.dom}, Exon ${d.exon}) [${rStruct}]`
+      : `sequenzbasierte Endregion ohne Kristallkoordinaten (${zm.short}, ${d.dom}, Exon ${d.exon})`;
+    const distEn = d.dLig !== null
+      ? `d_Ligand = ${fmt(d.dLig, 2)} A from bound BH4 (${zm.short}, ${d.dom}, Exon ${d.exon}) [${rStruct}]`
+      : `sequence-only terminal region (${zm.short}, ${d.dom}, Exon ${d.exon})`;
 
-    const cosDe = d.cResp !== null
-      ? `Zellulärer COS-7-Assay (20 uM Sepiapterin, fixes 75-uM-BH4-Lysat): ${fmt(d.c0, 2)} % auf ${fmt(d.c20, 2)} % WT (${d.cd20 >= 0 ? "+" : ""}${fmt(d.cd20, 2)} pp; ${d.cResp ? "Zell-Responder" : "kein Zell-Anstieg >= +2 pp"}).`
-      : "Zellulärer COS-7-Assay: Nicht im publizierten 57-Varianten-Panel getestet.";
-    const cosEn = d.cResp !== null
-      ? `Cellular COS-7 assay (20 uM sepiapterin, fixed 75 uM BH4 lysate): ${fmt(d.c0, 2)}% to ${fmt(d.c20, 2)}% WT (${d.cd20 >= 0 ? "+" : ""}${fmt(d.cd20, 2)} pp; ${d.cResp ? "cellular responder" : "no gain >= +2 pp"}).`
-      : "Cellular COS-7 assay: Not tested in the published 57-variant screening panel.";
+    // 2. BIOPKU APV citation (if variant has BIOPKU APV)
+    let apvDe = "Kein BIOPKU-APV-Wert hinterlegt.";
+    let apvEn = "No curated BIOPKU APV entry listed.";
+    if (d.apv !== null) {
+      const rApv = addPmid("29997390");
+      apvDe = `BIOPKU Allelic Phenotype Value (APV): ${fmt(d.apv, 1)}${d.pheno ? " (" + d.pheno + ")" : ""} [${rApv}].`;
+      apvEn = `BIOPKU Allelic Phenotype Value (APV): ${fmt(d.apv, 1)}${d.pheno ? " (" + d.pheno + ")" : ""} [${rApv}].`;
+    }
 
-    const watchDe = d.watch && d.watch.length
-      ? ` Automatisierter PubMed-Abgleich (${litData ? litData.generated_date : ""}): Nennung in ${d.watch.length} Publikation(en) (${d.watch.slice(0, 4).map((w) => "PMID " + w.pmid).join(", ")}).`
-      : "";
-    const watchEn = d.watch && d.watch.length
-      ? ` Automated PubMed watch (${litData ? litData.generated_date : ""}): mentioned in ${d.watch.length} publication(s) (${d.watch.slice(0, 4).map((w) => "PMID " + w.pmid).join(", ")}).`
-      : "";
+    // 3. Kuvan / Sapropterin (BH4) mutant-specific literature + exact PMIDs
+    let kuvDe = "Kuvan / Sapropterin (BH4)-Ansprechen (Literatur): Keine kuratierten allelspezifischen Fallzahlen in den Referenztabellen hinterlegt.";
+    let kuvEn = "Kuvan / Sapropterin (BH4) clinical response: No curated allele-level clinical carrier counts listed in reference tables.";
+    if (d.kuvan) {
+      const tag = citePmids(d.kuvan.pmids);
+      kuvDe = `Kuvan / Sapropterin (BH4)-Ansprechen (Literatur): ${d.kuvan.cases_label_de || d.kuvan.cases_label}. ${d.kuvan.summary_de}${tag}`;
+      kuvEn = `Kuvan / Sapropterin (BH4) clinical response: ${d.kuvan.cases_label}. ${d.kuvan.summary_en}${tag}`;
+    }
+
+    // 4. Sepiapterin clinical series mutant-specific citations
+    let sepDe = "Sepiapterin (Sephience)-Ansprechen (klinische Fallserien): Bislang keine genotypisierte klinische Einzelfallserie für diese Mutante publiziert.";
+    let sepEn = "Sepiapterin (Sephience) clinical response: No genotyped clinical case series published for this variant to date.";
+    if (d.sep) {
+      const tag = citePmids(d.sep.pmids);
+      sepDe = `Sepiapterin (Sephience)-Ansprechen (klinische Fallserien): ${d.sep.cases_label_de || d.sep.cases_label}. ${d.sep.summary_de}${tag}`;
+      sepEn = `Sepiapterin (Sephience) clinical response: ${d.sep.cases_label}. ${d.sep.summary_en}${tag}`;
+    }
+
+    // 5. COS-7 cellular assay mutant-specific citation (if tested)
+    let cosDe = "Zellulärer COS-7-Assay: Nicht im publizierten 57-Varianten-Panel getestet.";
+    let cosEn = "Cellular COS-7 assay: Not tested in the published 57-variant screening panel.";
+    if (d.cResp !== null) {
+      const rCos = addRef(
+        "COS7_MENDELEY",
+        "Smith N, Gersting SW, Barroso MM. In vitro enzymology sepiapterin PAH variants. Mendeley Data, v1; 2026. doi:10.17632/w9256thtwb.1 (Gersting SW et al., Genet Med Open 2023;1(1 Suppl):100039)."
+      );
+      cosDe = `Zellulärer COS-7-Assay (20 µM Sepiapterin, fixes 75-µM-BH4-Lysat): ${fmt(d.c0, 2)} % auf ${fmt(d.c20, 2)} % WT (${d.cd20 >= 0 ? "+" : ""}${fmt(d.cd20, 2)} pp; ${d.cResp ? "Zell-Responder" : "kein Zell-Anstieg >= +2 pp"}) [${rCos}].`;
+      cosEn = `Cellular COS-7 assay (20 µM sepiapterin, fixed 75 µM BH4 lysate): ${fmt(d.c0, 2)}% to ${fmt(d.c20, 2)}% WT (${d.cd20 >= 0 ? "+" : ""}${fmt(d.cd20, 2)} pp; ${d.cResp ? "cellular responder" : "no gain >= +2 pp"}) [${rCos}].`;
+    }
+
+    // 6. Variant-specific automated monthly PubMed watch hits (full citations included!)
+    let watchDe = "";
+    let watchEn = "";
+    if (d.watch && d.watch.length) {
+      const wNums = d.watch.slice(0, 5).map((w) => addPmid(w.pmid));
+      const wList = [...new Set(wNums)].join(", ");
+      watchDe = `\nWeitere variantenspezifische PubMed-Treffer (automatischer Monatsabgleich ${litData ? litData.generated_date : ""}): ${d.watch.length} Publikation(en) [${wList}].`;
+      watchEn = `\nAdditional variant-specific PubMed matches (automated monthly watch ${litData ? litData.generated_date : ""}): ${d.watch.length} publication(s) [${wList}].`;
+    }
+
+    // 7. Core clinical trials & European PKU guideline citations
+    const rAph = addPmid("39368841");
+    const rAmp = addPmid("41616812");
+    const rGui = addPmid("40378670");
+    const rAtlas = addRef(
+      "PAH_ATLAS_2026",
+      `Cirak S. PAH 3D Cofactor Proximity & Sepiapterin Variant Atlas (GRCh38 / NM_000277.3; CC BY-NC-SA 4.0). Ulm University Medical Center / DZKJ Ulm, 2026. https://drscirak-cloud.github.io/pah-ucsc-trackhub-2026/?variant=${d.var}`
+    );
+
+    const refsBlock = refKeys.map((k, idx) => `[${idx + 1}] ${refTextMap[k]}`).join("\n");
 
     if (lang === "en") {
       return (
@@ -317,7 +376,8 @@
         `3D Structural Mapping (PDB 6HYC BIOMOLECULE 1): ${distEn}. ${apvEn}\n` +
         `${kuvEn}\n` +
         `${sepEn} ${cosEn}${watchEn}\n` +
-        `Clinical Note: A negative fixed-cofactor cellular assay does not exclude clinical benefit from sepiapterin or sapropterin (Muntau et al., Lancet 2024, PMID 39368841; Gizewska et al., Metabolism 2026, PMID 41616812; Lubout et al. 2026, PMID 42775060; Pinto et al. 2026, PMID 42942947). Therapeutic decisions depend on both PAH alleles, European PKU guidelines (van Wegberg et al., Mol Genet Metab 2025, PMID 40378670), and supervised clinical response testing. Source: PAH 3D Variant Atlas (academic non-commercial CC BY-NC-SA 4.0, not a certified medical device), https://drscirak-cloud.github.io/pah-ucsc-trackhub-2026/?variant=${d.var}`
+        `Clinical Note: A negative fixed-cofactor cellular assay does not exclude clinical benefit from sepiapterin or sapropterin [${rAph}, ${rAmp}]. Therapeutic decisions depend on both PAH alleles, European PKU guidelines [${rGui}], and supervised clinical response testing (academic resource [${rAtlas}], not a certified medical device).\n\n` +
+        `References (variant-specific):\n${refsBlock}`
       );
     }
     return (
@@ -325,7 +385,8 @@
       `3D-Strukturzuordnung (PDB 6HYC BIOMOLECULE 1): ${distDe}. ${apvDe}\n` +
       `${kuvDe}\n` +
       `${sepDe} ${cosDe}${watchDe}\n` +
-      `Klinischer Hinweis: Ein negativer zellulärer In-vitro-Test unter fixer 75-uM-BH4-Konzentration schließt ein klinisches Ansprechen auf Sepiapterin oder Sapropterin nicht aus (Muntau et al., Lancet 2024, PMID 39368841; Gizewska et al., Metabolism 2026, PMID 41616812; Lubout et al. 2026, PMID 42775060; Pinto et al. 2026, PMID 42942947). Die Therapieentscheidung richtet sich nach beiden PAH-Allelen, der europäischen PKU-Leitlinie (van Wegberg et al., Mol Genet Metab 2025, PMID 40378670) und einem ärztlich überwachten klinischen Ansprechtest. Quelle: PAH 3D-Varianten-Atlas (akademische/nicht-kommerzielle Datenbank CC BY-NC-SA 4.0, kein Medizinprodukt), https://drscirak-cloud.github.io/pah-ucsc-trackhub-2026/?variant=${d.var}`
+      `Klinischer Hinweis: Ein negativer zellulärer In-vitro-Test unter fixer 75-µM-BH4-Konzentration schließt ein klinisches Ansprechen auf Sepiapterin oder Sapropterin nicht aus [${rAph}, ${rAmp}]. Die Therapieentscheidung richtet sich nach beiden PAH-Allelen, der europäischen PKU-Leitlinie [${rGui}] und einem ärztlich überwachten klinischen Ansprechtest (akademische Datenbank [${rAtlas}], kein Medizinprodukt).\n\n` +
+      `Referenzen (variantenspezifisch):\n${refsBlock}`
     );
   }
 

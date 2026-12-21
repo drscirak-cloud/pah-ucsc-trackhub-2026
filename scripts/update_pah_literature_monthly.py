@@ -706,6 +706,7 @@ def build_curated_variant_evidence(wt_seq: str) -> Dict[str, dict]:
             elif var == "L348V":
                 comp_note_en = " (improved clinically despite negative fixed-75-uM COS-7 cell assay: -5.35 pp)"
                 comp_note_de = " (klinisch klares Ansprechen trotz negativem Fix-75-µM-COS-7-Zellassay: -5,35 pp)"
+            pmid_str = ", ".join(f"PMID {p}" for p in pmids)
             rec["sepiapterin"] = {
                 "status": "Yes",
                 "status_de": "Ja",
@@ -715,8 +716,8 @@ def build_curated_variant_evidence(wt_seq: str) -> Dict[str, dict]:
                 "cases_label_de": f"Ja ({n_resp}/{n_total} {'publizierter Fall' if n_total == 1 else 'publizierte Fälle'})",
                 "case_ids": case_ids,
                 "pmids": pmids,
-                "summary_en": f"Clinical improvement under oral sepiapterin (60 mg/kg/day) documented in {n_resp}/{n_total} published carriers ({', '.join(case_ids)}){comp_note_en}.",
-                "summary_de": f"Klinisches Ansprechen unter oralem Sepiapterin (60 mg/kg/Tag) bei {n_resp}/{n_total} publizierten Trägern dokumentiert ({', '.join(case_ids)}){comp_note_de}.",
+                "summary_en": f"Clinical improvement under oral sepiapterin (60 mg/kg/day) documented in {n_resp}/{n_total} published carriers ({', '.join(case_ids)}; {pmid_str}){comp_note_en}.",
+                "summary_de": f"Klinisches Ansprechen unter oralem Sepiapterin (60 mg/kg/Tag) bei {n_resp}/{n_total} publizierten Trägern dokumentiert ({', '.join(case_ids)}; {pmid_str}){comp_note_de}.",
             }
 
     return variants
@@ -884,8 +885,21 @@ def main() -> int:
     n_biopku = sum(1 for v in variants.values() if v["biopku_apv"] is not None)
     n_watch_vars = sum(1 for v in variants.values() if v["pubmed_watch"])
 
+    # Build complete PMID -> full bibliographic citation lookup for mutant-specific Arztbrief references
+    pmid_citations: Dict[str, str] = {}
+    for ref in LANDMARK_REFERENCES:
+        doi_part = f" doi:{ref['doi']}." if ref.get("doi") else ""
+        pmid_citations[ref["pmid"]] = f"{ref['citation']}{doi_part} PMID: {ref['pmid']} (https://pubmed.ncbi.nlm.nih.gov/{ref['pmid']}/)."
+    for a in feed:
+        p = a.get("pmid")
+        if p and p not in pmid_citations:
+            au = (a.get("first_author") or "").strip()
+            au_part = f"{au}. " if au else ""
+            doi_part = f" doi:{a['doi']}." if a.get("doi") else ""
+            pmid_citations[p] = f"{au_part}{a['title']} {a['journal']}. {a['year']}.{doi_part} PMID: {p} ({a['url']})."
+
     payload = {
-        "schema_version": "1.0",
+        "schema_version": "1.1",
         "license": "CC BY-NC-SA 4.0 (Academic & Non-Commercial Research Use Only)",
         "generated_utc": now.strftime("%Y-%m-%dT%H:%M:%SZ"),
         "generated_date": now.strftime("%Y-%m-%d"),
@@ -912,6 +926,7 @@ def main() -> int:
             "variants_with_automated_pubmed_mentions": n_watch_vars,
             "new_pmids_this_run": len(new_pmids),
         },
+        "pmid_citations": pmid_citations,
         "landmark_references": LANDMARK_REFERENCES,
         "variants": dict(sorted(variants.items(), key=lambda kv: (int(kv[0][1:-1]), kv[0]))),
         "monthly_feed": feed,

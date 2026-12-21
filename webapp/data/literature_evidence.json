@@ -1,7 +1,7 @@
 {
-  "schema_version": "1.0",
+  "schema_version": "1.1",
   "license": "CC BY-NC-SA 4.0 (Academic & Non-Commercial Research Use Only)",
-  "generated_utc": "2026-12-21T08:57:52Z",
+  "generated_utc": "2026-12-21T12:52:25Z",
   "generated_date": "2026-12-21",
   "next_scheduled_utc": "2027-01-01T06:00:00Z",
   "schedule_cron": "0 6 1 * * (Monthly, 1st of every month at 06:00 UTC via GitHub Actions)",
@@ -23,8 +23,94 @@
     "automated_feed_papers": 75,
     "automated_feed_sep_papers": 37,
     "automated_feed_bh4_papers": 69,
-    "variants_with_automated_pubmed_mentions": 43,
-    "new_pmids_this_run": 33
+    "variants_with_automated_pubmed_mentions": 39,
+    "new_pmids_this_run": 0
+  },
+  "pmid_citations": {
+    "20971365": "Blau N, van Spronsen FJ, Levy HL. Phenylketonuria. Lancet. 2010;376(9750):1417-1427. doi:10.1016/S0140-6736(10)60961-0. PMID: 20971365 (https://pubmed.ncbi.nlm.nih.gov/20971365/).",
+    "40378670": "van Wegberg AMJ, MacDonald A, Ahring K, et al. European guidelines on diagnosis and treatment of phenylketonuria: first revision. Mol Genet Metab. 2025;145(2):109125. doi:10.1016/j.ymgme.2025.109125. PMID: 40378670 (https://pubmed.ncbi.nlm.nih.gov/40378670/).",
+    "32668217": "Hillert A, Anikster Y, Belanger-Quintana A, et al. The genetic landscape and epidemiology of phenylketonuria (16,092 patients). Am J Hum Genet. 2020;107(2):234-250. doi:10.1016/j.ajhg.2020.06.006. PMID: 32668217 (https://pubmed.ncbi.nlm.nih.gov/32668217/).",
+    "29997390": "Garbade SF, Shen N, Himmelreich N, et al. Allelic phenotype values: a model for genotype-based phenotype prediction in phenylketonuria. Genet Med. 2019;21(3):580-590. doi:10.1038/s41436-018-0081-x. PMID: 29997390 (https://pubmed.ncbi.nlm.nih.gov/29997390/).",
+    "42324069": "Himmelreich N, Blau N. Integrating functional consequence annotation with PAH allelic phenotype values refines prediction of tetrahydrobiopterin responsiveness (4,640 patients). J Inherit Metab Dis. 2026;49:e70220. doi:10.1002/jimd.70220. PMID: 42324069 (https://pubmed.ncbi.nlm.nih.gov/42324069/).",
+    "40730740": "Gundorova P, Yousefi B, Woidy M, et al. Personalized genotype-based approach for treatment of phenylketonuria (99 PAH genotypes, 7,756 BIOPKU patients). J Inherit Metab Dis. 2025;48(5):e70067. doi:10.1002/jimd.70067. PMID: 40730740 (https://pubmed.ncbi.nlm.nih.gov/40730740/).",
+    "39368841": "Muntau AC, Longo N, Ezgu F, et al. Effects of oral sepiapterin on blood Phe concentration in a broad range of patients with phenylketonuria (APHENITY): international phase 3 trial. Lancet. 2024;404(10460):1333-1345. doi:10.1016/S0140-6736(24)01556-3. PMID: 39368841 (https://pubmed.ncbi.nlm.nih.gov/39368841/).",
+    "41616812": "Gizewska M, Inwood A, Tycova R, et al. Efficacy and safety of sepiapterin versus sapropterin in patients with phenylketonuria (AMPLIPHY phase 3 crossover trial). Metabolism. 2026;178:156513. doi:10.1016/j.metabol.2026.156513. PMID: 41616812 (https://pubmed.ncbi.nlm.nih.gov/41616812/).",
+    "34973284": "Bratkovic D, Margvelashvili L, Tchan MC, Nisbet J, Smith N. PTC923 (sepiapterin) lowers elevated blood phenylalanine in subjects with phenylketonuria: phase 2 active-controlled crossover study. Metabolism. 2022;128:155116. doi:10.1016/j.metabol.2022.155116. PMID: 34973284 (https://pubmed.ncbi.nlm.nih.gov/34973284/).",
+    "42775060": "Lubout CMA, et al. Lower blood phenylalanine concentrations may be of clinical benefit in adults with phenylketonuria (8 genotyped adults on sepiapterin). Mol Genet Metab Rep. 2026;49:101362. doi:10.1016/j.ymgmr.2026.101362. PMID: 42775060 (https://pubmed.ncbi.nlm.nih.gov/42775060/).",
+    "42942947": "Pinto A, et al. Sepiapterin enables liberalisation of natural protein intake while improving metabolic control in adolescents with phenylketonuria (7 genotyped adolescents). Nutrients. 2026;18(20):3376. doi:10.3390/nu18203376. PMID: 42942947 (https://pubmed.ncbi.nlm.nih.gov/42942947/).",
+    "42241871": "Vucko ER, Arduini K, Becker K, et al. Real-world experience with sepiapterin in phenylketonuria: a single-center retrospective analysis. Mol Genet Metab. 2026;148(4):110153. doi:10.1016/j.ymgme.2026.110153. PMID: 42241871 (https://pubmed.ncbi.nlm.nih.gov/42241871/).",
+    "42250073": "Lah M, Kopesky J, Vucko E. Sepiapterin: a distinct, dual mechanism of action that leads to potential treatment benefits across the spectrum of phenylketonuria disease severities. Adv Ther. 2026. doi:10.1007/s12325-026-03607-2. PMID: 42250073 (https://pubmed.ncbi.nlm.nih.gov/42250073/).",
+    "31118288": "Flydal MI, Alcorlo-Pages M, Johannessen FG, et al. Structure of full-length human phenylalanine hydroxylase in complex with tetrahydrobiopterin (PDB 6HYC). Proc Natl Acad Sci U S A. 2019;116(23):11229-11234. doi:10.1073/pnas.1902639116. PMID: 31118288 (https://pubmed.ncbi.nlm.nih.gov/31118288/).",
+    "18937047": "Dobrowolski SF, Pey AL, Koch R, et al. Biochemical characterization of mutant phenylalanine hydroxylase enzymes and correlation with clinical presentation (including p.Leu348Val). J Inherit Metab Dis. 2009;32(1):10-21. doi:10.1007/s10545-008-0942-6. PMID: 18937047 (https://pubmed.ncbi.nlm.nih.gov/18937047/).",
+    "15557004": "Erlandsen H, Pey AL, Gamez A, et al. Correction of kinetic and stability defects by tetrahydrobiopterin in phenylketonuria patients with certain phenylalanine hydroxylase mutations. Proc Natl Acad Sci U S A. 2004;101(48):16903-16908. doi:10.1073/pnas.0407256101. PMID: 15557004 (https://pubmed.ncbi.nlm.nih.gov/15557004/).",
+    "16545551": "Leandro J, Nascimento C, de Almeida IT, Leandro P. Co-expression of different subunits of human phenylalanine hydroxylase: evidence of negative interallelic complementation. Biochim Biophys Acta. 2006;1762(5):544-550. doi:10.1016/j.bbadis.2006.02.001. PMID: 16545551 (https://pubmed.ncbi.nlm.nih.gov/16545551/).",
+    "25596310": "Danecka MK, Woidy M, Zschocke J, Feillet F, Muntau AC, Gersting SW. Mapping the functional landscape of frequent PAH genotypes promotes personalised medicine in PKU. J Med Genet. 2015;52(3):175-185. doi:10.1136/jmedgenet-2014-102621. PMID: 25596310 (https://pubmed.ncbi.nlm.nih.gov/25596310/).",
+    "28132689": "Anikster Y, Haack TB, Vilboux T, et al. Biallelic mutations in DNAJC12 cause hyperphenylalaninemia, dystonia, and intellectual disability. Am J Hum Genet. 2017;100(2):257-266. doi:10.1016/j.ajhg.2016.12.012. PMID: 28132689 (https://pubmed.ncbi.nlm.nih.gov/28132689/).",
+    "43099690": "Long-term efficacy of sapropterin in phenylketonuria: a systematic review and meta-analysis of blood phenylalanine and dietary tolerance. Orphanet J Rare Dis. 2026. PMID: 43099690 (https://pubmed.ncbi.nlm.nih.gov/43099690/).",
+    "43207016": "Dhachpramuk D et al.. PAH genotypes and their impact on sapropterin responsiveness in Thai patients with phenylalanine hydroxylase deficiency. Ital J Pediatr. 2026. doi:10.1186/s13052-026-02343-1. PMID: 43207016 (https://pubmed.ncbi.nlm.nih.gov/43207016/).",
+    "43175190": "Pinto A et al.. The Therapeutic Journey with Sapropterin in Phenylketonuria: Access, Response Testing, Long-Term Outcomes and Quality of Life. J Clin Med. 2026. doi:10.3390/jcm15239235. PMID: 43175190 (https://pubmed.ncbi.nlm.nih.gov/43175190/).",
+    "43098127": "Ma J et al.. Absorption, distribution, metabolism, and excretion of sepiapterin, a natural precursor of tetrahydrobiopterin. Drug Metab Dispos. 2026. doi:10.1016/j.dmd.2026.100430. PMID: 43098127 (https://pubmed.ncbi.nlm.nih.gov/43098127/).",
+    "43050731": "Blau N et al.. Phenylketonuria worldwide: geographic genotype and phenotype structure, birth prevalence and newborn-screening context. Mol Genet Metab. 2026. doi:10.1016/j.ymgme.2026.110318. PMID: 43050731 (https://pubmed.ncbi.nlm.nih.gov/43050731/).",
+    "43012090": "Giżewska M et al.. Efficacy and safety of sepiapterin versus sapropterin in people living with phenylketonuria: a plain language summary of the AMPLIPHY trial. J Comp Eff Res. 2026. doi:10.57264/cer-2026-0115. PMID: 43012090 (https://pubmed.ncbi.nlm.nih.gov/43012090/).",
+    "42766100": "Lah M et al.. Correction: Sepiapterin: A Distinct, Dual Mechanism of Action that Leads to Potential Treatment Benefits Across the Spectrum of Phenylketonuria Disease Severities. Adv Ther. 2026. doi:10.1007/s12325-026-03774-2. PMID: 42766100 (https://pubmed.ncbi.nlm.nih.gov/42766100/).",
+    "42650054": "Tummolo A et al.. Mediterranean PAH Stratification in Phenylketonuria: Tracing Historical Maps to Point Toward Clinical Phenotype and Obesity Risk. Genes (Basel). 2026. doi:10.3390/genes17080861. PMID: 42650054 (https://pubmed.ncbi.nlm.nih.gov/42650054/).",
+    "42648228": "Arnold GL et al.. Bone mineral density in participants with phenylalanine hydroxylase (PAH) deficiency: a report from the PHEFREE rare disorders consortium. Mol Genet Metab. 2026. doi:10.1016/j.ymgme.2026.110228. PMID: 42648228 (https://pubmed.ncbi.nlm.nih.gov/42648228/).",
+    "42616575": "Chaturvedi S et al.. Targeting Mutant Phenylalanine Hydroxylase With Pyrimidine-Triazole Conjugates: A Primary Framework for Candidate Chaperone-Based Strategies in Phenylketonuria. FASEB J. 2026. doi:10.1096/fj.202600321R. PMID: 42616575 (https://pubmed.ncbi.nlm.nih.gov/42616575/).",
+    "42561615": "Blau N. Sapropterin (BH4) challenge in phenylketonuria: Responder or non-responder? Mol Genet Metab. 2026. doi:10.1016/j.ymgme.2026.110226. PMID: 42561615 (https://pubmed.ncbi.nlm.nih.gov/42561615/).",
+    "42353313": "Lotnik EE et al.. Molecular Genetic and Biochemical Characterization of Hyperphenylalaninemia Based on Expanded Neonatal Screening Data from 2023 to 2024 in the Russian Federation. Int J Mol Sci. 2026. doi:10.3390/ijms27125597. PMID: 42353313 (https://pubmed.ncbi.nlm.nih.gov/42353313/).",
+    "42290321": "Güneş H et al.. Genotype-Phenotype Correlations in Phenylketonuria and Hyperphenylalaninemia: A Single-Center Study. Pediatr Int. 2026. doi:10.1111/ped.70441. PMID: 42290321 (https://pubmed.ncbi.nlm.nih.gov/42290321/).",
+    "42123950": "Jones H et al.. Nutritional and Therapeutic Strategies in Paediatric Phenylketonuria: A Narrative Literature Review. Nutrients. 2026. doi:10.3390/nu18091347. PMID: 42123950 (https://pubmed.ncbi.nlm.nih.gov/42123950/).",
+    "42119485": "Blau N. Sepiapterin: From sapropterin to next-generation therapy. Mol Genet Metab. 2026. doi:10.1016/j.ymgme.2026.110110. PMID: 42119485 (https://pubmed.ncbi.nlm.nih.gov/42119485/).",
+    "41995148": "Gao L et al.. Ethnic Bridging of Sepiapterin in Chinese and Korean Populations Based on Predictions From Genetic Polymorphism of Breast Cancer Resistance Protein. Clin Transl Sci. 2026. doi:10.1111/cts.70549. PMID: 41995148 (https://pubmed.ncbi.nlm.nih.gov/41995148/).",
+    "41723557": "Karaca M et al.. Genotype-phenotype correlations in phenylketonuria: PAH variants and BH4 responsiveness for treatment design. Hum Genomics. 2026. doi:10.1186/s40246-026-00936-9. PMID: 41723557 (https://pubmed.ncbi.nlm.nih.gov/41723557/).",
+    "41537382": "van Spronsen F et al.. Effect of long-term sepiapterin treatment on dietary phenylalanine tolerance in patients with phenylketonuria: Interim results from the phase 3 APHENITY Extension Study. Genet Med. 2026. doi:10.1016/j.gim.2026.101683. PMID: 41537382 (https://pubmed.ncbi.nlm.nih.gov/41537382/).",
+    "41532446": "Gao L et al.. No QTcF Prolongation with Sepiapterin: Results From a Thorough QT Study in Healthy Subjects at Therapeutic and Supratherapeutic Doses. J Clin Pharmacol. 2026. doi:10.1002/jcph.70149. PMID: 41532446 (https://pubmed.ncbi.nlm.nih.gov/41532446/).",
+    "41442848": "MacDonald A et al.. Dietetic guidance for nutritional management of people with phenylketonuria receiving sepiapterin. Mol Genet Metab. 2026. doi:10.1016/j.ymgme.2025.109705. PMID: 41442848 (https://pubmed.ncbi.nlm.nih.gov/41442848/).",
+    "41363942": "Muntau AC et al.. Sepiapterin as a treatment for people living with phenylketonuria: a plain language summary of the APHENITY trial. J Comp Eff Res. 2026. doi:10.57264/cer-2025-0116. PMID: 41363942 (https://pubmed.ncbi.nlm.nih.gov/41363942/).",
+    "41245228": "Peker A et al.. A Single-Center Genotype-Phenotype Correlation Cohort Study of Hyperphenylalaninemia Patients: Genetic Analysis as a Deterministic Tool for Treatment Consistency. Mol Syndromol. 2026. doi:10.1159/000548834. PMID: 41245228 (https://pubmed.ncbi.nlm.nih.gov/41245228/).",
+    "41091365": "Lamb YN. Sepiapterin: First Approval. Drugs. 2026. doi:10.1007/s40265-025-02247-0. PMID: 41091365 (https://pubmed.ncbi.nlm.nih.gov/41091365/).",
+    "41487510": "Gao L et al.. Endogenous tetrahydrobiopterin in humans: circadian rhythm, sex, race, age, and disease status. Front Pharmacol. 2025. doi:10.3389/fphar.2025.1701617. PMID: 41487510 (https://pubmed.ncbi.nlm.nih.gov/41487510/).",
+    "41377231": "Chandani HK et al.. From dietary restriction to disease-targeted therapy: Sephience TM (sepiapterin) in phenylketonuria. Ann Med Surg (Lond). 2025. doi:10.1097/MS9.0000000000004163. PMID: 41377231 (https://pubmed.ncbi.nlm.nih.gov/41377231/).",
+    "40944280": "Lo Bianco M et al.. Sapropterin Dihydrochloride Responsiveness in Phenylketonuria: A Case Series Exploring Gaps in Comprehensive Patient Monitoring. Nutrients. 2025. doi:10.3390/nu17172892. PMID: 40944280 (https://pubmed.ncbi.nlm.nih.gov/40944280/).",
+    "40767118": "Longo N et al.. Global considerations for lifelong management and therapeutic development for phenylketonuria. Genet Med. 2025. doi:10.1016/j.gim.2025.101540. PMID: 40767118 (https://pubmed.ncbi.nlm.nih.gov/40767118/).",
+    "40473815": "Klaassen K et al.. Genomic profiling, implications for genotype-based treatment of 131 patients with phenylketonuria and characterization of novel p.Pro416Leu PAH variant. Sci Rep. 2025. doi:10.1038/s41598-025-04611-2. PMID: 40473815 (https://pubmed.ncbi.nlm.nih.gov/40473815/).",
+    "40426720": "Nunes AJ et al.. The Influence of Phenylalanine Fluctuations and Intake on a 24 h Sapropterin Responsiveness Test in Patients with Phenylketonuria. Children (Basel). 2025. doi:10.3390/children12050541. PMID: 40426720 (https://pubmed.ncbi.nlm.nih.gov/40426720/).",
+    "40272408": "Williams RA et al.. Sepiapterin for the treatment of phenylketonuria. Expert Opin Pharmacother. 2025. doi:10.1080/14656566.2025.2498477. PMID: 40272408 (https://pubmed.ncbi.nlm.nih.gov/40272408/).",
+    "39940237": "Consentino MC et al.. Genotype-Phenotype Correlation in a Large Cohort of Eastern Sicilian Patients Affected by Phenylketonuria: Newborn Screening Program, Clinical Features, and Follow-Up. Nutrients. 2025. doi:10.3390/nu17030379. PMID: 39940237 (https://pubmed.ncbi.nlm.nih.gov/39940237/).",
+    "39820984": "Gao L et al.. No QT interval prolongation effect of sepiapterin: a concentration-QTc analysis of pooled data from phase 1 and phase 3 studies in healthy volunteers and patients with phenylketonuria. J Pharmacokinet Pharmacodyn. 2025. doi:10.1007/s10928-024-09948-1. PMID: 39820984 (https://pubmed.ncbi.nlm.nih.gov/39820984/).",
+    "39039323": "Balasar Ö et al.. Assessment of Pathogenic Variants in the PAH Gene and Genotype-Phenotype Correlation in Phenylketonuria Patients from Turkey. Biochem Genet. 2025. doi:10.1007/s10528-024-10892-5. PMID: 39039323 (https://pubmed.ncbi.nlm.nih.gov/39039323/).",
+    "39598323": "Gao L et al.. A Phase 1 Study to Assess the Pharmacokinetics, Food Effect, Safety, and Tolerability of Sepiapterin in Healthy Japanese and Non-Japanese Participants. Pharmaceuticals (Basel). 2024. doi:10.3390/ph17111411. PMID: 39598323 (https://pubmed.ncbi.nlm.nih.gov/39598323/).",
+    "39368832": "Harding CO. Sepiapterin: a potential new therapy for phenylketonuria. Lancet. 2024. doi:10.1016/S0140-6736(24)01819-1. PMID: 39368832 (https://pubmed.ncbi.nlm.nih.gov/39368832/).",
+    "39316278": "Gao L et al.. Clinical Assessment of Breast Cancer Resistance Protein (BCRP)-Mediated Drug-Drug Interactions of Sepiapterin with Curcumin and Rosuvastatin in Healthy Volunteers. Drugs R D. 2024. doi:10.1007/s40268-024-00488-0. PMID: 39316278 (https://pubmed.ncbi.nlm.nih.gov/39316278/).",
+    "38841329": "Öktem RM et al.. Pterin Profiling in Serum, Dried Blood Spot, and Urine Samples Using LC-MS/MS in Patients with Inherited Hyperphenylalaninemia. Mol Syndromol. 2024. doi:10.1159/000535853. PMID: 38841329 (https://pubmed.ncbi.nlm.nih.gov/38841329/).",
+    "38469087": "Upadia J et al.. Maximal dietary responsiveness after tetrahydrobiopterin (BH4) in 19 phenylalanine hydroxylase deficiency patients: What super-responders can expect. Mol Genet Metab Rep. 2024. doi:10.1016/j.ymgmr.2024.101050. PMID: 38469087 (https://pubmed.ncbi.nlm.nih.gov/38469087/).",
+    "38156759": "Gao L et al.. Relative Oral Bioavailability and Food Effects of Two Sepiapterin Formulations in Healthy Participants. Clin Pharmacol Drug Dev. 2024. doi:10.1002/cpdd.1363. PMID: 38156759 (https://pubmed.ncbi.nlm.nih.gov/38156759/).",
+    "37818795": "Nezhad SRK et al.. Genotypic variants of the tetrahydrobiopterin (BH4) biosynthesis genes in patients with hyperphenylalaninemia from different regions of Iran. Mol Genet Genomic Med. 2024. doi:10.1002/mgg3.2294. PMID: 37818795 (https://pubmed.ncbi.nlm.nih.gov/37818795/).",
+    "37946348": "Ribeiro M et al.. Dihydropteridine Reductase Deficiency - A Rare and Potentially Treatable Cause Mimicking Cerebral Palsy. Endocr Metab Immune Disord Drug Targets. 2023. doi:10.2174/0118715303279209231026044120. PMID: 37946348 (https://pubmed.ncbi.nlm.nih.gov/37946348/).",
+    "37837865": "Çıkı K et al.. Predictors of eventual requirement of phenylalanine-restricted diet in young infants with phenylalanine hydroxylase deficiency initially managed with sapropterin monotherapy. Mol Genet Metab. 2023. doi:10.1016/j.ymgme.2023.107706. PMID: 37837865 (https://pubmed.ncbi.nlm.nih.gov/37837865/).",
+    "37390778": "Huo WB et al.. Sulfonamides (SAs) exposure causes neurobehavioral toxicity at environmentally relevant concentrations (ERCs) in early development of zebrafish. Aquat Toxicol. 2023. doi:10.1016/j.aquatox.2023.106614. PMID: 37390778 (https://pubmed.ncbi.nlm.nih.gov/37390778/).",
+    "37001750": "Gao L et al.. Validation and application of volumetric absorptive microsampling (VAMS) dried blood method for phenylalanine measurement in patients with phenylketonuria. Clin Biochem. 2023. doi:10.1016/j.clinbiochem.2023.03.012. PMID: 37001750 (https://pubmed.ncbi.nlm.nih.gov/37001750/).",
+    "36646061": "Ghanei M et al.. A Comprehensive Study of Disease-Causing Variants in PAH, QDPR, PTS, and PCD Genes in Iranian Patients with Hyperphenylalaninemia: A Systematic Review. Hum Hered. 2023. doi:10.1159/000529037. PMID: 36646061 (https://pubmed.ncbi.nlm.nih.gov/36646061/).",
+    "35690318": "Khaghani F et al.. Tetrahydrobiopterin responsiveness in Phenylalanine hydroxylase deficient patients from North-east of Iran: Genotype-phenotype correlation, identification of a novel mutation and 7 new responsive genotypes. Eur J Med Genet. 2022. doi:10.1016/j.ejmg.2022.104536. PMID: 35690318 (https://pubmed.ncbi.nlm.nih.gov/35690318/).",
+    "35355500": "Çınar M et al.. Spectrum of PAH gene mutations and genotype-phenotype correlation in patients with phenylalanine hydroxylase deficiency from Turkey. J Pediatr Endocrinol Metab. 2022. doi:10.1515/jpem-2022-0047. PMID: 35355500 (https://pubmed.ncbi.nlm.nih.gov/35355500/).",
+    "35101330": "Lin C et al.. Importance of the long non-coding RNA (lncRNA) transcript HULC for the regulation of phenylalanine hydroxylase and treatment of phenylketonuria. Mol Genet Metab. 2022. doi:10.1016/j.ymgme.2022.01.004. PMID: 35101330 (https://pubmed.ncbi.nlm.nih.gov/35101330/).",
+    "34997870": "Ray S et al.. Disorders of Tetrahydrobiopterin Metabolism: Experience from South India. Metab Brain Dis. 2022. doi:10.1007/s11011-021-00889-z. PMID: 34997870 (https://pubmed.ncbi.nlm.nih.gov/34997870/).",
+    "34828281": "Vela-Amieva M et al.. An Updated PAH Mutational Spectrum of Phenylketonuria in Mexican Patients Attending a Single Center: Biochemical, Clinical-Genotyping Correlations. Genes (Basel). 2021. doi:10.3390/genes12111676. PMID: 34828281 (https://pubmed.ncbi.nlm.nih.gov/34828281/).",
+    "34014443": "Çıkı K et al.. DNACJ12 deficiency in patients with unexplained hyperphenylalaninemia: two new patients and a novel variant. Metab Brain Dis. 2021. doi:10.1007/s11011-021-00753-0. PMID: 34014443 (https://pubmed.ncbi.nlm.nih.gov/34014443/).",
+    "33977029": "Bozaci AE et al.. Tetrahydrobiopterin deficiencies: Lesson from clinical experience. JIMD Rep. 2021. doi:10.1002/jmd2.12199. PMID: 33977029 (https://pubmed.ncbi.nlm.nih.gov/33977029/).",
+    "33824313": "Aubi O et al.. The Pah-R261Q mouse reveals oxidative stress associated with amyloid-like hepatic aggregation of mutant phenylalanine hydroxylase. Nat Commun. 2021. doi:10.1038/s41467-021-22107-1. PMID: 33824313 (https://pubmed.ncbi.nlm.nih.gov/33824313/).",
+    "33491267": "Lopez A et al.. In silico screening and molecular dynamics simulation of deleterious PAH mutations responsible for phenylketonuria genetic disorder. Proteins. 2021. doi:10.1002/prot.26051. PMID: 33491267 (https://pubmed.ncbi.nlm.nih.gov/33491267/).",
+    "31924462": "van Wegberg AMJ et al.. Does the 48-hour BH4 loading test miss responsive PKU patients? Mol Genet Metab. 2020. doi:10.1016/j.ymgme.2019.12.011. PMID: 31924462 (https://pubmed.ncbi.nlm.nih.gov/31924462/).",
+    "31503351": "Evers RAF et al.. The first European guidelines on phenylketonuria: Usefulness and implications for BH4 responsiveness testing. J Inherit Metab Dis. 2020. doi:10.1002/jimd.12173. PMID: 31503351 (https://pubmed.ncbi.nlm.nih.gov/31503351/).",
+    "31623983": "Rajabi F et al.. Phenylalanine hydroxylase genotype-phenotype associations in the United States: A single center study. Mol Genet Metab. 2019. doi:10.1016/j.ymgme.2019.09.004. PMID: 31623983 (https://pubmed.ncbi.nlm.nih.gov/31623983/).",
+    "31453106": "Smith N et al.. Exploratory study of the effect of one week of orally administered CNSA-001 (sepiapterin) on CNS levels of tetrahydrobiopterin, dihydrobiopterin and monoamine neurotransmitter metabolites in healthy volunteers. Mol Genet Metab Rep. 2019. doi:10.1016/j.ymgmr.2019.100500. PMID: 31453106 (https://pubmed.ncbi.nlm.nih.gov/31453106/).",
+    "31332730": "Kuznetcova I et al.. The study of the full spectrum of variants leading to hyperphenylalaninemia have revealed 10 new variants in the PAH gene. Metab Brain Dis. 2019. doi:10.1007/s11011-019-00461-w. PMID: 31332730 (https://pubmed.ncbi.nlm.nih.gov/31332730/).",
+    "31103398": "Muntau AC et al.. International best practice for the evaluation of responsiveness to sapropterin dihydrochloride in patients with phenylketonuria. Mol Genet Metab. 2019. doi:10.1016/j.ymgme.2019.04.004. PMID: 31103398 (https://pubmed.ncbi.nlm.nih.gov/31103398/).",
+    "31102715": "Zhang X et al.. In vitro residual activities in 20 variants of phenylalanine hydroxylase and genotype-phenotype correlation in phenylketonuria patients. Gene. 2019. doi:10.1016/j.gene.2019.05.029. PMID: 31102715 (https://pubmed.ncbi.nlm.nih.gov/31102715/).",
+    "30922814": "Smith N et al.. Phase I clinical evaluation of CNSA-001 (sepiapterin), a novel pharmacological treatment for phenylketonuria and tetrahydrobiopterin deficiencies, in healthy volunteers. Mol Genet Metab. 2019. doi:10.1016/j.ymgme.2019.02.001. PMID: 30922814 (https://pubmed.ncbi.nlm.nih.gov/30922814/).",
+    "30829006": "Vieira Neto E. Genotype-phenotype correlations and BH<sub>4</sub> estimated responsiveness in patients with phenylketonuria from Rio de Janeiro, Southeast Brazil. . 2019. doi:10.1002/mgg3.610. PMID: 30829006 (https://pubmed.ncbi.nlm.nih.gov/30829006/).",
+    "29654578": "Klaassen K et al.. Functional Characterization of Novel Phenylalanine Hydroxylase p.Gln226Lys Mutation Revealed Its Non-responsiveness to Tetrahydrobiopterin Treatment in Hepatoma Cellular Model. Biochem Genet. 2018. doi:10.1007/s10528-018-9858-5. PMID: 29654578 (https://pubmed.ncbi.nlm.nih.gov/29654578/).",
+    "28754886": "Zhu T. The Predictive Value of Genetic Analyses in the Diagnosis of Tetrahydrobiopterin (BH4)-Responsiveness in Chinese Phenylalanine Hydroxylase Deficiency Patients. . 2017. doi:10.1038/s41598-017-06462-y. PMID: 28754886 (https://pubmed.ncbi.nlm.nih.gov/28754886/)."
   },
   "landmark_references": [
     {
@@ -526,8 +612,8 @@
           "42775060",
           "42942947"
         ],
-        "summary_en": "Clinical improvement under oral sepiapterin (60 mg/kg/day) documented in 3/3 published carriers (Lubout_P1, Lubout_P5, Pinto_P3).",
-        "summary_de": "Klinisches Ansprechen unter oralem Sepiapterin (60 mg/kg/Tag) bei 3/3 publizierten Trägern dokumentiert (Lubout_P1, Lubout_P5, Pinto_P3)."
+        "summary_en": "Clinical improvement under oral sepiapterin (60 mg/kg/day) documented in 3/3 published carriers (Lubout_P1, Lubout_P5, Pinto_P3; PMID 42775060, PMID 42942947).",
+        "summary_de": "Klinisches Ansprechen unter oralem Sepiapterin (60 mg/kg/Tag) bei 3/3 publizierten Trägern dokumentiert (Lubout_P1, Lubout_P5, Pinto_P3; PMID 42775060, PMID 42942947)."
       },
       "pubmed_watch": [
         {
@@ -765,18 +851,7 @@
       "biopku_cdna": "c.292T>G",
       "kuvan_bh4": null,
       "sepiapterin": null,
-      "pubmed_watch": [
-        {
-          "pmid": "26322415",
-          "year": "2015",
-          "journal": "",
-          "title": "Correlation between genotype and the tetrahydrobiopterin-responsive phenotype in Chinese patients with phenylketonuria.",
-          "drug_tags": [
-            "Kuvan / Sapropterin (BH4)"
-          ],
-          "url": "https://pubmed.ncbi.nlm.nih.gov/26322415/"
-        }
-      ]
+      "pubmed_watch": []
     },
     "D101N": {
       "var": "D101N",
@@ -1938,21 +2013,10 @@
         "pmids": [
           "42775060"
         ],
-        "summary_en": "Clinical improvement under oral sepiapterin (60 mg/kg/day) documented in 1/1 published carriers (Lubout_P7) (compound het p.[Arg241Cys];[Arg261Pro], allele effects not separated).",
-        "summary_de": "Klinisches Ansprechen unter oralem Sepiapterin (60 mg/kg/Tag) bei 1/1 publizierten Trägern dokumentiert (Lubout_P7) (compound-heterozygot p.[Arg241Cys];[Arg261Pro], Einzelallel-Effekt nicht getrennt)."
+        "summary_en": "Clinical improvement under oral sepiapterin (60 mg/kg/day) documented in 1/1 published carriers (Lubout_P7; PMID 42775060) (compound het p.[Arg241Cys];[Arg261Pro], allele effects not separated).",
+        "summary_de": "Klinisches Ansprechen unter oralem Sepiapterin (60 mg/kg/Tag) bei 1/1 publizierten Trägern dokumentiert (Lubout_P7; PMID 42775060) (compound-heterozygot p.[Arg241Cys];[Arg261Pro], Einzelallel-Effekt nicht getrennt)."
       },
-      "pubmed_watch": [
-        {
-          "pmid": "26322415",
-          "year": "2015",
-          "journal": "",
-          "title": "Correlation between genotype and the tetrahydrobiopterin-responsive phenotype in Chinese patients with phenylketonuria.",
-          "drug_tags": [
-            "Kuvan / Sapropterin (BH4)"
-          ],
-          "url": "https://pubmed.ncbi.nlm.nih.gov/26322415/"
-        }
-      ]
+      "pubmed_watch": []
     },
     "R241H": {
       "var": "R241H",
@@ -2320,8 +2384,8 @@
         "pmids": [
           "42775060"
         ],
-        "summary_en": "Clinical improvement under oral sepiapterin (60 mg/kg/day) documented in 1/1 published carriers (Lubout_P7) (compound het p.[Arg241Cys];[Arg261Pro], allele effects not separated).",
-        "summary_de": "Klinisches Ansprechen unter oralem Sepiapterin (60 mg/kg/Tag) bei 1/1 publizierten Trägern dokumentiert (Lubout_P7) (compound-heterozygot p.[Arg241Cys];[Arg261Pro], Einzelallel-Effekt nicht getrennt)."
+        "summary_en": "Clinical improvement under oral sepiapterin (60 mg/kg/day) documented in 1/1 published carriers (Lubout_P7; PMID 42775060) (compound het p.[Arg241Cys];[Arg261Pro], allele effects not separated).",
+        "summary_de": "Klinisches Ansprechen unter oralem Sepiapterin (60 mg/kg/Tag) bei 1/1 publizierten Trägern dokumentiert (Lubout_P7; PMID 42775060) (compound-heterozygot p.[Arg241Cys];[Arg261Pro], Einzelallel-Effekt nicht getrennt)."
       },
       "pubmed_watch": []
     },
@@ -2362,8 +2426,8 @@
           "42775060",
           "42942947"
         ],
-        "summary_en": "Clinical improvement under oral sepiapterin (60 mg/kg/day) documented in 3/3 published carriers (Lubout_P2, Pinto_P1, Pinto_P5).",
-        "summary_de": "Klinisches Ansprechen unter oralem Sepiapterin (60 mg/kg/Tag) bei 3/3 publizierten Trägern dokumentiert (Lubout_P2, Pinto_P1, Pinto_P5)."
+        "summary_en": "Clinical improvement under oral sepiapterin (60 mg/kg/day) documented in 3/3 published carriers (Lubout_P2, Pinto_P1, Pinto_P5; PMID 42775060, PMID 42942947).",
+        "summary_de": "Klinisches Ansprechen unter oralem Sepiapterin (60 mg/kg/Tag) bei 3/3 publizierten Trägern dokumentiert (Lubout_P2, Pinto_P1, Pinto_P5; PMID 42775060, PMID 42942947)."
       },
       "pubmed_watch": [
         {
@@ -3133,8 +3197,8 @@
         "pmids": [
           "42942947"
         ],
-        "summary_en": "Clinical improvement under oral sepiapterin (60 mg/kg/day) documented in 1/1 published carriers (Pinto_P2) (compound het p.[Ala309Val];[Glu368Gly], allele effects not separated).",
-        "summary_de": "Klinisches Ansprechen unter oralem Sepiapterin (60 mg/kg/Tag) bei 1/1 publizierten Trägern dokumentiert (Pinto_P2) (compound-heterozygot p.[Ala309Val];[Glu368Gly], Einzelallel-Effekt nicht getrennt)."
+        "summary_en": "Clinical improvement under oral sepiapterin (60 mg/kg/day) documented in 1/1 published carriers (Pinto_P2; PMID 42942947) (compound het p.[Ala309Val];[Glu368Gly], allele effects not separated).",
+        "summary_de": "Klinisches Ansprechen unter oralem Sepiapterin (60 mg/kg/Tag) bei 1/1 publizierten Trägern dokumentiert (Pinto_P2; PMID 42942947) (compound-heterozygot p.[Ala309Val];[Glu368Gly], Einzelallel-Effekt nicht getrennt)."
       },
       "pubmed_watch": [
         {
@@ -3364,18 +3428,7 @@
       "biopku_cdna": "c.964G>A",
       "kuvan_bh4": null,
       "sepiapterin": null,
-      "pubmed_watch": [
-        {
-          "pmid": "26322415",
-          "year": "2015",
-          "journal": "",
-          "title": "Correlation between genotype and the tetrahydrobiopterin-responsive phenotype in Chinese patients with phenylketonuria.",
-          "drug_tags": [
-            "Kuvan / Sapropterin (BH4)"
-          ],
-          "url": "https://pubmed.ncbi.nlm.nih.gov/26322415/"
-        }
-      ]
+      "pubmed_watch": []
     },
     "I324N": {
       "var": "I324N",
@@ -3543,8 +3596,8 @@
           "42775060",
           "42942947"
         ],
-        "summary_en": "Clinical improvement under oral sepiapterin (60 mg/kg/day) documented in 2/2 published carriers (Lubout_P8, Pinto_P7) (improved clinically despite negative fixed-75-uM COS-7 cell assay: -5.35 pp).",
-        "summary_de": "Klinisches Ansprechen unter oralem Sepiapterin (60 mg/kg/Tag) bei 2/2 publizierten Trägern dokumentiert (Lubout_P8, Pinto_P7) (klinisch klares Ansprechen trotz negativem Fix-75-µM-COS-7-Zellassay: -5,35 pp)."
+        "summary_en": "Clinical improvement under oral sepiapterin (60 mg/kg/day) documented in 2/2 published carriers (Lubout_P8, Pinto_P7; PMID 42775060, PMID 42942947) (improved clinically despite negative fixed-75-uM COS-7 cell assay: -5.35 pp).",
+        "summary_de": "Klinisches Ansprechen unter oralem Sepiapterin (60 mg/kg/Tag) bei 2/2 publizierten Trägern dokumentiert (Lubout_P8, Pinto_P7; PMID 42775060, PMID 42942947) (klinisch klares Ansprechen trotz negativem Fix-75-µM-COS-7-Zellassay: -5,35 pp)."
       },
       "pubmed_watch": []
     },
@@ -3755,8 +3808,8 @@
         "pmids": [
           "42942947"
         ],
-        "summary_en": "Clinical improvement under oral sepiapterin (60 mg/kg/day) documented in 1/1 published carriers (Pinto_P2) (compound het p.[Ala309Val];[Glu368Gly], allele effects not separated).",
-        "summary_de": "Klinisches Ansprechen unter oralem Sepiapterin (60 mg/kg/Tag) bei 1/1 publizierten Trägern dokumentiert (Pinto_P2) (compound-heterozygot p.[Ala309Val];[Glu368Gly], Einzelallel-Effekt nicht getrennt)."
+        "summary_en": "Clinical improvement under oral sepiapterin (60 mg/kg/day) documented in 1/1 published carriers (Pinto_P2; PMID 42942947) (compound het p.[Ala309Val];[Glu368Gly], allele effects not separated).",
+        "summary_de": "Klinisches Ansprechen unter oralem Sepiapterin (60 mg/kg/Tag) bei 1/1 publizierten Trägern dokumentiert (Pinto_P2; PMID 42942947) (compound-heterozygot p.[Ala309Val];[Glu368Gly], Einzelallel-Effekt nicht getrennt)."
       },
       "pubmed_watch": []
     },
@@ -4265,8 +4318,8 @@
         "pmids": [
           "42942947"
         ],
-        "summary_en": "Clinical improvement under oral sepiapterin (60 mg/kg/day) documented in 2/2 published carriers (Pinto_P4, Pinto_P6) (both siblings were prior sapropterin/Kuvan nonresponders, paired with p.Arg408Trp).",
-        "summary_de": "Klinisches Ansprechen unter oralem Sepiapterin (60 mg/kg/Tag) bei 2/2 publizierten Trägern dokumentiert (Pinto_P4, Pinto_P6) (beide Geschwister waren zuvor Kuvan-/Sapropterin-Nonresponder, gepaart mit p.Arg408Trp)."
+        "summary_en": "Clinical improvement under oral sepiapterin (60 mg/kg/day) documented in 2/2 published carriers (Pinto_P4, Pinto_P6; PMID 42942947) (both siblings were prior sapropterin/Kuvan nonresponders, paired with p.Arg408Trp).",
+        "summary_de": "Klinisches Ansprechen unter oralem Sepiapterin (60 mg/kg/Tag) bei 2/2 publizierten Trägern dokumentiert (Pinto_P4, Pinto_P6; PMID 42942947) (beide Geschwister waren zuvor Kuvan-/Sapropterin-Nonresponder, gepaart mit p.Arg408Trp)."
       },
       "pubmed_watch": []
     },
@@ -4468,8 +4521,8 @@
         "pmids": [
           "42775060"
         ],
-        "summary_en": "Clinical improvement under oral sepiapterin (60 mg/kg/day) documented in 1/1 published carriers (Lubout_P6).",
-        "summary_de": "Klinisches Ansprechen unter oralem Sepiapterin (60 mg/kg/Tag) bei 1/1 publizierten Trägern dokumentiert (Lubout_P6)."
+        "summary_en": "Clinical improvement under oral sepiapterin (60 mg/kg/day) documented in 1/1 published carriers (Lubout_P6; PMID 42775060).",
+        "summary_de": "Klinisches Ansprechen unter oralem Sepiapterin (60 mg/kg/Tag) bei 1/1 publizierten Trägern dokumentiert (Lubout_P6; PMID 42775060)."
       },
       "pubmed_watch": [
         {
@@ -4577,18 +4630,7 @@
       "biopku_cdna": "c.1256A>G",
       "kuvan_bh4": null,
       "sepiapterin": null,
-      "pubmed_watch": [
-        {
-          "pmid": "26322415",
-          "year": "2015",
-          "journal": "",
-          "title": "Correlation between genotype and the tetrahydrobiopterin-responsive phenotype in Chinese patients with phenylketonuria.",
-          "drug_tags": [
-            "Kuvan / Sapropterin (BH4)"
-          ],
-          "url": "https://pubmed.ncbi.nlm.nih.gov/26322415/"
-        }
-      ]
+      "pubmed_watch": []
     },
     "I421T": {
       "var": "I421T",
@@ -5443,7 +5485,7 @@
       "mentioned_pah_variants": [],
       "url": "https://pubmed.ncbi.nlm.nih.gov/39368832/",
       "source": "PubMed",
-      "is_new": true
+      "is_new": false
     },
     {
       "pmid": "39316278",
@@ -5462,7 +5504,7 @@
       "mentioned_pah_variants": [],
       "url": "https://pubmed.ncbi.nlm.nih.gov/39316278/",
       "source": "PubMed",
-      "is_new": true
+      "is_new": false
     },
     {
       "pmid": "38841329",
@@ -5481,7 +5523,7 @@
       "mentioned_pah_variants": [],
       "url": "https://pubmed.ncbi.nlm.nih.gov/38841329/",
       "source": "PubMed",
-      "is_new": true
+      "is_new": false
     },
     {
       "pmid": "38469087",
@@ -5499,7 +5541,7 @@
       "mentioned_pah_variants": [],
       "url": "https://pubmed.ncbi.nlm.nih.gov/38469087/",
       "source": "PubMed",
-      "is_new": true
+      "is_new": false
     },
     {
       "pmid": "38156759",
@@ -5518,7 +5560,7 @@
       "mentioned_pah_variants": [],
       "url": "https://pubmed.ncbi.nlm.nih.gov/38156759/",
       "source": "PubMed",
-      "is_new": true
+      "is_new": false
     },
     {
       "pmid": "37818795",
@@ -5537,7 +5579,7 @@
       "mentioned_pah_variants": [],
       "url": "https://pubmed.ncbi.nlm.nih.gov/37818795/",
       "source": "PubMed",
-      "is_new": true
+      "is_new": false
     },
     {
       "pmid": "37946348",
@@ -5555,7 +5597,7 @@
       "mentioned_pah_variants": [],
       "url": "https://pubmed.ncbi.nlm.nih.gov/37946348/",
       "source": "PubMed",
-      "is_new": true
+      "is_new": false
     },
     {
       "pmid": "37837865",
@@ -5573,7 +5615,7 @@
       "mentioned_pah_variants": [],
       "url": "https://pubmed.ncbi.nlm.nih.gov/37837865/",
       "source": "PubMed",
-      "is_new": true
+      "is_new": false
     },
     {
       "pmid": "37390778",
@@ -5591,7 +5633,7 @@
       "mentioned_pah_variants": [],
       "url": "https://pubmed.ncbi.nlm.nih.gov/37390778/",
       "source": "PubMed",
-      "is_new": true
+      "is_new": false
     },
     {
       "pmid": "37001750",
@@ -5610,7 +5652,7 @@
       "mentioned_pah_variants": [],
       "url": "https://pubmed.ncbi.nlm.nih.gov/37001750/",
       "source": "PubMed",
-      "is_new": true
+      "is_new": false
     },
     {
       "pmid": "36646061",
@@ -5628,7 +5670,7 @@
       "mentioned_pah_variants": [],
       "url": "https://pubmed.ncbi.nlm.nih.gov/36646061/",
       "source": "PubMed",
-      "is_new": true
+      "is_new": false
     },
     {
       "pmid": "35690318",
@@ -5651,7 +5693,7 @@
       ],
       "url": "https://pubmed.ncbi.nlm.nih.gov/35690318/",
       "source": "PubMed",
-      "is_new": true
+      "is_new": false
     },
     {
       "pmid": "35355500",
@@ -5674,7 +5716,7 @@
       ],
       "url": "https://pubmed.ncbi.nlm.nih.gov/35355500/",
       "source": "PubMed",
-      "is_new": true
+      "is_new": false
     },
     {
       "pmid": "35101330",
@@ -5694,7 +5736,7 @@
       ],
       "url": "https://pubmed.ncbi.nlm.nih.gov/35101330/",
       "source": "PubMed",
-      "is_new": true
+      "is_new": false
     },
     {
       "pmid": "34997870",
@@ -5712,7 +5754,7 @@
       "mentioned_pah_variants": [],
       "url": "https://pubmed.ncbi.nlm.nih.gov/34997870/",
       "source": "PubMed",
-      "is_new": true
+      "is_new": false
     },
     {
       "pmid": "34973284",
@@ -5731,7 +5773,7 @@
       "mentioned_pah_variants": [],
       "url": "https://pubmed.ncbi.nlm.nih.gov/34973284/",
       "source": "PubMed",
-      "is_new": true
+      "is_new": false
     },
     {
       "pmid": "34828281",
@@ -5751,7 +5793,7 @@
       ],
       "url": "https://pubmed.ncbi.nlm.nih.gov/34828281/",
       "source": "PubMed",
-      "is_new": true
+      "is_new": false
     },
     {
       "pmid": "34014443",
@@ -5769,7 +5811,7 @@
       "mentioned_pah_variants": [],
       "url": "https://pubmed.ncbi.nlm.nih.gov/34014443/",
       "source": "PubMed",
-      "is_new": true
+      "is_new": false
     },
     {
       "pmid": "33977029",
@@ -5788,7 +5830,7 @@
       "mentioned_pah_variants": [],
       "url": "https://pubmed.ncbi.nlm.nih.gov/33977029/",
       "source": "PubMed",
-      "is_new": true
+      "is_new": false
     },
     {
       "pmid": "33824313",
@@ -5808,7 +5850,7 @@
       ],
       "url": "https://pubmed.ncbi.nlm.nih.gov/33824313/",
       "source": "PubMed",
-      "is_new": true
+      "is_new": false
     },
     {
       "pmid": "33491267",
@@ -5829,7 +5871,7 @@
       ],
       "url": "https://pubmed.ncbi.nlm.nih.gov/33491267/",
       "source": "PubMed",
-      "is_new": true
+      "is_new": false
     },
     {
       "pmid": "32668217",
@@ -5851,7 +5893,7 @@
       ],
       "url": "https://pubmed.ncbi.nlm.nih.gov/32668217/",
       "source": "PubMed",
-      "is_new": true
+      "is_new": false
     },
     {
       "pmid": "31924462",
@@ -5869,7 +5911,7 @@
       "mentioned_pah_variants": [],
       "url": "https://pubmed.ncbi.nlm.nih.gov/31924462/",
       "source": "PubMed",
-      "is_new": true
+      "is_new": false
     },
     {
       "pmid": "31503351",
@@ -5887,7 +5929,7 @@
       "mentioned_pah_variants": [],
       "url": "https://pubmed.ncbi.nlm.nih.gov/31503351/",
       "source": "PubMed",
-      "is_new": true
+      "is_new": false
     },
     {
       "pmid": "31623983",
@@ -5910,7 +5952,7 @@
       ],
       "url": "https://pubmed.ncbi.nlm.nih.gov/31623983/",
       "source": "PubMed",
-      "is_new": true
+      "is_new": false
     },
     {
       "pmid": "31453106",
@@ -5929,7 +5971,7 @@
       "mentioned_pah_variants": [],
       "url": "https://pubmed.ncbi.nlm.nih.gov/31453106/",
       "source": "PubMed",
-      "is_new": true
+      "is_new": false
     },
     {
       "pmid": "31332730",
@@ -5947,7 +5989,7 @@
       "mentioned_pah_variants": [],
       "url": "https://pubmed.ncbi.nlm.nih.gov/31332730/",
       "source": "PubMed",
-      "is_new": true
+      "is_new": false
     },
     {
       "pmid": "31103398",
@@ -5965,7 +6007,7 @@
       "mentioned_pah_variants": [],
       "url": "https://pubmed.ncbi.nlm.nih.gov/31103398/",
       "source": "PubMed",
-      "is_new": true
+      "is_new": false
     },
     {
       "pmid": "31102715",
@@ -6000,7 +6042,7 @@
       ],
       "url": "https://pubmed.ncbi.nlm.nih.gov/31102715/",
       "source": "PubMed",
-      "is_new": true
+      "is_new": false
     },
     {
       "pmid": "30922814",
@@ -6019,7 +6061,7 @@
       "mentioned_pah_variants": [],
       "url": "https://pubmed.ncbi.nlm.nih.gov/30922814/",
       "source": "PubMed",
-      "is_new": true
+      "is_new": false
     },
     {
       "pmid": "30829006",
@@ -6044,7 +6086,7 @@
       ],
       "url": "https://pubmed.ncbi.nlm.nih.gov/30829006/",
       "source": "Europe PMC",
-      "is_new": true
+      "is_new": false
     },
     {
       "pmid": "29654578",
@@ -6065,7 +6107,7 @@
       ],
       "url": "https://pubmed.ncbi.nlm.nih.gov/29654578/",
       "source": "PubMed",
-      "is_new": true
+      "is_new": false
     },
     {
       "pmid": "28754886",
@@ -6083,7 +6125,7 @@
       "mentioned_pah_variants": [],
       "url": "https://pubmed.ncbi.nlm.nih.gov/28754886/",
       "source": "Europe PMC",
-      "is_new": true
+      "is_new": false
     }
   ]
 }

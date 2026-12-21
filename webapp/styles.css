@@ -706,7 +706,7 @@ table.data-table tbody tr.selected { background: var(--accent-soft); }
 }
 .letter-textarea {
   width: 100%;
-  min-height: 152px;
+  min-height: 245px;
   padding: 0.65rem 0.75rem;
   border: 1px solid var(--border);
   border-radius: 6px;
