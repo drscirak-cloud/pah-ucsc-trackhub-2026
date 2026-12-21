@@ -132,7 +132,11 @@
     <div class="tabs-shell">
       <div class="tablist" role="tablist" aria-label="PAH Portal Sections">
         <button type="button" role="tab" id="tab-atlas" class="tab-btn" aria-selected="true" data-target="panel-atlas">
-          Variant Lookup (8,569)
+          Variant Lookup &amp; Arztbrief (8,569)
+        </button>
+        <button type="button" role="tab" id="tab-literature" class="tab-btn" aria-selected="false" data-target="panel-literature">
+          <span class="patient-only">PAH-PKU Knowledge &amp; Monthly Literature</span>
+          <span class="expert-only">PAH-PKU Literature, Kuvan/Sepiapterin &amp; PubMed Watch</span>
         </button>
         <button type="button" role="tab" id="tab-benchmarks" class="tab-btn" aria-selected="false" data-target="panel-benchmarks">
           <span class="patient-only">Published Lab &amp; Patient Data</span>
@@ -161,8 +165,8 @@
               Click any row to see where the change sits in the 3D enzyme, what published cell assays showed, and whether clinical patient data exist.
             </div>
             <div class="quickstart-step">
-              <strong>3. Talk to Your Metabolic Team</strong>
-              A negative laboratory cell test never rules out clinical benefit from sepiapterin or BH<sub>4</sub>. Both copies of <em>PAH</em> matter.
+              <strong>3. Copy Referenced Letter Snippet (Arztbrief)</strong>
+              Every variant card provides a German/English clinical text snippet with Kuvan/BH<sub>4</sub> &amp; sepiapterin response counts and verified PubMed PMIDs for clinical letters.
             </div>
           </div>
           <div class="quickstart-grid expert-only">
@@ -183,8 +187,8 @@
 
         <div class="controls-bar">
           <label class="field field-grow">
-            <span>Search Variant, Protein Change, or Residue</span>
-            <input type="search" id="atlas-search" placeholder="e.g. p.Arg261Gln, p.Leu348Val, I65T, 408, Exon 7" autocomplete="off">
+            <span>Search Variant, cDNA, Protein Change, or Residue</span>
+            <input type="search" id="atlas-search" placeholder="e.g. p.Arg261Gln, p.Leu348Val, c.1042C&gt;G, I65T, 408, Exon 7" autocomplete="off">
           </label>
           <label class="field">
             <span>Structural Zone</span>
@@ -202,11 +206,13 @@
             <span>Evidence Filter</span>
             <select id="atlas-subset">
               <option value="ALL">All substitutions (8,588)</option>
+              <option value="KUVAN_LIT">Curated Kuvan / BH4 Literature (36)</option>
+              <option value="CLIN_SEP">Published Sepiapterin Clinical Cases (11 alleles / 15 pts)</option>
+              <option value="BIOPKU_APV">Has BIOPKU APV &amp; Phenotype (298)</option>
+              <option value="PUBMED_WATCH">Mentioned in Monthly PubMed Watch (43)</option>
               <option value="COS7">Tested in COS-7 assays (57)</option>
               <option value="COS7_RESP">COS-7 Responders &ge; +2 pp (16)</option>
-              <option value="CLIN_BH4">Clinical BH4 16-Allele Bridge (16)</option>
-              <option value="CLIN_SEP">Published Sepiapterin Patient Series</option>
-              <option value="APV">Has BIOPKU APV (48)</option>
+              <option value="CLIN_BH4">Top-16 Clinical BH4 Bridge (16 / 2,881 carriers)</option>
             </select>
           </label>
           <label class="field expert-only">
@@ -270,11 +276,211 @@
                 <th class="num expert-only">Glu286 (&Aring;)</th>
                 <th class="num expert-only">Pack 8&Aring;</th>
                 <th class="num expert-only">Grantham</th>
-                <th>Lab &amp; Clinical Data</th>
+                <th>Kuvan / BH<sub>4</sub> Response (Cases)</th>
+                <th>Sepiapterin Response (Cases)</th>
+                <th>COS-7 / BIOPKU / Watch</th>
               </tr>
             </thead>
             <tbody id="atlas-tbody"></tbody>
           </table>
+        </div>
+      </section>
+
+      <!-- TAB 2: LITERATURE-BACKED PAH-PKU PRIMER & MONTHLY PUBMED/EUROPE PMC WATCH -->
+      <section role="tabpanel" id="panel-literature" class="tab-panel" aria-labelledby="tab-literature">
+        <div id="lit-watch-status" class="watch-status-bar">
+          <div>
+            <strong>Automated Monthly Literature Routine (PubMed &amp; Europe PMC):</strong>
+            <span id="lit-last-updated">Loading verified literature feed...</span>
+          </div>
+          <div class="header-actions">
+            <a class="btn btn-sm" href="webapp/data/literature_evidence.json" target="_blank" rel="noopener">View Raw Feed (JSON)</a>
+            <a class="btn btn-sm" href="https://github.com/drscirak-cloud/pah-ucsc-trackhub-2026/actions/workflows/monthly-literature-update.yml" target="_blank" rel="noopener">GitHub Monthly Schedule</a>
+          </div>
+        </div>
+
+        <!-- DUAL-AUDIENCE LITERATURE PRIMER: PATIENTS & CLINICIANS VIEW -->
+        <div class="patient-only">
+          <div class="lit-grid">
+            <article class="card">
+              <h3>1. What Is <em>PAH</em> Deficiency (Phenylketonuria / PKU)?</h3>
+              <p>Phenylketonuria (PKU) is an autosomal recessive metabolic condition caused by biallelic pathogenic variants in the hepatic <em>PAH</em> gene (chromosome 12q23.2), encoding phenylalanine hydroxylase
+                <a class="pmid-link" target="_blank" rel="noopener" href="https://pubmed.ncbi.nlm.nih.gov/20971365/">PMID 20971365</a>.
+                PAH converts dietary phenylalanine (Phe) into tyrosine using tetrahydrobiopterin (BH<sub>4</sub>) and catalytic iron. Reduced PAH activity elevates blood Phe; untreated levels injure the developing brain, whereas early newborn screening and lifelong Phe control prevent cognitive impairment
+                <a class="pmid-link" target="_blank" rel="noopener" href="https://pubmed.ncbi.nlm.nih.gov/40378670/">PMID 40378670</a>.
+              </p>
+              <p><strong>Metabolic classes (untreated Phe):</strong> Classic PKU (<code>cPKU</code>, &gt; 1,200 &mu;mol/L), mild PKU (<code>mPKU</code>, 600&ndash;1,200 &mu;mol/L), and mild hyperphenylalaninemia (<code>MHP/HPA</code>, &lt; 600 &mu;mol/L). European guidelines recommend target blood Phe &lt; 360 &mu;mol/L in children (&lt; 12 yr) and pregnancy, and &lt; 600 &mu;mol/L in older adolescents/adults
+                <a class="pmid-link" target="_blank" rel="noopener" href="https://pubmed.ncbi.nlm.nih.gov/40378670/">PMID 40378670</a>.
+                Primary BH<sub>4</sub> synthesis/regeneration defects and <em>DNAJC12</em> co-chaperone deficiency must be excluded in every hyperphenylalaninemia workup
+                <a class="pmid-link" target="_blank" rel="noopener" href="https://pubmed.ncbi.nlm.nih.gov/28132689/">PMID 28132689</a>.
+              </p>
+            </article>
+
+            <article class="card">
+              <h3>2. Kuvan (Sapropterin / BH<sub>4</sub>) vs. Sepiapterin (Sephience)</h3>
+              <p><strong>Kuvan (sapropterin dihydrochloride)</strong> supplies synthetic oral (6<em>R</em>)-BH<sub>4</sub> to stabilize misfolded PAH variants and enhance residual enzyme activity; responsiveness is strongest in alleles with higher BIOPKU Allelic Phenotype Values (APV)
+                <a class="pmid-link" target="_blank" rel="noopener" href="https://pubmed.ncbi.nlm.nih.gov/29997390/">PMID 29997390</a>
+                <a class="pmid-link" target="_blank" rel="noopener" href="https://pubmed.ncbi.nlm.nih.gov/42324069/">PMID 42324069</a>
+                <a class="pmid-link" target="_blank" rel="noopener" href="https://pubmed.ncbi.nlm.nih.gov/43099690/">PMID 43099690</a>.
+              </p>
+              <p><strong>Sepiapterin (Sephience, PTC923)</strong> is a natural precursor of BH<sub>4</sub> with a dual mechanism: active cellular uptake and enzymatic conversion via sepiapterin reductase yields higher, sustained intracellular BH<sub>4</sub> levels alongside direct chaperone stabilization
+                <a class="pmid-link" target="_blank" rel="noopener" href="https://pubmed.ncbi.nlm.nih.gov/42250073/">PMID 42250073</a>.
+                In the phase 3 APHENITY trial, oral sepiapterin reduced blood Phe by 63% across genotypes
+                <a class="pmid-link" target="_blank" rel="noopener" href="https://pubmed.ncbi.nlm.nih.gov/39368841/">PMID 39368841</a>;
+                in AMPLIPHY it achieved a 70% greater Phe reduction than maximal sapropterin
+                <a class="pmid-link" target="_blank" rel="noopener" href="https://pubmed.ncbi.nlm.nih.gov/41616812/">PMID 41616812</a>,
+                and FDA review confirmed &ge; 30% Phe reduction in 24/56 (43%) prior BH<sub>4</sub> nonresponders.
+              </p>
+            </article>
+
+            <article class="card">
+              <h3>3. Practical Guidance for Clinical Letters (Arztbriefe)</h3>
+              <p>Metabolic clinicians can look up any of the 8,569 <em>PAH</em> missense variants in <strong>Tab 1 (Variant Lookup)</strong>, inspect published <strong>Kuvan / BH<sub>4</sub></strong> and <strong>Sepiapterin</strong> case counts with PMIDs, optionally enter the patient's second allele, and copy a ready-to-paste <strong>German or English Arztbrief text snippet</strong> with one click.</p>
+              <p><strong>Key safeguard:</strong> Both <em>PAH</em> alleles determine clinical phenotype (typically driven by the milder allele, with exceptions such as negative interallelic complementation by <code>p.Arg408Trp</code>
+                <a class="pmid-link" target="_blank" rel="noopener" href="https://pubmed.ncbi.nlm.nih.gov/16545551/">PMID 16545551</a>).
+                A negative single-variant COS-7 assay never excludes clinical benefit: in published sepiapterin cohorts, 5/6 patients carrying only proximal-pocket or core missense variants (including both <code>p.Leu348Val</code> carriers) improved clinically
+                <a class="pmid-link" target="_blank" rel="noopener" href="https://pubmed.ncbi.nlm.nih.gov/42775060/">PMID 42775060</a>
+                <a class="pmid-link" target="_blank" rel="noopener" href="https://pubmed.ncbi.nlm.nih.gov/42942947/">PMID 42942947</a>.
+              </p>
+            </article>
+          </div>
+        </div>
+
+        <!-- DUAL-AUDIENCE LITERATURE PRIMER: BIOCHEMISTS & GENETICISTS VIEW -->
+        <div class="expert-only">
+          <div class="lit-grid">
+            <article class="card">
+              <h3>1. Molecular Genetics &amp; Tetramer Structural Biology</h3>
+              <p>Human <em>PAH</em> (<code>chr12q23.2</code>, minus strand; MANE Select <code>NM_000277.3</code> / <code>NP_000268.1</code> / <code>UniProt P00439</code>; 13 coding exons, 452 residues) encodes a cytosolic homotetrameric iron-dependent monooxygenase whose resting full-length architecture was resolved by X-ray crystallography (<code>PDB 6HYC BIOMOLECULE 1</code>, Thr22&ndash;Lys450
+                <a class="pmid-link" target="_blank" rel="noopener" href="https://pubmed.ncbi.nlm.nih.gov/31118288/">PMID 31118288</a>).
+                Each monomer comprises an N-terminal autoregulatory tail (1&ndash;33), an allosteric Phe-binding ACT domain (34&ndash;110), a linker (111&ndash;142), a catalytic core (143&ndash;400) coordinating non-heme Fe(II) via the 2-His-1-carboxylate facial triad (His285, His290, Glu330) and the Glu286 water-bridged pterin network, the Arg408 hinge loop (401&ndash;410), and the C-terminal coiled-coil tetramerization helix (411&ndash;452).
+              </p>
+              <p>Global curation across 16,092 patients established extensive allelic heterogeneity and compound heterozygosity in &gt; 70% of cases
+                <a class="pmid-link" target="_blank" rel="noopener" href="https://pubmed.ncbi.nlm.nih.gov/32668217/">PMID 32668217</a>.
+                Proper folding requires the J-domain co-chaperone <strong>DNAJC12</strong>; biallelic <em>DNAJC12</em> loss causes BH<sub>4</sub>-responsive HPA/dystonia and modifies mutant PAH stability
+                <a class="pmid-link" target="_blank" rel="noopener" href="https://pubmed.ncbi.nlm.nih.gov/28132689/">PMID 28132689</a>
+                <a class="pmid-link" target="_blank" rel="noopener" href="https://pubmed.ncbi.nlm.nih.gov/30667134/">PMID 30667134</a>.
+              </p>
+            </article>
+
+            <article class="card">
+              <h3>2. Kinetic <em>K</em><sub>m</sub>(BH<sub>4</sub>), Activity Landscapes &amp; Fixed-75-&mu;M Assay Architecture</h3>
+              <p>Pharmacological chaperone rescue operates through both kinetic <em>K</em><sub>m</sub>(BH<sub>4</sub>) compensation and thermal/proteolytic stabilization
+                <a class="pmid-link" target="_blank" rel="noopener" href="https://pubmed.ncbi.nlm.nih.gov/15557004/">PMID 15557004</a>
+                <a class="pmid-link" target="_blank" rel="noopener" href="https://pubmed.ncbi.nlm.nih.gov/18937047/">PMID 18937047</a>.
+                Two-dimensional <code>[Phe]&times;[BH<sub>4</sub>]</code> activity landscapes across 99 PAH genotypes linked to 7,756 BIOPKU patients defined six mechanistic subpopulations (Subpopulations 0&ndash;5)
+                <a class="pmid-link" target="_blank" rel="noopener" href="https://pubmed.ncbi.nlm.nih.gov/25596310/">PMID 25596310</a>
+                <a class="pmid-link" target="_blank" rel="noopener" href="https://pubmed.ncbi.nlm.nih.gov/40730740/">PMID 40730740</a>:
+                left-shifted narrow-peak genotypes (Subpopulation 2, e.g. <code>p.Ile306Val</code>, <code>p.Ala403Val</code>) achieve 100% clinical BH<sub>4</sub> responsiveness despite negative fixed 1 mM Phe / 75 &mu;M BH<sub>4</sub> lysate assays, whereas right-shifted Subpopulation 4 genotypes (<code>p.Arg261Gln</code>) frequently yield false-negative standard loading tests.
+              </p>
+              <p>Because COS-7 sepiapterin screening lysates measure treated and untreated cells at an identical fixed 75 &mu;M exogenous BH<sub>4</sub>, any intracellular BH<sub>4</sub> elevation generated during 48 h pretreatment is mathematically erased at assay time (0% apparent saturation gain), accounting for discordant Zone IA/IB clinical responders such as <code>p.Leu348Val</code>
+                <a class="pmid-link" target="_blank" rel="noopener" href="https://pubmed.ncbi.nlm.nih.gov/18937047/">PMID 18937047</a>
+                <a class="pmid-link" target="_blank" rel="noopener" href="https://pubmed.ncbi.nlm.nih.gov/42775060/">PMID 42775060</a>
+                <a class="pmid-link" target="_blank" rel="noopener" href="https://pubmed.ncbi.nlm.nih.gov/42942947/">PMID 42942947</a>.
+              </p>
+            </article>
+
+            <article class="card">
+              <h3>3. BIOPKU APV vs. 3D Proximity &amp; Heterotetrameric Complementation</h3>
+              <p>BIOPKU Allelic Phenotype Values (APV, 0&ndash;10 scale) predict untreated metabolic severity and clinical sapropterin/BH<sub>4</sub> response across 4,640 patients (AUROC 0.942&ndash;0.945
+                <a class="pmid-link" target="_blank" rel="noopener" href="https://pubmed.ncbi.nlm.nih.gov/29997390/">PMID 29997390</a>
+                <a class="pmid-link" target="_blank" rel="noopener" href="https://pubmed.ncbi.nlm.nih.gov/42324069/">PMID 42324069</a>).
+                By contrast, in single-variant cellular sepiapterin assays, continuous 3D BH<sub>4</sub> cofactor distance (<code>d_Ligand</code>) outperformed APV (AUROC 0.838 vs. 0.588, <em>P</em> = 0.0046), reflecting the mechanistic divergence between cellular chaperone stabilization and clinical blood-Phe reduction (AMPLIPHY
+                <a class="pmid-link" target="_blank" rel="noopener" href="https://pubmed.ncbi.nlm.nih.gov/41616812/">PMID 41616812</a>;
+                APHENITY
+                <a class="pmid-link" target="_blank" rel="noopener" href="https://pubmed.ncbi.nlm.nih.gov/39368841/">PMID 39368841</a>;
+                real-world cohort
+                <a class="pmid-link" target="_blank" rel="noopener" href="https://pubmed.ncbi.nlm.nih.gov/42241871/">PMID 42241871</a>).
+                In mixed heterotetramers, aggregation-prone alleles such as <code>p.Arg408Trp</code> can exert negative interallelic complementation on specific mild partners (<code>p.Leu48Ser</code>
+                <a class="pmid-link" target="_blank" rel="noopener" href="https://pubmed.ncbi.nlm.nih.gov/16545551/">PMID 16545551</a>).
+              </p>
+            </article>
+          </div>
+        </div>
+
+        <!-- SIDE-BY-SIDE KUVAN VS. SEPIAPTERIN CLINICAL COMPARISON TABLE -->
+        <div class="card" style="margin-block-end:1rem;">
+          <h3>Side-by-Side Comparison: Kuvan (Sapropterin / BH<sub>4</sub>) vs. Sepiapterin (Sephience)</h3>
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Feature</th>
+                  <th>Kuvan / Sapropterin (6<em>R</em>-BH<sub>4</sub>)</th>
+                  <th>Sepiapterin (Sephience / PTC923)</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>Mechanism of Action</strong></td>
+                  <td>Direct oral synthetic BH<sub>4</sub> cofactor supplementation &amp; chaperone stabilization of residual PAH <a class="pmid-link" target="_blank" rel="noopener" href="https://pubmed.ncbi.nlm.nih.gov/15557004/">PMID 15557004</a></td>
+                  <td>Dual mechanism: active uptake + conversion via sepiapterin reductase to higher intracellular BH<sub>4</sub> plus direct chaperone binding <a class="pmid-link" target="_blank" rel="noopener" href="https://pubmed.ncbi.nlm.nih.gov/42250073/">PMID 42250073</a></td>
+                </tr>
+                <tr>
+                  <td><strong>Key Phase 3 / Cohort Evidence</strong></td>
+                  <td>BIOPKU 4,640-patient validation (APV AUROC 0.945) <a class="pmid-link" target="_blank" rel="noopener" href="https://pubmed.ncbi.nlm.nih.gov/42324069/">PMID 42324069</a>; 2026 systematic review &amp; meta-analysis <a class="pmid-link" target="_blank" rel="noopener" href="https://pubmed.ncbi.nlm.nih.gov/43099690/">PMID 43099690</a></td>
+                  <td>APHENITY Phase 3 (&minus;63% Phe) <a class="pmid-link" target="_blank" rel="noopener" href="https://pubmed.ncbi.nlm.nih.gov/39368841/">PMID 39368841</a>; AMPLIPHY vs. sapropterin (+70% larger Phe drop) <a class="pmid-link" target="_blank" rel="noopener" href="https://pubmed.ncbi.nlm.nih.gov/41616812/">PMID 41616812</a>; 24/56 (43%) prior BH<sub>4</sub> nonresponders responded (FDA NDA 219666)</td>
+                </tr>
+                <tr>
+                  <td><strong>Curated Variant Data in This Portal</strong></td>
+                  <td><strong>36 curated alleles</strong> (Top-16 BIOPKU: 2,881 carriers with exact %; Gundorova Subpop. 0&ndash;5; Erlandsen kinetic panel) + 298 BIOPKU APVs</td>
+                  <td><strong>11 missense alleles across 15 genotyped patients</strong> (Lubout n = 8 <a class="pmid-link" target="_blank" rel="noopener" href="https://pubmed.ncbi.nlm.nih.gov/42775060/">PMID 42775060</a>; Pinto n = 7 <a class="pmid-link" target="_blank" rel="noopener" href="https://pubmed.ncbi.nlm.nih.gov/42942947/">PMID 42942947</a>) + 57 COS-7 single variants &amp; 15 co-expressed genotypes</td>
+                </tr>
+                <tr>
+                  <td><strong>Clinical Testing Rule</strong></td>
+                  <td>Standard 24&ndash;48 h or extended BH<sub>4</sub> loading test (note false-negatives in Gundorova Subpop. 4 e.g. <code>p.Arg261Gln</code> <a class="pmid-link" target="_blank" rel="noopener" href="https://pubmed.ncbi.nlm.nih.gov/40730740/">PMID 40730740</a>)</td>
+                  <td>Supervised clinical trial per FDA/EMA label &amp; European PKU guidelines <a class="pmid-link" target="_blank" rel="noopener" href="https://pubmed.ncbi.nlm.nih.gov/40378670/">PMID 40378670</a>; negative single-variant COS-7 result does not exclude clinical response</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- LIVE MONTHLY AUTOMATED LITERATURE FEED -->
+        <div class="card" style="margin-block-end:1rem;">
+          <h3>Monthly Automated PubMed &amp; Europe PMC Literature Watch</h3>
+          <p style="font-size:0.86rem;color:var(--fg-muted);margin-block-start:0.2rem;">
+            Updated automatically on the <strong>1st of every month (06:00 UTC)</strong> via GitHub Actions querying NCBI PubMed E-utilities and Europe PMC Open Access. Newly discovered articles are linked to validated <code>NP_000268.1</code> <em>PAH</em> missense variants below (kept strictly separate from human-curated response counts until clinical review).
+          </p>
+          <div class="controls-bar" style="margin-block-start:0.7rem;">
+            <label class="field field-grow">
+              <span>Filter Literature Feed (Title, Author, Journal, PMID, or Variant)</span>
+              <input type="search" id="lit-search" placeholder="e.g. sepiapterin, sapropterin, R261Q, Lubout, AMPLIPHY, 2026" autocomplete="off">
+            </label>
+            <label class="field">
+              <span>Therapy Filter</span>
+              <select id="lit-drug-filter">
+                <option value="ALL">All Papers (Sepiapterin &amp; Kuvan/BH4)</option>
+                <option value="SEP">Sepiapterin Only</option>
+                <option value="BH4">Kuvan / Sapropterin (BH4) Only</option>
+                <option value="VAR">With Validated PAH Variant Mentions</option>
+              </select>
+            </label>
+          </div>
+          <div id="lit-feed-count" class="results-meta">Loading monthly literature watch...</div>
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Date</th>
+                  <th>Therapy</th>
+                  <th>Publication &amp; Journal</th>
+                  <th>Validated <em>PAH</em> Variants Mentioned</th>
+                  <th>PMID</th>
+                </tr>
+              </thead>
+              <tbody id="lit-feed-tbody"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- CURATED LANDMARK BIBLIOGRAPHY -->
+        <div class="card">
+          <h3>Verified Core Literature References (PubMed / DOI)</h3>
+          <p style="font-size:0.83rem;color:var(--fg-muted);margin:0.2rem 0 0.5rem;">
+            Data sourced via <a target="_blank" rel="noopener" href="https://pubmed.ncbi.nlm.nih.gov/">NCBI PubMed</a> (<a target="_blank" rel="noopener" href="https://pubmed.ncbi.nlm.nih.gov/disclaimer/">terms</a>) and <a target="_blank" rel="noopener" href="https://europepmc.org/">Europe PMC</a>. Always verify individual article licenses before redistribution.
+          </p>
+          <ol id="lit-landmark-list" class="ref-ol"></ol>
         </div>
       </section>
 

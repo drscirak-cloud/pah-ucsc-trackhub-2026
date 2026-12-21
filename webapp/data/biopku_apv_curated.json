@@ -1,0 +1,1497 @@
+{
+  "source": "BIOPKU / PAHvdb APV export (August 2024; Garbade et al., Genet Med 2019, PMID 29997390)",
+  "wt_sequence_NP_000268_1": "MSTAVLENPGLGRKLSDFGQETSYIEDNCNQNGAISLIFSLKEEVGALAKVLRLFEENDVNLTHIESRPSRLKKDEYEFFTHLDKRSLPALTNIIKILRHDIGATVHELSRDKKKDTVPWFPRTIQELDRFANQILSYGAELDADHPGFKDPVYRARRKQFADIAYNYRHGQPIPRVEYMEEEKKTWGTVFKTLKSLYKTHACYEYNHIFPLLEKYCGFHEDNIPQLEDVSQFLQTCTGFRLRPVAGLLSSRDFLGGLAFRVFHCTQYIRHGSKPMYTPEPDICHELLGHVPLFSDRSFAQFSQEIGLASLGAPDEYIEKLATIYWFTVEFGLCKQGDSIKAYGAGLLSSFGELQYCLSEKPKLLPLELEKTAIQNYTVTEFQPLYYVAESFNDAKEKVRNFAATIPRPFSVRYDPYTQRIEVLDNTQQLKILADSINSEIGILCSALQKIK",
+  "n_missense_variants": 298,
+  "variants": {
+    "M1V": {
+      "apv": 0.0,
+      "pheno": "cPKU",
+      "cdna": "c.1A>G"
+    },
+    "M1L": {
+      "apv": 0.0,
+      "pheno": "cPKU",
+      "cdna": "c.1A>T"
+    },
+    "M1R": {
+      "apv": 0.0,
+      "pheno": "cPKU",
+      "cdna": "c.2T>G"
+    },
+    "M1T": {
+      "apv": 0.0,
+      "pheno": "cPKU",
+      "cdna": "c.2T>C"
+    },
+    "M1I": {
+      "apv": 5.5,
+      "pheno": "mPKU",
+      "cdna": "c.3G>T"
+    },
+    "S40L": {
+      "apv": 0.0,
+      "pheno": "cPKU",
+      "cdna": "c.119C>T"
+    },
+    "L41F": {
+      "apv": 0.0,
+      "pheno": "cPKU",
+      "cdna": "c.121C>T"
+    },
+    "S70P": {
+      "apv": 0.0,
+      "pheno": "cPKU",
+      "cdna": "c.208T>C"
+    },
+    "A104V": {
+      "apv": 0.0,
+      "pheno": "cPKU",
+      "cdna": "c.311C>T"
+    },
+    "P122Q": {
+      "apv": 0.0,
+      "pheno": "cPKU",
+      "cdna": "c.365C>A"
+    },
+    "P147S": {
+      "apv": 0.0,
+      "pheno": "cPKU",
+      "cdna": "c.439C>T"
+    },
+    "G148V": {
+      "apv": 0.0,
+      "pheno": "cPKU",
+      "cdna": "c.443G>T"
+    },
+    "R155P": {
+      "apv": 0.0,
+      "pheno": "cPKU",
+      "cdna": "c.464G>C"
+    },
+    "R157K": {
+      "apv": 0.0,
+      "pheno": "cPKU",
+      "cdna": "c.470G>A"
+    },
+    "R157S": {
+      "apv": 0.0,
+      "pheno": "cPKU",
+      "cdna": "c.471A>C"
+    },
+    "R158W": {
+      "apv": 0.0,
+      "pheno": "cPKU",
+      "cdna": "c.472C>T"
+    },
+    "R158Q": {
+      "apv": 0.0,
+      "pheno": "cPKU",
+      "cdna": "c.473G>A"
+    },
+    "A165T": {
+      "apv": 0.0,
+      "pheno": "cPKU",
+      "cdna": "c.493G>A"
+    },
+    "H170Q": {
+      "apv": 0.0,
+      "pheno": "cPKU",
+      "cdna": "c.510T>G"
+    },
+    "G171A": {
+      "apv": 0.0,
+      "pheno": "cPKU",
+      "cdna": "c.512G>C"
+    },
+    "Y179H": {
+      "apv": 0.0,
+      "pheno": "cPKU",
+      "cdna": "c.535T>C"
+    },
+    "W187R": {
+      "apv": 0.0,
+      "pheno": "cPKU",
+      "cdna": "c.559T>A"
+    },
+    "V190G": {
+      "apv": 0.0,
+      "pheno": "cPKU",
+      "cdna": "c.569T>G"
+    },
+    "H201Q": {
+      "apv": 0.0,
+      "pheno": "cPKU",
+      "cdna": "c.603T>A"
+    },
+    "C203G": {
+      "apv": 0.0,
+      "pheno": "cPKU",
+      "cdna": "c.607T>G"
+    },
+    "E205K": {
+      "apv": 0.0,
+      "pheno": "cPKU",
+      "cdna": "c.613G>A"
+    },
+    "L212P": {
+      "apv": 0.0,
+      "pheno": "cPKU",
+      "cdna": "c.635T>C"
+    },
+    "I224T": {
+      "apv": 0.0,
+      "pheno": "cPKU",
+      "cdna": "c.671T>C"
+    },
+    "P225T": {
+      "apv": 0.0,
+      "pheno": "cPKU",
+      "cdna": "c.673C>A"
+    },
+    "Q226K": {
+      "apv": 0.0,
+      "pheno": "cPKU",
+      "cdna": "c.676C>A"
+    },
+    "S231F": {
+      "apv": 0.0,
+      "pheno": "cPKU",
+      "cdna": "c.692C>T"
+    },
+    "T238P": {
+      "apv": 0.0,
+      "pheno": "cPKU",
+      "cdna": "c.712A>C"
+    },
+    "G239A": {
+      "apv": 0.0,
+      "pheno": "cPKU",
+      "cdna": "c.716G>C"
+    },
+    "G239D": {
+      "apv": 0.0,
+      "pheno": "cPKU",
+      "cdna": "c.716G>A"
+    },
+    "L242F": {
+      "apv": 0.0,
+      "pheno": "cPKU",
+      "cdna": "c.724C>T"
+    },
+    "R243L": {
+      "apv": 0.0,
+      "pheno": "cPKU",
+      "cdna": "c.728G>T"
+    },
+    "P244S": {
+      "apv": 0.0,
+      "pheno": "cPKU",
+      "cdna": "c.730C>T"
+    },
+    "V245E": {
+      "apv": 0.0,
+      "pheno": "cPKU",
+      "cdna": "c.734T>A"
+    },
+    "G247D": {
+      "apv": 0.0,
+      "pheno": "cPKU",
+      "cdna": "c.740G>A"
+    },
+    "G247V": {
+      "apv": 0.0,
+      "pheno": "cPKU",
+      "cdna": "c.740G>T"
+    },
+    "L249P": {
+      "apv": 0.0,
+      "pheno": "cPKU",
+      "cdna": "c.746T>C"
+    },
+    "R252G": {
+      "apv": 0.0,
+      "pheno": "cPKU",
+      "cdna": "c.754C>G"
+    },
+    "R252W": {
+      "apv": 0.0,
+      "pheno": "cPKU",
+      "cdna": "c.754C>T"
+    },
+    "R252P": {
+      "apv": 0.0,
+      "pheno": "cPKU",
+      "cdna": "c.755G>C"
+    },
+    "R252Q": {
+      "apv": 0.0,
+      "pheno": "cPKU",
+      "cdna": "c.755G>A"
+    },
+    "L255S": {
+      "apv": 0.0,
+      "pheno": "cPKU",
+      "cdna": "c.764T>C"
+    },
+    "G257V": {
+      "apv": 0.0,
+      "pheno": "cPKU",
+      "cdna": "c.770G>T"
+    },
+    "G257D": {
+      "apv": 0.0,
+      "pheno": "cPKU",
+      "cdna": "c.770G>A"
+    },
+    "A259T": {
+      "apv": 0.0,
+      "pheno": "cPKU",
+      "cdna": "c.775G>A"
+    },
+    "A259V": {
+      "apv": 0.0,
+      "pheno": "cPKU",
+      "cdna": "c.776C>T"
+    },
+    "R261G": {
+      "apv": 0.0,
+      "pheno": "cPKU",
+      "cdna": "c.781C>G"
+    },
+    "F263L": {
+      "apv": 0.0,
+      "pheno": "cPKU",
+      "cdna": "c.789C>A"
+    },
+    "C265Y": {
+      "apv": 0.0,
+      "pheno": "cPKU",
+      "cdna": "c.794G>A"
+    },
+    "T266E": {
+      "apv": 0.0,
+      "pheno": "cPKU",
+      "cdna": "c.796_797delinsGA"
+    },
+    "Q267R": {
+      "apv": 0.0,
+      "pheno": "cPKU",
+      "cdna": "c.800A>G"
+    },
+    "Y268C": {
+      "apv": 0.0,
+      "pheno": "cPKU",
+      "cdna": "c.803A>G"
+    },
+    "R270K": {
+      "apv": 0.0,
+      "pheno": "cPKU",
+      "cdna": "c.809G>A"
+    },
+    "R270S": {
+      "apv": 0.0,
+      "pheno": "cPKU",
+      "cdna": "c.810A>T"
+    },
+    "H271L": {
+      "apv": 0.0,
+      "pheno": "cPKU",
+      "cdna": "c.812A>T"
+    },
+    "Y277C": {
+      "apv": 0.0,
+      "pheno": "cPKU",
+      "cdna": "c.830A>G"
+    },
+    "T278I": {
+      "apv": 0.0,
+      "pheno": "cPKU",
+      "cdna": "c.833C>T"
+    },
+    "T278N": {
+      "apv": 0.0,
+      "pheno": "cPKU",
+      "cdna": "c.833C>A"
+    },
+    "E280K": {
+      "apv": 0.0,
+      "pheno": "cPKU",
+      "cdna": "c.838G>A"
+    },
+    "E280G": {
+      "apv": 0.0,
+      "pheno": "cPKU",
+      "cdna": "c.839A>G"
+    },
+    "E280A": {
+      "apv": 0.0,
+      "pheno": "cPKU",
+      "cdna": "c.839A>C"
+    },
+    "P281S": {
+      "apv": 0.0,
+      "pheno": "cPKU",
+      "cdna": "c.841C>T"
+    },
+    "P281A": {
+      "apv": 0.0,
+      "pheno": "cPKU",
+      "cdna": "c.841C>G"
+    },
+    "P281L": {
+      "apv": 0.0,
+      "pheno": "cPKU",
+      "cdna": "c.842C>T"
+    },
+    "D282N": {
+      "apv": 0.0,
+      "pheno": "cPKU",
+      "cdna": "c.844G>A"
+    },
+    "I283F": {
+      "apv": 0.0,
+      "pheno": "cPKU",
+      "cdna": "c.847A>T"
+    },
+    "I283N": {
+      "apv": 0.0,
+      "pheno": "cPKU",
+      "cdna": "c.848T>A"
+    },
+    "C284R": {
+      "apv": 0.0,
+      "pheno": "cPKU",
+      "cdna": "c.850T>C"
+    },
+    "E286K": {
+      "apv": 0.0,
+      "pheno": "cPKU",
+      "cdna": "c.856G>A"
+    },
+    "H290L": {
+      "apv": 0.0,
+      "pheno": "cPKU",
+      "cdna": "c.869A>T"
+    },
+    "D296G": {
+      "apv": 0.0,
+      "pheno": "cPKU",
+      "cdna": "c.887A>G"
+    },
+    "F299C": {
+      "apv": 0.0,
+      "pheno": "cPKU",
+      "cdna": "c.896T>G"
+    },
+    "Q301P": {
+      "apv": 0.0,
+      "pheno": "cPKU",
+      "cdna": "c.902A>C"
+    },
+    "Q304P": {
+      "apv": 0.0,
+      "pheno": "cPKU",
+      "cdna": "c.911A>C"
+    },
+    "L311P": {
+      "apv": 0.0,
+      "pheno": "cPKU",
+      "cdna": "c.932T>C"
+    },
+    "L311R": {
+      "apv": 0.0,
+      "pheno": "cPKU",
+      "cdna": "c.932T>G"
+    },
+    "G312V": {
+      "apv": 0.0,
+      "pheno": "cPKU",
+      "cdna": "c.935G>T"
+    },
+    "I324N": {
+      "apv": 0.0,
+      "pheno": "cPKU",
+      "cdna": "c.971T>A"
+    },
+    "Y325C": {
+      "apv": 0.0,
+      "pheno": "cPKU",
+      "cdna": "c.974A>G"
+    },
+    "G332V": {
+      "apv": 0.0,
+      "pheno": "cPKU",
+      "cdna": "c.995G>T"
+    },
+    "A342P": {
+      "apv": 0.0,
+      "pheno": "cPKU",
+      "cdna": "c.1024G>C"
+    },
+    "G344S": {
+      "apv": 0.0,
+      "pheno": "cPKU",
+      "cdna": "c.1030G>A"
+    },
+    "S349P": {
+      "apv": 0.0,
+      "pheno": "cPKU",
+      "cdna": "c.1045T>C"
+    },
+    "S349L": {
+      "apv": 0.0,
+      "pheno": "cPKU",
+      "cdna": "c.1046C>T"
+    },
+    "S350T": {
+      "apv": 0.0,
+      "pheno": "cPKU",
+      "cdna": "c.1048T>A"
+    },
+    "S350Y": {
+      "apv": 0.0,
+      "pheno": "cPKU",
+      "cdna": "c.1049C>A"
+    },
+    "Y356H": {
+      "apv": 0.0,
+      "pheno": "cPKU",
+      "cdna": "c.1066T>C"
+    },
+    "C357R": {
+      "apv": 0.0,
+      "pheno": "cPKU",
+      "cdna": "c.1069T>C"
+    },
+    "P362T": {
+      "apv": 0.0,
+      "pheno": "cPKU",
+      "cdna": "c.1084C>A"
+    },
+    "K371R": {
+      "apv": 0.0,
+      "pheno": "cPKU",
+      "cdna": "c.1112A>G"
+    },
+    "L385P": {
+      "apv": 0.0,
+      "pheno": "cPKU",
+      "cdna": "c.1154T>C"
+    },
+    "Y386C": {
+      "apv": 0.0,
+      "pheno": "cPKU",
+      "cdna": "c.1157A>G"
+    },
+    "Y387H": {
+      "apv": 0.0,
+      "pheno": "cPKU",
+      "cdna": "c.1159T>C"
+    },
+    "V399A": {
+      "apv": 0.0,
+      "pheno": "cPKU",
+      "cdna": "c.1196T>C"
+    },
+    "I406T": {
+      "apv": 0.0,
+      "pheno": "cPKU",
+      "cdna": "c.1217T>C"
+    },
+    "R408W": {
+      "apv": 0.0,
+      "pheno": "cPKU",
+      "cdna": "c.1222C>T"
+    },
+    "R408L": {
+      "apv": 0.0,
+      "pheno": "cPKU",
+      "cdna": "c.1223G>T"
+    },
+    "R413P": {
+      "apv": 0.0,
+      "pheno": "cPKU",
+      "cdna": "c.1238G>C"
+    },
+    "F39L": {
+      "apv": 0.3,
+      "pheno": "cPKU",
+      "cdna": "c.115T>C"
+    },
+    "L213P": {
+      "apv": 0.2,
+      "pheno": "cPKU",
+      "cdna": "c.638T>C"
+    },
+    "V412F": {
+      "apv": 0.3,
+      "pheno": "cPKU",
+      "cdna": "c.1234G>T"
+    },
+    "R243Q": {
+      "apv": 0.4,
+      "pheno": "cPKU",
+      "cdna": "c.728G>A"
+    },
+    "Y277D": {
+      "apv": 0.4,
+      "pheno": "cPKU",
+      "cdna": "c.829T>G"
+    },
+    "A395P": {
+      "apv": 0.4,
+      "pheno": "cPKU",
+      "cdna": "c.1183G>C"
+    },
+    "S231P": {
+      "apv": 0.5,
+      "pheno": "cPKU",
+      "cdna": "c.691T>C"
+    },
+    "L194P": {
+      "apv": 0.6,
+      "pheno": "cPKU",
+      "cdna": "c.581T>C"
+    },
+    "P281R": {
+      "apv": 0.6,
+      "pheno": "cPKU",
+      "cdna": "c.842C>G"
+    },
+    "Y154H": {
+      "apv": 1.0,
+      "pheno": "cPKU",
+      "cdna": "c.460T>C"
+    },
+    "F161S": {
+      "apv": 1.2,
+      "pheno": "cPKU",
+      "cdna": "c.482T>C"
+    },
+    "P211L": {
+      "apv": 1.2,
+      "pheno": "cPKU",
+      "cdna": "c.632C>T"
+    },
+    "H271R": {
+      "apv": 1.2,
+      "pheno": "cPKU",
+      "cdna": "c.812A>G"
+    },
+    "P292L": {
+      "apv": 1.2,
+      "pheno": "cPKU",
+      "cdna": "c.875C>T"
+    },
+    "E56D": {
+      "apv": 1.3,
+      "pheno": "cPKU",
+      "cdna": "c.168G>T"
+    },
+    "Q304K": {
+      "apv": 1.4,
+      "pheno": "cPKU",
+      "cdna": "c.910C>A"
+    },
+    "L348V": {
+      "apv": 1.4,
+      "pheno": "cPKU",
+      "cdna": "c.1042C>G"
+    },
+    "T372R": {
+      "apv": 1.4,
+      "pheno": "cPKU",
+      "cdna": "c.1115C>G"
+    },
+    "I65T": {
+      "apv": 1.5,
+      "pheno": "cPKU",
+      "cdna": "c.194T>C"
+    },
+    "A165D": {
+      "apv": 1.5,
+      "pheno": "cPKU",
+      "cdna": "c.494C>A"
+    },
+    "R261Q": {
+      "apv": 1.5,
+      "pheno": "cPKU",
+      "cdna": "c.782G>A"
+    },
+    "G46S": {
+      "apv": 1.6,
+      "pheno": "cPKU",
+      "cdna": "c.136G>A"
+    },
+    "T81P": {
+      "apv": 1.7,
+      "pheno": "cPKU",
+      "cdna": "c.241A>C"
+    },
+    "R169G": {
+      "apv": 1.7,
+      "pheno": "cPKU",
+      "cdna": "c.505C>G"
+    },
+    "G171R": {
+      "apv": 1.7,
+      "pheno": "cPKU",
+      "cdna": "c.511G>C"
+    },
+    "Y206C": {
+      "apv": 1.7,
+      "pheno": "cPKU",
+      "cdna": "c.617A>G"
+    },
+    "H220P": {
+      "apv": 1.7,
+      "pheno": "cPKU",
+      "cdna": "c.659A>C"
+    },
+    "L287V": {
+      "apv": 1.7,
+      "pheno": "cPKU",
+      "cdna": "c.859C>G"
+    },
+    "G346R": {
+      "apv": 1.7,
+      "pheno": "cPKU",
+      "cdna": "c.1036G>C"
+    },
+    "I406V": {
+      "apv": 1.7,
+      "pheno": "cPKU",
+      "cdna": "c.1216A>G"
+    },
+    "A156P": {
+      "apv": 1.8,
+      "pheno": "cPKU",
+      "cdna": "c.466G>C"
+    },
+    "L48S": {
+      "apv": 1.9,
+      "pheno": "cPKU",
+      "cdna": "c.143T>C"
+    },
+    "G218V": {
+      "apv": 1.9,
+      "pheno": "cPKU",
+      "cdna": "c.653G>T"
+    },
+    "M276R": {
+      "apv": 2.0,
+      "pheno": "cPKU",
+      "cdna": "c.827T>G"
+    },
+    "Y387D": {
+      "apv": 2.0,
+      "pheno": "cPKU",
+      "cdna": "c.1159T>G"
+    },
+    "Q419P": {
+      "apv": 2.0,
+      "pheno": "cPKU",
+      "cdna": "c.1256A>C"
+    },
+    "V388M": {
+      "apv": 2.1,
+      "pheno": "cPKU",
+      "cdna": "c.1162G>A"
+    },
+    "A345T": {
+      "apv": 2.2,
+      "pheno": "cPKU",
+      "cdna": "c.1033G>A"
+    },
+    "G247R": {
+      "apv": 2.3,
+      "pheno": "cPKU",
+      "cdna": "c.739G>C"
+    },
+    "A342T": {
+      "apv": 2.3,
+      "pheno": "cPKU",
+      "cdna": "c.1024G>A"
+    },
+    "A434D": {
+      "apv": 2.4,
+      "pheno": "cPKU",
+      "cdna": "c.1301C>A"
+    },
+    "Q20H": {
+      "apv": 2.5,
+      "pheno": "cPKU",
+      "cdna": "c.60G>C"
+    },
+    "P147L": {
+      "apv": 2.5,
+      "pheno": "cPKU",
+      "cdna": "c.440C>T"
+    },
+    "H170R": {
+      "apv": 2.5,
+      "pheno": "cPKU",
+      "cdna": "c.509A>G"
+    },
+    "L197F": {
+      "apv": 2.5,
+      "pheno": "cPKU",
+      "cdna": "c.591G>C"
+    },
+    "F233L": {
+      "apv": 2.5,
+      "pheno": "cPKU",
+      "cdna": "c.699C>G"
+    },
+    "L249F": {
+      "apv": 2.5,
+      "pheno": "cPKU",
+      "cdna": "c.745C>T"
+    },
+    "R270I": {
+      "apv": 2.5,
+      "pheno": "cPKU",
+      "cdna": "c.809G>T"
+    },
+    "G307D": {
+      "apv": 2.5,
+      "pheno": "cPKU",
+      "cdna": "c.920G>A"
+    },
+    "S310F": {
+      "apv": 2.5,
+      "pheno": "cPKU",
+      "cdna": "c.929C>T"
+    },
+    "P314A": {
+      "apv": 2.5,
+      "pheno": "cPKU",
+      "cdna": "c.940C>G"
+    },
+    "G344D": {
+      "apv": 2.5,
+      "pheno": "cPKU",
+      "cdna": "c.1031G>A"
+    },
+    "R400T": {
+      "apv": 2.5,
+      "pheno": "cPKU",
+      "cdna": "c.1199G>C"
+    },
+    "P416Q": {
+      "apv": 2.5,
+      "pheno": "cPKU",
+      "cdna": "c.1247C>A"
+    },
+    "R261P": {
+      "apv": 2.6,
+      "pheno": "cPKU/mPKU",
+      "cdna": "c.782G>C"
+    },
+    "R400K": {
+      "apv": 2.6,
+      "pheno": "cPKU/mPKU",
+      "cdna": "c.1199G>A"
+    },
+    "A104D": {
+      "apv": 2.7,
+      "pheno": "cPKU/mPKU",
+      "cdna": "c.311C>A"
+    },
+    "S349A": {
+      "apv": 3.1,
+      "pheno": "mPKU",
+      "cdna": "c.1045T>G"
+    },
+    "I65S": {
+      "apv": 3.3,
+      "pheno": "mPKU",
+      "cdna": "c.194T>G"
+    },
+    "E76D": {
+      "apv": 3.3,
+      "pheno": "mPKU",
+      "cdna": "c.228G>C"
+    },
+    "L98V": {
+      "apv": 3.3,
+      "pheno": "mPKU",
+      "cdna": "c.292T>G"
+    },
+    "H146Y": {
+      "apv": 3.3,
+      "pheno": "mPKU",
+      "cdna": "c.436C>T"
+    },
+    "G188D": {
+      "apv": 3.3,
+      "pheno": "mPKU",
+      "cdna": "c.563G>A"
+    },
+    "Q226H": {
+      "apv": 3.3,
+      "pheno": "mPKU",
+      "cdna": "c.678G>C"
+    },
+    "V230A": {
+      "apv": 3.3,
+      "pheno": "mPKU",
+      "cdna": "c.689T>C"
+    },
+    "A309D": {
+      "apv": 3.3,
+      "pheno": "mPKU",
+      "cdna": "c.926C>A"
+    },
+    "A309V": {
+      "apv": 3.3,
+      "pheno": "mPKU",
+      "cdna": "c.926C>T"
+    },
+    "A322D": {
+      "apv": 3.3,
+      "pheno": "mPKU",
+      "cdna": "c.965C>A"
+    },
+    "S67P": {
+      "apv": 3.7,
+      "pheno": "mPKU",
+      "cdna": "c.199T>C"
+    },
+    "V291M": {
+      "apv": 3.8,
+      "pheno": "mPKU",
+      "cdna": "c.871G>A"
+    },
+    "S391I": {
+      "apv": 3.8,
+      "pheno": "mPKU",
+      "cdna": "c.1172G>T"
+    },
+    "P244L": {
+      "apv": 3.9,
+      "pheno": "mPKU",
+      "cdna": "c.731C>T"
+    },
+    "S303P": {
+      "apv": 4.0,
+      "pheno": "mPKU",
+      "cdna": "c.907T>C"
+    },
+    "D101N": {
+      "apv": 4.1,
+      "pheno": "mPKU",
+      "cdna": "c.301G>A"
+    },
+    "Y343C": {
+      "apv": 4.2,
+      "pheno": "mPKU",
+      "cdna": "c.1028A>G"
+    },
+    "I174N": {
+      "apv": 4.3,
+      "pheno": "mPKU",
+      "cdna": "c.521T>A"
+    },
+    "T418P": {
+      "apv": 4.4,
+      "pheno": "mPKU",
+      "cdna": "c.1252A>C"
+    },
+    "K320N": {
+      "apv": 4.5,
+      "pheno": "mPKU",
+      "cdna": "c.960G>C"
+    },
+    "F331S": {
+      "apv": 4.5,
+      "pheno": "mPKU",
+      "cdna": "c.992T>C"
+    },
+    "P314T": {
+      "apv": 4.7,
+      "pheno": "mPKU",
+      "cdna": "c.940C>A"
+    },
+    "R408Q": {
+      "apv": 4.7,
+      "pheno": "mPKU",
+      "cdna": "c.1223G>A"
+    },
+    "T63P": {
+      "apv": 5.0,
+      "pheno": "mPKU",
+      "cdna": "c.187A>C"
+    },
+    "R68G": {
+      "apv": 5.0,
+      "pheno": "mPKU",
+      "cdna": "c.202A>G"
+    },
+    "D84Y": {
+      "apv": 5.0,
+      "pheno": "mPKU",
+      "cdna": "c.250G>T"
+    },
+    "I95F": {
+      "apv": 5.0,
+      "pheno": "mPKU",
+      "cdna": "c.283A>T"
+    },
+    "G103D": {
+      "apv": 5.0,
+      "pheno": "mPKU",
+      "cdna": "c.308G>A"
+    },
+    "D129Y": {
+      "apv": 5.0,
+      "pheno": "mPKU",
+      "cdna": "c.385G>T"
+    },
+    "D129G": {
+      "apv": 5.0,
+      "pheno": "mPKU",
+      "cdna": "c.386A>G"
+    },
+    "D143G": {
+      "apv": 5.0,
+      "pheno": "mPKU",
+      "cdna": "c.428A>G"
+    },
+    "I164V": {
+      "apv": 5.0,
+      "pheno": "mPKU",
+      "cdna": "c.490A>G"
+    },
+    "T238A": {
+      "apv": 5.0,
+      "pheno": "mPKU",
+      "cdna": "c.712A>G"
+    },
+    "R241H": {
+      "apv": 5.0,
+      "pheno": "mPKU",
+      "cdna": "c.722G>A"
+    },
+    "P275S": {
+      "apv": 5.0,
+      "pheno": "mPKU",
+      "cdna": "c.823C>T"
+    },
+    "P275R": {
+      "apv": 5.0,
+      "pheno": "mPKU",
+      "cdna": "c.824C>G"
+    },
+    "M276V": {
+      "apv": 5.0,
+      "pheno": "mPKU",
+      "cdna": "c.826A>G"
+    },
+    "H285Y": {
+      "apv": 5.0,
+      "pheno": "mPKU",
+      "cdna": "c.853C>T"
+    },
+    "G312C": {
+      "apv": 5.0,
+      "pheno": "mPKU",
+      "cdna": "c.934G>T"
+    },
+    "A313T": {
+      "apv": 5.0,
+      "pheno": "mPKU",
+      "cdna": "c.937G>A"
+    },
+    "D338Y": {
+      "apv": 5.0,
+      "pheno": "mPKU",
+      "cdna": "c.1012G>T"
+    },
+    "A345S": {
+      "apv": 5.0,
+      "pheno": "mPKU",
+      "cdna": "c.1033G>T"
+    },
+    "G352R": {
+      "apv": 5.0,
+      "pheno": "mPKU",
+      "cdna": "c.1054G>C"
+    },
+    "G352C": {
+      "apv": 5.0,
+      "pheno": "mPKU",
+      "cdna": "c.1054G>T"
+    },
+    "C357Y": {
+      "apv": 5.0,
+      "pheno": "mPKU",
+      "cdna": "c.1070G>A"
+    },
+    "L358F": {
+      "apv": 5.0,
+      "pheno": "mPKU",
+      "cdna": "c.1074A>T"
+    },
+    "Q375H": {
+      "apv": 5.0,
+      "pheno": "mPKU",
+      "cdna": "c.1125A>C"
+    },
+    "D394Y": {
+      "apv": 5.0,
+      "pheno": "mPKU",
+      "cdna": "c.1180G>T"
+    },
+    "A395G": {
+      "apv": 5.0,
+      "pheno": "mPKU",
+      "cdna": "c.1184C>G"
+    },
+    "Y417H": {
+      "apv": 5.0,
+      "pheno": "mPKU",
+      "cdna": "c.1249T>C"
+    },
+    "L444F": {
+      "apv": 5.0,
+      "pheno": "mPKU",
+      "cdna": "c.1330C>T"
+    },
+    "R241C": {
+      "apv": 5.1,
+      "pheno": "mPKU",
+      "cdna": "c.721C>T"
+    },
+    "Y414C": {
+      "apv": 5.1,
+      "pheno": "mPKU",
+      "cdna": "c.1241A>G"
+    },
+    "P407S": {
+      "apv": 5.3,
+      "pheno": "mPKU",
+      "cdna": "c.1219C>T"
+    },
+    "R68S": {
+      "apv": 5.4,
+      "pheno": "mPKU",
+      "cdna": "c.204A>T"
+    },
+    "M276K": {
+      "apv": 5.6,
+      "pheno": "mPKU",
+      "cdna": "c.827T>A"
+    },
+    "P119S": {
+      "apv": 5.7,
+      "pheno": "mPKU",
+      "cdna": "c.355C>T"
+    },
+    "L430P": {
+      "apv": 5.7,
+      "pheno": "mPKU",
+      "cdna": "c.1289T>C"
+    },
+    "R169C": {
+      "apv": 5.8,
+      "pheno": "mPKU",
+      "cdna": "c.505C>T"
+    },
+    "Q375E": {
+      "apv": 5.9,
+      "pheno": "mPKU",
+      "cdna": "c.1123C>G"
+    },
+    "V245M": {
+      "apv": 6.0,
+      "pheno": "mPKU",
+      "cdna": "c.733G>A"
+    },
+    "Q419R": {
+      "apv": 6.1,
+      "pheno": "mPKU",
+      "cdna": "c.1256A>G"
+    },
+    "N167I": {
+      "apv": 6.2,
+      "pheno": "mPKU",
+      "cdna": "c.500A>T"
+    },
+    "I421T": {
+      "apv": 6.2,
+      "pheno": "mPKU",
+      "cdna": "c.1262T>C"
+    },
+    "D222G": {
+      "apv": 6.4,
+      "pheno": "mPKU",
+      "cdna": "c.665A>G"
+    },
+    "L308F": {
+      "apv": 6.4,
+      "pheno": "mPKU",
+      "cdna": "c.922C>T"
+    },
+    "Y168H": {
+      "apv": 6.7,
+      "pheno": "mPKU/HPA",
+      "cdna": "c.502T>C"
+    },
+    "I174V": {
+      "apv": 6.7,
+      "pheno": "mPKU/HPA",
+      "cdna": "c.520A>G"
+    },
+    "S310C": {
+      "apv": 6.7,
+      "pheno": "mPKU/HPA",
+      "cdna": "c.929C>G"
+    },
+    "A373T": {
+      "apv": 6.7,
+      "pheno": "mPKU/HPA",
+      "cdna": "c.1117G>A"
+    },
+    "K396R": {
+      "apv": 6.7,
+      "pheno": "mPKU/HPA",
+      "cdna": "c.1187A>G"
+    },
+    "R413S": {
+      "apv": 6.7,
+      "pheno": "mPKU/HPA",
+      "cdna": "c.1237C>A"
+    },
+    "E390G": {
+      "apv": 6.8,
+      "pheno": "mPKU/HPA",
+      "cdna": "c.1169A>G"
+    },
+    "E76G": {
+      "apv": 7.1,
+      "pheno": "HPA",
+      "cdna": "c.227A>G"
+    },
+    "Q172H": {
+      "apv": 7.1,
+      "pheno": "HPA",
+      "cdna": "c.516G>C"
+    },
+    "V190A": {
+      "apv": 7.1,
+      "pheno": "HPA",
+      "cdna": "c.569T>C"
+    },
+    "K363N": {
+      "apv": 7.1,
+      "pheno": "HPA",
+      "cdna": "c.1089G>C"
+    },
+    "V177L": {
+      "apv": 7.2,
+      "pheno": "HPA",
+      "cdna": "c.529G>C"
+    },
+    "H107R": {
+      "apv": 7.5,
+      "pheno": "HPA",
+      "cdna": "c.320A>G"
+    },
+    "E178G": {
+      "apv": 7.5,
+      "pheno": "HPA",
+      "cdna": "c.533A>G"
+    },
+    "T372S": {
+      "apv": 8.1,
+      "pheno": "HPA",
+      "cdna": "c.1114A>T"
+    },
+    "F55L": {
+      "apv": 8.2,
+      "pheno": "HPA",
+      "cdna": "c.165T>G"
+    },
+    "T92I": {
+      "apv": 8.3,
+      "pheno": "HPA",
+      "cdna": "c.275C>T"
+    },
+    "I94S": {
+      "apv": 8.3,
+      "pheno": "HPA",
+      "cdna": "c.281T>G"
+    },
+    "E182K": {
+      "apv": 8.3,
+      "pheno": "HPA",
+      "cdna": "c.544G>A"
+    },
+    "V388L": {
+      "apv": 8.3,
+      "pheno": "HPA",
+      "cdna": "c.1162G>C"
+    },
+    "I65V": {
+      "apv": 8.8,
+      "pheno": "HPA",
+      "cdna": "c.193A>G"
+    },
+    "R169S": {
+      "apv": 9.0,
+      "pheno": "HPA",
+      "cdna": "c.505C>A"
+    },
+    "R176Q": {
+      "apv": 9.0,
+      "pheno": "HPA",
+      "cdna": "c.527G>A"
+    },
+    "T186I": {
+      "apv": 9.0,
+      "pheno": "HPA",
+      "cdna": "c.557C>T"
+    },
+    "F240V": {
+      "apv": 9.0,
+      "pheno": "HPA",
+      "cdna": "c.718T>G"
+    },
+    "P366H": {
+      "apv": 9.0,
+      "pheno": "HPA",
+      "cdna": "c.1097C>A"
+    },
+    "R413H": {
+      "apv": 9.0,
+      "pheno": "HPA",
+      "cdna": "c.1238G>A"
+    },
+    "N61K": {
+      "apv": 9.2,
+      "pheno": "HPA",
+      "cdna": "c.183C>A"
+    },
+    "I406M": {
+      "apv": 9.3,
+      "pheno": "HPA",
+      "cdna": "c.1218A>G"
+    },
+    "R53H": {
+      "apv": 9.4,
+      "pheno": "HPA",
+      "cdna": "c.158G>A"
+    },
+    "A322T": {
+      "apv": 9.6,
+      "pheno": "HPA",
+      "cdna": "c.964G>A"
+    },
+    "F392I": {
+      "apv": 9.6,
+      "pheno": "HPA",
+      "cdna": "c.1174T>A"
+    },
+    "S87R": {
+      "apv": 10.0,
+      "pheno": "HPA",
+      "cdna": "c.259A>C"
+    },
+    "A300S": {
+      "apv": 9.7,
+      "pheno": "HPA",
+      "cdna": "c.898G>T"
+    },
+    "A403V": {
+      "apv": 9.7,
+      "pheno": "HPA",
+      "cdna": "c.1208C>T"
+    },
+    "R176L": {
+      "apv": 9.8,
+      "pheno": "HPA",
+      "cdna": "c.527G>T"
+    },
+    "V230I": {
+      "apv": 9.8,
+      "pheno": "HPA",
+      "cdna": "c.688G>A"
+    },
+    "I306V": {
+      "apv": 9.8,
+      "pheno": "HPA",
+      "cdna": "c.916A>G"
+    },
+    "D415N": {
+      "apv": 9.8,
+      "pheno": "HPA",
+      "cdna": "c.1243G>A"
+    },
+    "P211T": {
+      "apv": 9.9,
+      "pheno": "HPA",
+      "cdna": "c.631C>A"
+    },
+    "V245A": {
+      "apv": 10.0,
+      "pheno": "HPA",
+      "cdna": "c.734_735inv"
+    },
+    "T380M": {
+      "apv": 9.9,
+      "pheno": "HPA",
+      "cdna": "c.1139C>T"
+    },
+    "V45A": {
+      "apv": 10.0,
+      "pheno": "HPA",
+      "cdna": "c.134T>C"
+    },
+    "A47V": {
+      "apv": 10.0,
+      "pheno": "HPA",
+      "cdna": "c.140C>T"
+    },
+    "E66K": {
+      "apv": 10.0,
+      "pheno": "HPA",
+      "cdna": "c.196G>A"
+    },
+    "R71H": {
+      "apv": 10.0,
+      "pheno": "HPA",
+      "cdna": "c.212G>A"
+    },
+    "L98S": {
+      "apv": 10.0,
+      "pheno": "HPA",
+      "cdna": "c.293T>C"
+    },
+    "S110L": {
+      "apv": 10.0,
+      "pheno": "HPA",
+      "cdna": "c.329C>T"
+    },
+    "A132V": {
+      "apv": 10.0,
+      "pheno": "HPA",
+      "cdna": "c.395C>T"
+    },
+    "D145V": {
+      "apv": 10.0,
+      "pheno": "HPA",
+      "cdna": "c.434A>T"
+    },
+    "R155H": {
+      "apv": 10.0,
+      "pheno": "HPA",
+      "cdna": "c.464G>A"
+    },
+    "R169H": {
+      "apv": 10.0,
+      "pheno": "HPA",
+      "cdna": "c.506G>A"
+    },
+    "R169L": {
+      "apv": 10.0,
+      "pheno": "HPA",
+      "cdna": "c.506G>T"
+    },
+    "H170D": {
+      "apv": 10.0,
+      "pheno": "HPA",
+      "cdna": "c.508C>G"
+    },
+    "V177M": {
+      "apv": 10.0,
+      "pheno": "HPA",
+      "cdna": "c.529G>A"
+    },
+    "T193I": {
+      "apv": 10.0,
+      "pheno": "HPA",
+      "cdna": "c.578C>T"
+    },
+    "H201Y": {
+      "apv": 10.0,
+      "pheno": "HPA",
+      "cdna": "c.601C>T"
+    },
+    "C203Y": {
+      "apv": 10.0,
+      "pheno": "HPA",
+      "cdna": "c.608G>A"
+    },
+    "C217G": {
+      "apv": 10.0,
+      "pheno": "HPA",
+      "cdna": "c.649T>G"
+    },
+    "E221G": {
+      "apv": 10.0,
+      "pheno": "HPA",
+      "cdna": "c.662A>G"
+    },
+    "L258P": {
+      "apv": 10.0,
+      "pheno": "HPA",
+      "cdna": "c.773T>C"
+    },
+    "I269L": {
+      "apv": 10.0,
+      "pheno": "HPA",
+      "cdna": "c.805A>C"
+    },
+    "M276T": {
+      "apv": 10.0,
+      "pheno": "HPA",
+      "cdna": "c.827T>C"
+    },
+    "G289R": {
+      "apv": 10.0,
+      "pheno": "HPA",
+      "cdna": "c.865G>A"
+    },
+    "R297C": {
+      "apv": 10.0,
+      "pheno": "HPA",
+      "cdna": "c.889C>T"
+    },
+    "R297H": {
+      "apv": 10.0,
+      "pheno": "HPA",
+      "cdna": "c.890G>A"
+    },
+    "A313V": {
+      "apv": 10.0,
+      "pheno": "HPA",
+      "cdna": "c.938C>T"
+    },
+    "P314S": {
+      "apv": 10.0,
+      "pheno": "HPA",
+      "cdna": "c.940C>T"
+    },
+    "A322G": {
+      "apv": 10.0,
+      "pheno": "HPA",
+      "cdna": "c.965C>G"
+    },
+    "V379A": {
+      "apv": 10.0,
+      "pheno": "HPA",
+      "cdna": "c.1136T>C"
+    },
+    "D394H": {
+      "apv": 10.0,
+      "pheno": "HPA",
+      "cdna": "c.1180G>C"
+    },
+    "A395S": {
+      "apv": 10.0,
+      "pheno": "HPA",
+      "cdna": "c.1183G>T"
+    }
+  }
+}

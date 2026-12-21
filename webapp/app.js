@@ -82,8 +82,11 @@
   let caseRows = [];
   let coexprRows = [];
   let featuredSet = new Set();
+  let litData = null;
   let filteredRows = [];
   let selectedVar = null;
+  let letterLang = "de";
+  let letterAllele2 = "";
 
   let molViewer = null;
   let viewerLoaded = false;
@@ -180,13 +183,17 @@
       if (sf === "COS7" && d.cResp === null) return false;
       if (sf === "COS7_RESP" && d.cResp !== 1) return false;
       if (sf === "CLIN_BH4" && d.bh4Rate === null) return false;
-      if (sf === "CLIN_SEP" && !d.cases) return false;
+      if (sf === "KUVAN_LIT" && !d.kuvan) return false;
+      if (sf === "CLIN_SEP" && !d.sep && !d.cases) return false;
+      if (sf === "BIOPKU_APV" && d.apv === null) return false;
+      if (sf === "PUBMED_WATCH" && (!d.watch || !d.watch.length)) return false;
       if (sf === "APV" && d.apv === null) return false;
       if (q) {
         const qNorm = q.replace(/^p\./, "");
         const hit =
           d.var.toLowerCase().includes(qNorm) ||
           d.hgvs3.toLowerCase().includes(q) ||
+          (d.biopkuCdna && d.biopkuCdna.toLowerCase().includes(q)) ||
           String(d.pos) === qNorm ||
           ("exon " + d.exon) === q ||
           d.dom.toLowerCase().includes(q) ||
@@ -198,8 +205,8 @@
 
     // Prioritize variants with experimental/clinical evidence when unfiltered or broad query
     filteredRows.sort((a, b) => {
-      const sa = (a.cases ? 4 : 0) + (a.bh4Rate !== null ? 2 : 0) + (a.cResp !== null ? 1 : 0);
-      const sb = (b.cases ? 4 : 0) + (b.bh4Rate !== null ? 2 : 0) + (b.cResp !== null ? 1 : 0);
+      const sa = (a.sep ? 8 : 0) + (a.kuvan ? 4 : 0) + (a.cResp !== null ? 2 : 0) + (a.apv !== null ? 1 : 0) + (a.watch && a.watch.length ? 0.5 : 0);
+      const sb = (b.sep ? 8 : 0) + (b.kuvan ? 4 : 0) + (b.cResp !== null ? 2 : 0) + (b.apv !== null ? 1 : 0) + (b.watch && b.watch.length ? 0.5 : 0);
       if (sa !== sb) return sb - sa;
       return a.pos - b.pos || a.var.localeCompare(b.var);
     });
@@ -211,30 +218,115 @@
     }
   }
 
+  function pmidLinksHtml(pmids) {
+    if (!pmids || !pmids.length) return "";
+    return pmids
+      .map((id) => `<a class="pmid-link" target="_blank" rel="noopener" href="https://pubmed.ncbi.nlm.nih.gov/${esc(id)}/">PMID ${esc(id)}</a>`)
+      .join("");
+  }
+
+  function kuvanCellHtml(d) {
+    if (!d.kuvan) return `<span style="color:var(--fg-muted)">No curated data</span>`;
+    const k = d.kuvan;
+    const cls = k.status === "Yes" ? "pill-yes" : (k.status === "No" ? "pill-no" : (k.status === "Biochemical" ? "pill-info" : "pill-var"));
+    let txt = k.status;
+    if (k.rate_pct !== null && k.cases_n !== null) {
+      txt = `${k.status} (${k.rate_pct.toFixed(1)}%, n=${k.cases_n})`;
+    } else if (k.cases_n !== null) {
+      txt = `${k.status} (n=${k.cases_n})`;
+    } else if (k.rate_pct !== null) {
+      txt = `${k.status} (~${k.rate_pct.toFixed(0)}%, BIOPKU)`;
+    }
+    return `<span class="zone-pill ${cls}">${esc(txt)}</span>`;
+  }
+
+  function sepCellHtml(d) {
+    if (!d.sep) return `<span style="color:var(--fg-muted)">No clinical series</span>`;
+    const s = d.sep;
+    const cls = s.status === "Yes" ? "pill-sep" : (s.status === "No" ? "pill-no" : "pill-var");
+    let txt = s.status;
+    if (s.status === "Trans-Partner Only") {
+      txt = `Partner-dep. (${s.responders_n}/${s.total_n} comp-het)`;
+    } else if (s.total_n !== null) {
+      txt = `${s.status} (${s.responders_n}/${s.total_n} ${s.total_n === 1 ? "case" : "cases"})`;
+    }
+    return `<span class="zone-pill ${cls}">${esc(txt)}</span>`;
+  }
+
   function evidenceSummary(d, isExpert) {
     const parts = [];
     if (d.cResp !== null) {
       const sign = d.cd20 >= 0 ? "+" : "";
       if (isExpert) {
-        parts.push(
-          `<span class="zone-pill ${d.cResp ? "z-ok" : "z-iic"}">COS-7 ${d.cResp ? "Resp" : "NR"} (${sign}${fmt(d.cd20, 1)} pp)</span>`
-        );
+        parts.push(`<span class="zone-pill ${d.cResp ? "z-ok" : "z-iic"}">COS-7 ${d.cResp ? "Resp" : "NR"} (${sign}${fmt(d.cd20, 1)} pp)</span>`);
       } else {
-        parts.push(
-          `<span class="zone-pill ${d.cResp ? "z-ok" : "z-iic"}">${d.cResp ? "Cell test: gain" : "Cell test: no gain"}</span>`
-        );
+        parts.push(`<span class="zone-pill ${d.cResp ? "z-ok" : "z-iic"}">${d.cResp ? "Cell test: gain" : "Cell test: no gain"}</span>`);
       }
     }
-    if (d.bh4Rate !== null) {
-      parts.push(`<span class="zone-pill z-iia">Clin BH<sub>4</sub>: ${fmt(d.bh4Rate, 1)}% (n=${d.bh4N})</span>`);
-    } else if (d.apv !== null) {
-      parts.push(`<span class="zone-pill z-iic">APV ${fmt(d.apv, 1)}</span>`);
+    if (d.apv !== null) {
+      parts.push(`<span class="zone-pill z-iic">APV ${fmt(d.apv, 1)}${d.pheno ? " (" + esc(d.pheno) + ")" : ""}</span>`);
     }
-    if (d.cases) {
-      const nCases = d.cases.split(",").length;
-      parts.push(`<span class="zone-pill z-iib">Sepiapterin case (${nCases})</span>`);
+    if (d.watch && d.watch.length) {
+      parts.push(`<span class="zone-pill pill-info">PubMed watch: ${d.watch.length}</span>`);
     }
-    return parts.length ? parts.join(" ") : `<span style="color:var(--fg-muted)">Structural prediction only</span>`;
+    return parts.length ? parts.join(" ") : `<span style="color:var(--fg-muted)">3D structural only</span>`;
+  }
+
+  function buildLetterText(d, lang, allele2) {
+    const zm = ZONE_META[d.zone] || ZONE_META.Zone_IIC;
+    const a2 = (allele2 || "").trim();
+    const cdnaStr = d.biopkuCdna ? `, ${d.biopkuCdna}` : "";
+    const genoDe = a2 ? `Genotyp: ${d.hgvs3} (${d.var}${cdnaStr}) in trans mit ${a2}` : `Variante: ${d.hgvs3} (${d.var}${cdnaStr})`;
+    const genoEn = a2 ? `Genotype: ${d.hgvs3} (${d.var}${cdnaStr}) in trans with ${a2}` : `Variant: ${d.hgvs3} (${d.var}${cdnaStr})`;
+    const distDe = d.dLig !== null ? `d_Ligand = ${fmt(d.dLig, 2)} A zum BH4-Kofaktor (${zm.short}, ${d.dom}, Exon ${d.exon})` : `sequenzbasierte Endregion ohne Kristallkoordinaten (${zm.short}, ${d.dom}, Exon ${d.exon})`;
+    const distEn = d.dLig !== null ? `d_Ligand = ${fmt(d.dLig, 2)} A from bound BH4 (${zm.short}, ${d.dom}, Exon ${d.exon})` : `sequence-only terminal region (${zm.short}, ${d.dom}, Exon ${d.exon})`;
+    const apvDe = d.apv !== null ? `BIOPKU Allelic Phenotype Value (APV): ${fmt(d.apv, 1)}${d.pheno ? " (" + d.pheno + ")" : ""} [Garbade et al., Genet Med 2019, PMID 29997390].` : "Kein BIOPKU-APV-Wert hinterlegt.";
+    const apvEn = d.apv !== null ? `BIOPKU Allelic Phenotype Value (APV): ${fmt(d.apv, 1)}${d.pheno ? " (" + d.pheno + ")" : ""} [Garbade et al., Genet Med 2019, PMID 29997390].` : "No curated BIOPKU APV entry listed.";
+
+    const kuvDe = d.kuvan
+      ? `Kuvan / Sapropterin (BH4)-Ansprechen (Literatur): ${d.kuvan.cases_label_de || d.kuvan.cases_label}. ${d.kuvan.summary_de}`
+      : "Kuvan / Sapropterin (BH4)-Ansprechen (Literatur): Keine kuratierten klinischen Fallzahlen in der Top-16-BIOPKU-/Gundorova-Tabelle hinterlegt.";
+    const kuvEn = d.kuvan
+      ? `Kuvan / Sapropterin (BH4) clinical response: ${d.kuvan.cases_label}. ${d.kuvan.summary_en}`
+      : "Kuvan / Sapropterin (BH4) clinical response: No curated allele-level clinical carrier counts in the Top-16 BIOPKU / Gundorova reference tables.";
+
+    const sepDe = d.sep
+      ? `Sepiapterin (Sephience)-Ansprechen (klinische Fallserien): ${d.sep.cases_label_de || d.sep.cases_label}. ${d.sep.summary_de}`
+      : "Sepiapterin (Sephience)-Ansprechen (klinische Fallserien): Bislang keine genotypisierte klinische Einzelfallserie publiziert.";
+    const sepEn = d.sep
+      ? `Sepiapterin (Sephience) clinical response: ${d.sep.cases_label}. ${d.sep.summary_en}`
+      : "Sepiapterin (Sephience) clinical response: No genotyped clinical case series published to date.";
+
+    const cosDe = d.cResp !== null
+      ? `Zellulärer COS-7-Assay (20 uM Sepiapterin, fixes 75-uM-BH4-Lysat): ${fmt(d.c0, 2)} % auf ${fmt(d.c20, 2)} % WT (${d.cd20 >= 0 ? "+" : ""}${fmt(d.cd20, 2)} pp; ${d.cResp ? "Zell-Responder" : "kein Zell-Anstieg >= +2 pp"}).`
+      : "Zellulärer COS-7-Assay: Nicht im publizierten 57-Varianten-Panel getestet.";
+    const cosEn = d.cResp !== null
+      ? `Cellular COS-7 assay (20 uM sepiapterin, fixed 75 uM BH4 lysate): ${fmt(d.c0, 2)}% to ${fmt(d.c20, 2)}% WT (${d.cd20 >= 0 ? "+" : ""}${fmt(d.cd20, 2)} pp; ${d.cResp ? "cellular responder" : "no gain >= +2 pp"}).`
+      : "Cellular COS-7 assay: Not tested in the published 57-variant screening panel.";
+
+    const watchDe = d.watch && d.watch.length
+      ? ` Automatisierter PubMed-Abgleich (${litData ? litData.generated_date : ""}): Nennung in ${d.watch.length} Publikation(en) (${d.watch.slice(0, 4).map((w) => "PMID " + w.pmid).join(", ")}).`
+      : "";
+    const watchEn = d.watch && d.watch.length
+      ? ` Automated PubMed watch (${litData ? litData.generated_date : ""}): mentioned in ${d.watch.length} publication(s) (${d.watch.slice(0, 4).map((w) => "PMID " + w.pmid).join(", ")}).`
+      : "";
+
+    if (lang === "en") {
+      return (
+        `PAH Variant Assessment (NM_000277.3 / NP_000268.1; GRCh38) - ${genoEn}:\n` +
+        `3D Structural Mapping (PDB 6HYC BIOMOLECULE 1): ${distEn}. ${apvEn}\n` +
+        `${kuvEn}\n` +
+        `${sepEn} ${cosEn}${watchEn}\n` +
+        `Clinical Note: A negative fixed-cofactor cellular assay does not exclude clinical benefit from sepiapterin or sapropterin (Muntau et al., Lancet 2024, PMID 39368841; Gizewska et al., Metabolism 2026, PMID 41616812; Lubout et al. 2026, PMID 42775060; Pinto et al. 2026, PMID 42942947). Therapeutic decisions depend on both PAH alleles, European PKU guidelines (van Wegberg et al., Mol Genet Metab 2025, PMID 40378670), and supervised clinical response testing. Source: PAH 3D Variant Atlas (academic non-commercial CC BY-NC-SA 4.0, not a certified medical device), https://drscirak-cloud.github.io/pah-ucsc-trackhub-2026/?variant=${d.var}`
+      );
+    }
+    return (
+      `Molekulargenetische und strukturbiologische Einordnung PAH (NM_000277.3 / NP_000268.1; GRCh38) - ${genoDe}:\n` +
+      `3D-Strukturzuordnung (PDB 6HYC BIOMOLECULE 1): ${distDe}. ${apvDe}\n` +
+      `${kuvDe}\n` +
+      `${sepDe} ${cosDe}${watchDe}\n` +
+      `Klinischer Hinweis: Ein negativer zellulärer In-vitro-Test unter fixer 75-uM-BH4-Konzentration schließt ein klinisches Ansprechen auf Sepiapterin oder Sapropterin nicht aus (Muntau et al., Lancet 2024, PMID 39368841; Gizewska et al., Metabolism 2026, PMID 41616812; Lubout et al. 2026, PMID 42775060; Pinto et al. 2026, PMID 42942947). Die Therapieentscheidung richtet sich nach beiden PAH-Allelen, der europäischen PKU-Leitlinie (van Wegberg et al., Mol Genet Metab 2025, PMID 40378670) und einem ärztlich überwachten klinischen Ansprechtest. Quelle: PAH 3D-Varianten-Atlas (akademische/nicht-kommerzielle Datenbank CC BY-NC-SA 4.0, kein Medizinprodukt), https://drscirak-cloud.github.io/pah-ucsc-trackhub-2026/?variant=${d.var}`
+    );
   }
 
   function renderAtlasTable() {
@@ -242,7 +334,7 @@
     const limit = parseInt($("atlas-limit").value, 10) || 50;
     const shown = filteredRows.slice(0, limit);
     $("atlas-count").textContent =
-      `Showing ${shown.length.toLocaleString("en-US")} of ${filteredRows.length.toLocaleString("en-US")} matching entries (total atlas: 8,569 missense + 19 Met1 = 8,588 rows). Click any row for details.`;
+      `Showing ${shown.length.toLocaleString("en-US")} of ${filteredRows.length.toLocaleString("en-US")} matching entries (total atlas: 8,569 missense + 19 Met1 = 8,588 rows). Click any row for Kuvan/Sepiapterin details & Arztbrief snippet.`;
 
     const html = shown
       .map((d) => {
@@ -250,7 +342,7 @@
         const zoneLbl = isExpert ? zm.expertLabel : zm.patientLabel;
         const selCls = selectedVar && selectedVar.var === d.var ? "selected" : "";
         return `<tr data-var="${esc(d.var)}" class="${selCls}">
-          <td><strong>${esc(d.hgvs3)}</strong>${d.met1 ? ' <span class="zone-pill z-iii">Met1 start-loss</span>' : ""}</td>
+          <td><strong>${esc(d.hgvs3)}</strong>${d.biopkuCdna ? `<br><small style="color:var(--fg-muted)"><code>${esc(d.biopkuCdna)}</code></small>` : ""}${d.met1 ? ' <span class="zone-pill z-iii">Met1 start-loss</span>' : ""}</td>
           <td class="expert-only"><code>${esc(d.var)}</code></td>
           <td class="expert-only">Exon ${d.exon}<br><small>chr12:${d.gstart.toLocaleString("en-US")}</small></td>
           <td>${esc(d.dom)}</td>
@@ -260,11 +352,13 @@
           <td class="num expert-only">${fmt(d.dGlu, 2)}</td>
           <td class="num expert-only">${fmt(d.pack, 0)}</td>
           <td class="num expert-only">${fmt(d.gran, 1)}</td>
+          <td>${kuvanCellHtml(d)}</td>
+          <td>${sepCellHtml(d)}</td>
           <td>${evidenceSummary(d, isExpert)}</td>
         </tr>`;
       })
       .join("");
-    $("atlas-tbody").innerHTML = html || `<tr><td colspan="11" style="text-align:center;padding:1.2rem;color:var(--fg-muted)">No variants match your filter. Try searching e.g. p.Arg261Gln, p.Leu348Val, or reset filters.</td></tr>`;
+    $("atlas-tbody").innerHTML = html || `<tr><td colspan="13" style="text-align:center;padding:1.2rem;color:var(--fg-muted)">No variants match your filter. Try searching e.g. p.Arg261Gln, p.Leu348Val, c.1042C&gt;G, or reset filters.</td></tr>`;
   }
 
   function renderDetailCard(d) {
@@ -275,14 +369,53 @@
     const clinicalCaseDetails = d.cases
       ? caseRows
           .filter((c) => d.cases.split(",").includes(c.id))
-          .map((c) => `<li><strong>${esc(c.id)}</strong> (${esc(c.series)}): ${esc(c.a1)} / ${esc(c.a2)} &mdash; ${esc(c.endpoint)}: ${esc(c.baseline)} &rarr; <strong>${esc(c.onSep)}</strong></li>`.replace("&mdash;", ":"))
+          .map((c) => `<li><strong>${esc(c.id)}</strong> (${esc(c.series)}): ${esc(c.a1)} / ${esc(c.a2)}: ${esc(c.endpoint)}: ${esc(c.baseline)} &rarr; <strong>${esc(c.onSep)}</strong></li>`)
           .join("")
       : "";
+
+    const watchHtml = d.watch && d.watch.length
+      ? `<div class="plain-explain-box" style="border-inline-start-color:var(--accent);">
+          <strong>Monthly Automated PubMed / Europe PMC Watch (${d.watch.length} matched publication${d.watch.length === 1 ? "" : "s"}, updated ${esc(litData ? litData.generated_date : "")}):</strong>
+          <ul style="margin:0.35rem 0 0;padding-inline-start:1.2rem;font-size:0.84rem;">
+            ${d.watch.map((w) => `<li><strong>${esc(w.year)}</strong> (${esc(w.journal)}): ${esc(w.title)} ${pmidLinksHtml([w.pmid])}</li>`).join("")}
+          </ul>
+        </div>`
+      : "";
+
+    const kuvanDetailVal = d.kuvan
+      ? `${kuvanCellHtml(d)}<div style="font-size:0.78rem;color:var(--fg-muted);margin-top:0.25rem;">${esc(d.kuvan.summary_en)} ${pmidLinksHtml(d.kuvan.pmids)}</div>`
+      : `<span style="color:var(--fg-muted)">No curated allele-level count in Top-16 BIOPKU / Gundorova tables</span>`;
+
+    const sepDetailVal = d.sep
+      ? `${sepCellHtml(d)}<div style="font-size:0.78rem;color:var(--fg-muted);margin-top:0.25rem;">${esc(d.sep.summary_en)} ${pmidLinksHtml(d.sep.pmids)}</div>`
+      : `<span style="color:var(--fg-muted)">No published genotyped clinical sepiapterin case yet</span>`;
+
+    const letterSnippetBox = `
+      <div class="letter-box">
+        <div class="letter-box-head">
+          <div>
+            <strong>Arztbrief / Clinical Letter Textbaustein (Copy &amp; Paste)</strong>
+            <span style="font-size:0.8rem;color:var(--fg-muted);margin-inline-start:0.4rem;">Referenced summary with Kuvan/BH<sub>4</sub> &amp; Sepiapterin counts and PubMed PMIDs</span>
+          </div>
+          <div class="header-actions">
+            <button type="button" class="btn btn-sm ${letterLang === "de" ? "btn-primary" : ""}" id="letter-lang-de">Deutsch (Arztbrief)</button>
+            <button type="button" class="btn btn-sm ${letterLang === "en" ? "btn-primary" : ""}" id="letter-lang-en">English</button>
+            <button type="button" class="btn btn-sm btn-primary" id="letter-copy-btn">Textbaustein kopieren</button>
+            <span id="letter-copy-status" style="font-size:0.8rem;font-weight:600;color:var(--green);"></span>
+          </div>
+        </div>
+        <div class="letter-box-controls">
+          <label for="letter-allele2" style="font-size:0.8rem;font-weight:600;color:var(--fg-muted);">2. Patienten-Allel (optional):</label>
+          <input type="text" id="letter-allele2" value="${esc(letterAllele2)}" placeholder="z. B. c.1315+1G>A oder p.Arg408Trp">
+        </div>
+        <textarea id="letter-textarea" class="letter-textarea" readonly>${esc(buildLetterText(d, letterLang, letterAllele2))}</textarea>
+      </div>
+    `;
 
     const patientCard = `
       <div class="detail-header">
         <div>
-          <h3 class="detail-title">${esc(d.hgvs3)} (<code>${esc(d.var)}</code>) &middot; Exon ${d.exon}</h3>
+          <h3 class="detail-title">${esc(d.hgvs3)} (<code>${esc(d.var)}</code>)${d.biopkuCdna ? ` &middot; <code>${esc(d.biopkuCdna)}</code>` : ""} &middot; Exon ${d.exon}</h3>
           <span class="zone-pill ${zm.cls}">${esc(zm.patientLabel)}</span>
           <span style="margin-inline-start:0.5rem;font-size:0.86rem;color:var(--fg-muted);">${esc(d.dom)}</span>
         </div>
@@ -298,26 +431,31 @@
       </div>
       <div class="detail-grid">
         <div class="detail-metric">
-          <span class="detail-metric-k">Distance to BH<sub>4</sub> Cofactor</span>
-          <span class="detail-metric-v">${d.dLig !== null ? fmt(d.dLig, 2, " A") : "Unmodeled terminal end"}</span>
+          <span class="detail-metric-k">Kuvan / Sapropterin (BH<sub>4</sub>) Literature</span>
+          <span class="detail-metric-v">${kuvanDetailVal}</span>
+        </div>
+        <div class="detail-metric">
+          <span class="detail-metric-k">Sepiapterin (Sephience) Clinical Cases</span>
+          <span class="detail-metric-v">${sepDetailVal}</span>
+        </div>
+        <div class="detail-metric">
+          <span class="detail-metric-k">Distance to BH<sub>4</sub> &amp; BIOPKU APV</span>
+          <span class="detail-metric-v">${d.dLig !== null ? fmt(d.dLig, 2, " A") : "Unmodeled tail"}${d.apv !== null ? ` &middot; APV ${fmt(d.apv, 1)} (${esc(d.pheno || "BIOPKU")})` : ""}</span>
         </div>
         <div class="detail-metric">
           <span class="detail-metric-k">Published COS-7 Cell Assay</span>
           <span class="detail-metric-v">${d.cResp !== null ? (d.cResp ? `Activity rose (+${fmt(d.cd20, 2)} pp at 20 uM)` : `No gain (${fmt(d.cd20, 2)} pp at 20 uM)`) : "Not tested in published COS-7 panel"}</span>
         </div>
-        <div class="detail-metric">
-          <span class="detail-metric-k">Published Clinical BH<sub>4</sub> Rate</span>
-          <span class="detail-metric-v">${d.bh4Rate !== null ? `${fmt(d.bh4Rate, 1)}% across ${d.bh4N} patients` : (d.pheno ? `BIOPKU class: ${esc(d.pheno)} (APV ${fmt(d.apv, 1)})` : "Not in top-16 clinical table")}</span>
-        </div>
       </div>
       ${clinicalCaseDetails ? `<div class="plain-explain-box" style="border-inline-start-color:var(--teal);"><strong>Published sepiapterin patient reports carrying this variant:</strong><ul style="margin:0.35rem 0 0;padding-inline-start:1.2rem;">${clinicalCaseDetails}</ul></div>` : ""}
-      <p style="font-size:0.82rem;color:var(--fg-muted);margin:0.4rem 0 0;">Reminder: Laboratory cell assays cannot exclude clinical benefit. Treatment decisions depend on both copies of <em>PAH</em> and belong to your metabolic physician.</p>
+      ${watchHtml}
+      ${letterSnippetBox}
     `;
 
     const expertCard = `
       <div class="detail-header">
         <div>
-          <h3 class="detail-title">${esc(d.hgvs3)} (<code>${esc(d.var)}</code>) &middot; <code>NP_000268.1</code> &middot; Exon ${d.exon} (<code>chr12:${d.gstart.toLocaleString("en-US")}-${d.gend.toLocaleString("en-US")}</code>, &minus;)</h3>
+          <h3 class="detail-title">${esc(d.hgvs3)} (<code>${esc(d.var)}</code>)${d.biopkuCdna ? ` &middot; <code>${esc(d.biopkuCdna)}</code>` : ""} &middot; <code>NP_000268.1</code> &middot; Exon ${d.exon} (<code>chr12:${d.gstart.toLocaleString("en-US")}-${d.gend.toLocaleString("en-US")}</code>, &minus;)</h3>
           <span class="zone-pill ${zm.cls}">${esc(zm.expertLabel)}</span>
           <span style="margin-inline-start:0.5rem;font-size:0.84rem;color:var(--fg-muted);">${esc(d.dom)} &middot; Provenance: ${esc(d.prov)}</span>
         </div>
@@ -332,6 +470,8 @@
         <strong>Structural Rationale:</strong> ${d.met1 ? "Canonical Met1 start-loss position (excluded from 8,569 missense totals)." : esc(zm.expertExplain)}
       </div>
       <div class="detail-grid">
+        <div class="detail-metric"><span class="detail-metric-k">Kuvan / Sapropterin (BH<sub>4</sub>)</span><span class="detail-metric-v">${kuvanDetailVal}</span></div>
+        <div class="detail-metric"><span class="detail-metric-k">Sepiapterin Clinical Series</span><span class="detail-metric-v">${sepDetailVal}</span></div>
         <div class="detail-metric"><span class="detail-metric-k">d_Ligand (17-atom BH<sub>4</sub>)</span><span class="detail-metric-v">${fmt(d.dLig, 2, " A")}</span></div>
         <div class="detail-metric"><span class="detail-metric-k">d_Fe(II) / d_Glu286</span><span class="detail-metric-v">${fmt(d.dFe, 2)} / ${fmt(d.dGlu, 2)} A</span></div>
         <div class="detail-metric"><span class="detail-metric-k">d_Dimer / d_Tetramer</span><span class="detail-metric-v">${fmt(d.dDim, 2)} / ${fmt(d.dTet, 2)} A</span></div>
@@ -339,9 +479,11 @@
         <div class="detail-metric"><span class="detail-metric-k">Grantham / &Delta;Vol</span><span class="detail-metric-v">${fmt(d.gran, 1)} / ${fmt(d.dVol, 1, " A3")}</span></div>
         <div class="detail-metric"><span class="detail-metric-k">&Delta;Charge / &Delta;KD</span><span class="detail-metric-v">${fmt(d.dChg, 1)} / ${fmt(d.dKD, 1)}</span></div>
         <div class="detail-metric"><span class="detail-metric-k">COS-7 (0 &rarr; 20 uM)</span><span class="detail-metric-v">${d.cResp !== null ? `${fmt(d.c0, 2)}% -> ${fmt(d.c20, 2)}% (${d.cd20 >= 0 ? "+" : ""}${fmt(d.cd20, 2)} pp)` : "Not assayed"}</span></div>
-        <div class="detail-metric"><span class="detail-metric-k">BIOPKU APV / Clin BH<sub>4</sub></span><span class="detail-metric-v">${d.apv !== null ? `${fmt(d.apv, 1)} (${esc(d.pheno)})` : "-"} ${d.bh4Rate !== null ? `| ${fmt(d.bh4Rate, 1)}% (n=${d.bh4N})` : ""}</span></div>
+        <div class="detail-metric"><span class="detail-metric-k">BIOPKU APV / Phenotype</span><span class="detail-metric-v">${d.apv !== null ? `${fmt(d.apv, 1)} (${esc(d.pheno || "BIOPKU")})` : "-"}</span></div>
       </div>
       ${clinicalCaseDetails ? `<div class="plain-explain-box" style="border-inline-start-color:var(--teal);"><strong>Clinical sepiapterin series matches (Table S13):</strong><ul style="margin:0.35rem 0 0;padding-inline-start:1.2rem;">${clinicalCaseDetails}</ul></div>` : ""}
+      ${watchHtml}
+      ${letterSnippetBox}
     `;
 
     card.innerHTML = isExpert ? expertCard : patientCard;
@@ -358,23 +500,151 @@
         if (viewerLoaded) highlightResidue3D(d.pos);
       };
     }
+    const ta = $("letter-textarea");
+    const a2Input = $("letter-allele2");
+    const btnDe = $("letter-lang-de");
+    const btnEn = $("letter-lang-en");
+    const copyBtn = $("letter-copy-btn");
+    const copySt = $("letter-copy-status");
+    const refreshLetter = () => {
+      if (ta) ta.value = buildLetterText(d, letterLang, letterAllele2);
+      if (btnDe) btnDe.classList.toggle("btn-primary", letterLang === "de");
+      if (btnEn) btnEn.classList.toggle("btn-primary", letterLang === "en");
+    };
+    if (a2Input) {
+      a2Input.addEventListener("input", () => {
+        letterAllele2 = a2Input.value;
+        refreshLetter();
+      });
+    }
+    if (btnDe) btnDe.onclick = () => { letterLang = "de"; refreshLetter(); };
+    if (btnEn) btnEn.onclick = () => { letterLang = "en"; refreshLetter(); };
+    if (copyBtn && ta) {
+      copyBtn.onclick = async () => {
+        try {
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            await navigator.clipboard.writeText(ta.value);
+          } else {
+            ta.select();
+            document.execCommand("copy");
+          }
+          if (copySt) {
+            copySt.textContent = letterLang === "de" ? "Kopiert!" : "Copied!";
+            setTimeout(() => { if (copySt) copySt.textContent = ""; }, 2500);
+          }
+        } catch (_) {
+          ta.select();
+          document.execCommand("copy");
+          if (copySt) copySt.textContent = "Selected/Copied";
+        }
+      };
+    }
+  }
+
+  function renderLiteratureTab() {
+    if (!litData) return;
+    const st = litData.stats || {};
+    const statusEl = $("lit-last-updated");
+    if (statusEl) {
+      statusEl.innerHTML =
+        `Last run: <strong>${esc(litData.generated_date)}</strong> (${esc(litData.generated_utc)}) &middot; ` +
+        `Tracking <strong>${st.automated_feed_papers || 0}</strong> PubMed/Europe PMC articles ` +
+        `(<strong>${st.curated_kuvan_bh4_variants || 0}</strong> curated Kuvan/BH<sub>4</sub> alleles, ` +
+        `<strong>${st.curated_sepiapterin_variants || 0}</strong> sepiapterin clinical alleles across 15 patients, ` +
+        `<strong>${st.biopku_apv_variants || 0}</strong> BIOPKU APVs) &middot; ` +
+        `Next scheduled run: <code>${esc(litData.next_scheduled_utc)}</code>`;
+    }
+
+    // Landmark references
+    const refOl = $("lit-landmark-list");
+    if (refOl && Array.isArray(litData.landmark_references)) {
+      refOl.innerHTML = litData.landmark_references
+        .map((r) => `<li><strong>[${esc(r.topic)}]</strong> ${esc(r.citation)} ${pmidLinksHtml([r.pmid])}${r.doi ? ` <a class="pmid-link" target="_blank" rel="noopener" href="https://doi.org/${esc(r.doi)}">DOI</a>` : ""}</li>`)
+        .join("");
+    }
+
+    renderLiteratureFeedRows();
+  }
+
+  function renderLiteratureFeedRows() {
+    if (!litData) return;
+    const q = ($("lit-search") ? $("lit-search").value : "").trim().toLowerCase();
+    const df = $("lit-drug-filter") ? $("lit-drug-filter").value : "ALL";
+    const feed = Array.isArray(litData.monthly_feed) ? litData.monthly_feed : [];
+    const shown = feed.filter((a) => {
+      if (df === "SEP" && !(a.drug_tags || []).includes("Sepiapterin")) return false;
+      if (df === "BH4" && !(a.drug_tags || []).includes("Kuvan / Sapropterin (BH4)")) return false;
+      if (df === "VAR" && !(a.mentioned_pah_variants || []).length) return false;
+      if (q) {
+        const blob = `${a.pmid} ${a.pubdate} ${a.first_author} ${a.journal} ${a.title} ${(a.mentioned_pah_variants || []).join(" ")}`.toLowerCase();
+        if (!blob.includes(q)) return false;
+      }
+      return true;
+    });
+    const cnt = $("lit-feed-count");
+    if (cnt) {
+      cnt.textContent = `Showing ${shown.length} of ${feed.length} recent PubMed & Europe PMC publications (sorted newest first). Click any highlighted PAH variant chip to open its Atlas & Arztbrief card.`;
+    }
+    const tbody = $("lit-feed-tbody");
+    if (!tbody) return;
+    tbody.innerHTML = shown
+      .map((a) => {
+        const badges = (a.drug_tags || [])
+          .map((t) => `<span class="zone-pill ${t === "Sepiapterin" ? "pill-sep" : "pill-info"}">${esc(t)}</span>`)
+          .join(" ");
+        const vChips = (a.mentioned_pah_variants || []).length
+          ? a.mentioned_pah_variants
+              .map((v) => `<button type="button" class="chip" style="padding:0.15rem 0.45rem;font-size:0.75rem;" data-lit-var="${esc(v)}">${esc(v)}</button>`)
+              .join(" ")
+          : `<span style="color:var(--fg-muted);font-size:0.8rem;">Cohort / general</span>`;
+        return `<tr>
+          <td style="white-space:nowrap;">${esc(a.pubdate || a.year)}${a.is_new ? '<br><span class="zone-pill pill-yes">NEW</span>' : ""}</td>
+          <td>${badges}</td>
+          <td><strong>${esc(a.title)}</strong><br><small style="color:var(--fg-muted)">${esc(a.first_author)} &middot; <em>${esc(a.journal)}</em>${a.snippet ? " &mdash; " + esc(a.snippet) : ""}</small></td>
+          <td>${vChips}</td>
+          <td style="white-space:nowrap;">${pmidLinksHtml([a.pmid])}${a.doi ? `<br><a class="pmid-link" target="_blank" rel="noopener" href="https://doi.org/${esc(a.doi)}">DOI</a>` : ""}</td>
+        </tr>`.replace("&mdash;", ":");
+      })
+      .join("") || `<tr><td colspan="5" style="text-align:center;padding:1.1rem;color:var(--fg-muted)">No publications match the current filter.</td></tr>`;
+
+    tbody.querySelectorAll("button[data-lit-var]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const match = atlasRows.find((x) => x.var === btn.dataset.litVar);
+        if (match) {
+          selectedVar = match;
+          $("atlas-search").value = match.hgvs3;
+          $("atlas-zone").value = "ALL";
+          $("atlas-subset").value = "ALL";
+          switchTab("panel-atlas");
+          applyFilters();
+          renderDetailCard(match);
+          renderAtlasTable();
+        }
+      });
+    });
   }
 
   function exportFilteredCSV() {
     const header = [
-      "Variant", "HGVS_3Letter_NP_000268_1", "Residue_Pos", "Exon", "GRCh38_Start", "GRCh38_End",
+      "Variant", "HGVS_3Letter_NP_000268_1", "BIOPKU_cDNA", "Residue_Pos", "Exon", "GRCh38_Start", "GRCh38_End",
       "Domain", "Provenance", "Structural_Zone", "d_Ligand_A", "d_Fe_A", "d_Glu286_A",
       "d_Dimer_A", "d_Tetramer_A", "Packing_8A", "Grantham", "COS7_0uM", "COS7_20uM", "COS7_Delta20_pp",
-      "BIOPKU_APV", "Clinical_BH4_Rate_pct", "License"
+      "BIOPKU_APV", "BIOPKU_Phenotype", "Kuvan_BH4_Status", "Kuvan_BH4_Cases", "Sepiapterin_Clinical_Status", "Sepiapterin_Clinical_Cases", "PubMed_Watch_PMIDs", "License"
     ];
     const lines = [header.join(",")];
     for (const d of filteredRows) {
       const vals = [
-        d.var, d.hgvs3, d.pos, d.exon, d.gstart, d.gend,
+        d.var, d.hgvs3, d.biopkuCdna || "", d.pos, d.exon, d.gstart, d.gend,
         `"${d.dom}"`, `"${d.prov}"`, d.zone,
         d.dLig ?? "", d.dFe ?? "", d.dGlu ?? "", d.dDim ?? "", d.dTet ?? "",
         d.pack ?? "", d.gran ?? "", d.c0 ?? "", d.c20 ?? "", d.cd20 ?? "",
-        d.apv ?? "", d.bh4Rate ?? "", '"CC BY-NC-SA 4.0 Academic Non-Commercial Only"'
+        d.apv ?? "", d.pheno || "",
+        d.kuvan ? `"${d.kuvan.status}"` : "",
+        d.kuvan ? `"${d.kuvan.cases_label}"` : "",
+        d.sep ? `"${d.sep.status}"` : "",
+        d.sep ? `"${d.sep.cases_label}"` : "",
+        d.watch && d.watch.length ? `"${d.watch.map((w) => w.pmid).join(";")}"` : "",
+        '"CC BY-NC-SA 4.0 Academic Non-Commercial Only"'
       ];
       lines.push(vals.join(","));
     }
@@ -645,27 +915,49 @@
     });
 
     // Load all verified JSON bundles in parallel
-    const [atlasJson, c57, bh16, cs15, co15, featList] = await Promise.all([
+    const [atlasJson, c57, bh16, cs15, co15, featList, litJson] = await Promise.all([
       fetch("webapp/data/atlas_8588.json").then((r) => r.json()),
       fetch("webapp/data/cos7_57.json").then((r) => r.json()),
       fetch("webapp/data/clinical_bh4_16.json").then((r) => r.json()),
       fetch("webapp/data/clinical_cases_15.json").then((r) => r.json()),
       fetch("webapp/data/coexpr_15.json").then((r) => r.json()),
       fetch("webapp/data/featured_variants.json").then((r) => (r.ok ? r.json() : [])).catch(() => []),
+      fetch("webapp/data/literature_evidence.json").then((r) => (r.ok ? r.json() : null)).catch(() => null),
     ]);
 
-    atlasRows = atlasJson.rows.map(unpackRow);
+    litData = litJson;
+    const litVars = (litData && litData.variants) ? litData.variants : {};
+    atlasRows = atlasJson.rows.map((r) => {
+      const d = unpackRow(r);
+      const lv = litVars[d.var] || null;
+      if (lv) {
+        if (d.apv === null && lv.biopku_apv !== null) d.apv = lv.biopku_apv;
+        if (!d.pheno && lv.biopku_pheno) d.pheno = lv.biopku_pheno;
+        d.biopkuCdna = lv.biopku_cdna || null;
+        d.kuvan = lv.kuvan_bh4 || null;
+        d.sep = lv.sepiapterin || null;
+        d.watch = lv.pubmed_watch || [];
+      } else {
+        d.biopkuCdna = null;
+        d.kuvan = null;
+        d.sep = null;
+        d.watch = [];
+      }
+      return d;
+    });
     cos7Rows = c57;
     bh4Rows = bh16;
     caseRows = cs15;
     coexprRows = co15;
     featuredSet = new Set(Array.isArray(featList) ? featList : []);
 
-    // Bind atlas search & filters
+    // Bind atlas & literature search/filters
     ["atlas-search", "atlas-zone", "atlas-subset", "atlas-domain", "atlas-limit"].forEach((id) => {
       const el = $(id);
       if (el) el.addEventListener(id === "atlas-search" ? "input" : "change", applyFilters);
     });
+    if ($("lit-search")) $("lit-search").addEventListener("input", renderLiteratureFeedRows);
+    if ($("lit-drug-filter")) $("lit-drug-filter").addEventListener("change", renderLiteratureFeedRows);
     $("btn-export-csv").addEventListener("click", exportFilteredCSV);
 
     document.querySelectorAll("button[data-preset]").forEach((btn) => {
@@ -728,6 +1020,7 @@
 
     setMode(savedMode);
     renderBenchmarks();
+    renderLiteratureTab();
 
     // Deep-link handling: ?variant=L348V or ?variant=p.Leu348Val, ?tab=structure, ?res=348
     const pVar = (params.get("variant") || "").trim();
@@ -758,7 +1051,7 @@
       $("pdb-res-input").value = pRes;
     }
 
-    const tabMap = { atlas: "panel-atlas", benchmarks: "panel-benchmarks", structure: "panel-structure", ucsc: "panel-ucsc" };
+    const tabMap = { atlas: "panel-atlas", literature: "panel-literature", benchmarks: "panel-benchmarks", structure: "panel-structure", ucsc: "panel-ucsc" };
     if (tabMap[pTab]) {
       switchTab(tabMap[pTab]);
     }

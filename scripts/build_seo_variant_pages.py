@@ -18,6 +18,7 @@ Contact: sebahattin.cirak@uni-ulm.de
 
 from __future__ import annotations
 
+import datetime
 import html
 import json
 import re
@@ -25,14 +26,14 @@ from collections import defaultdict
 from pathlib import Path
 from typing import Dict, List, Optional, Tuple
 
-REPO = Path("/Users/sebinho1/Documents/PAH/pah-ucsc-trackhub-2026")
+REPO = Path(__file__).resolve().parents[1]
 DATA_DIR = REPO / "webapp/data"
 VARIANTS_DIR = REPO / "variants"
 EXONS_DIR = REPO / "exons"
 
 SITE_URL = "https://drscirak-cloud.github.io/pah-ucsc-trackhub-2026"
 HUB_URL = f"{SITE_URL}/hub.txt"
-LASTMOD = "2026-12-21"
+LASTMOD = datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%d")
 
 # Verified GRCh38 coding exon intervals (chr12 minus strand, NM_000277.3)
 EXON_COORDS: Dict[int, Tuple[int, int, str]] = {
@@ -282,6 +283,10 @@ def main() -> None:
     bh4_list = json.loads((DATA_DIR / "clinical_bh4_16.json").read_text(encoding="utf-8"))
     cases_list = json.loads((DATA_DIR / "clinical_cases_15.json").read_text(encoding="utf-8"))
     coexpr_list = json.loads((DATA_DIR / "coexpr_15.json").read_text(encoding="utf-8"))
+    lit_path = DATA_DIR / "literature_evidence.json"
+    lit_json = json.loads(lit_path.read_text(encoding="utf-8")) if lit_path.exists() else {}
+    lit_vars: Dict[str, dict] = lit_json.get("variants", {})
+    lit_date = lit_json.get("generated_date", LASTMOD)
 
     atlas_rows = [unpack_atlas_row(r) for r in atlas_raw["rows"]]
     by_var: Dict[str, dict] = {d["var"]: d for d in atlas_rows}
@@ -340,10 +345,16 @@ def main() -> None:
         bh = bh4_by_var.get(v)
         v_cases = cases_by_var.get(v, [])
         v_coexpr = coexpr_by_var.get(v, [])
+        lv = lit_vars.get(v, {})
+        kuv = lv.get("kuvan_bh4")
+        sep_ev = lv.get("sepiapterin")
+        watch_list = lv.get("pubmed_watch", [])
 
         cdna_str = ""
         if bh and bh.get("cdna"):
             cdna_str = bh["cdna"]
+        elif lv.get("biopku_cdna"):
+            cdna_str = lv["biopku_cdna"]
         elif c7 and c7.get("cdna") and c7["cdna"].startswith("c."):
             cdna_str = c7["cdna"]
 
@@ -449,6 +460,34 @@ def main() -> None:
         <ul style="margin:0.4rem 0 0;padding-inline-start:1.25rem;line-height:1.55;">{''.join(case_items)}</ul>
       </div>"""
 
+        lit_summary_block = ""
+        if kuv or sep_ev or watch_list:
+            kuv_txt = esc(kuv["cases_label"]) + " " + "".join(
+                f'<a class="pmid-link" target="_blank" rel="noopener" href="https://pubmed.ncbi.nlm.nih.gov/{esc(p)}/">PMID {esc(p)}</a>'
+                for p in (kuv.get("pmids") or [])
+            ) if kuv else "No curated allele-level count in Top-16 BIOPKU / Gundorova tables"
+            sep_txt = esc(sep_ev["cases_label"]) + " " + "".join(
+                f'<a class="pmid-link" target="_blank" rel="noopener" href="https://pubmed.ncbi.nlm.nih.gov/{esc(p)}/">PMID {esc(p)}</a>'
+                for p in (sep_ev.get("pmids") or [])
+            ) if sep_ev else "No published genotyped clinical sepiapterin case series yet"
+            watch_ul = ""
+            if watch_list:
+                w_items = "".join(
+                    f'<li><strong>{esc(w["year"])}</strong> (<em>{esc(w["journal"])}</em>): {esc(w["title"])} '
+                    f'<a class="pmid-link" target="_blank" rel="noopener" href="{esc(w["url"])}">PMID {esc(w["pmid"])}</a></li>'
+                    for w in watch_list[:5]
+                )
+                watch_ul = f'<p style="font-size:0.84rem;margin:0.65rem 0 0.2rem;"><strong>Monthly Automated PubMed / Europe PMC Watch (updated {esc(lit_date)}):</strong></p><ul style="margin:0;padding-inline-start:1.25rem;font-size:0.84rem;">{w_items}</ul>'
+            lit_summary_block = f"""
+      <div class="card">
+        <h3>Clinical Therapy Evidence: Kuvan / Sapropterin (BH<sub>4</sub>) &amp; Sepiapterin</h3>
+        <div class="seo-grid">
+          <div class="seo-box"><span class="seo-k">Kuvan / Sapropterin (BH<sub>4</sub>) Response</span><span class="seo-v" style="font-size:0.9rem;">{kuv_txt}</span></div>
+          <div class="seo-box"><span class="seo-k">Sepiapterin (Sephience) Clinical Response</span><span class="seo-v" style="font-size:0.9rem;">{sep_txt}</span></div>
+        </div>
+        {watch_ul}
+      </div>"""
+
         # Internal links to other featured variants in the same zone or exon
         peer_links = [
             f'<a class="chip" href="{esc(p["hgvs3"])}.html">{esc(p["hgvs3"])} ({esc(p["var"])})</a>'
@@ -472,7 +511,7 @@ def main() -> None:
           <span style="margin-inline-start:0.5rem;font-size:0.88rem;color:var(--fg-muted);">Exon {d['exon']} &middot; <code>chr12:{d['gstart']:,}-{d['gend']:,}</code> (GRCh38, minus strand) &middot; {esc(d['dom'])}</span>
         </div>
         <div class="header-actions">
-          <a class="btn btn-primary" href="../?variant={esc(v)}">Open in Interactive Atlas</a>
+          <a class="btn btn-primary" href="../?variant={esc(v)}">Open Interactive Atlas &amp; Copy Arztbrief Snippet</a>
           {f'<a class="btn" href="../?variant={esc(v)}&amp;tab=structure">Inspect Residue {d["pos"]} in 3D</a>' if 22 <= d['pos'] <= 450 else ''}
           <a class="btn" target="_blank" rel="noopener" href="{esc(ucsc_link(d['gstart'], d['gend']))}">Open in UCSC Browser</a>
         </div>
@@ -498,7 +537,7 @@ def main() -> None:
         <div class="seo-box"><span class="seo-k">Reference Transcript</span><span class="seo-v"><code>NM_000277.3</code> / <code>NP_000268.1</code></span></div>
       </div>
     </div>
-{cos7_block}{bh4_block}{coexpr_block}{cases_block}
+{lit_summary_block}{cos7_block}{bh4_block}{coexpr_block}{cases_block}
     <div class="card">
       <h3>Related <em>PAH</em> Variants &amp; Exon {d['exon']} Catalog</h3>
       <p style="font-size:0.86rem;margin-top:0;">Browse all {len(by_exon[d['exon']])} theoretical substitutions in <a href="../exons/exon-{d['exon']}.html"><strong>PAH Exon {d['exon']} Complete Catalog</strong></a>, or jump to neighboring benchmarked variants:</p>
