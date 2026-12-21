@@ -894,7 +894,7 @@ def main() -> int:
         p = a.get("pmid")
         if p and p not in pmid_citations:
             au = (a.get("first_author") or "").strip()
-            au_part = f"{au}. " if au else ""
+            au_part = ((au if au.endswith(".") else au + ".") + " ") if au else ""
             doi_part = f" doi:{a['doi']}." if a.get("doi") else ""
             pmid_citations[p] = f"{au_part}{a['title']} {a['journal']}. {a['year']}.{doi_part} PMID: {p} ({a['url']})."
 
