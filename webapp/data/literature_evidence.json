@@ -612,8 +612,8 @@
           "42775060",
           "42942947"
         ],
-        "summary_en": "Clinical improvement under oral sepiapterin (60 mg/kg/day) documented in 3/3 published carriers (Lubout_P1, Lubout_P5, Pinto_P3; PMID 42775060, PMID 42942947).",
-        "summary_de": "Klinisches Ansprechen unter oralem Sepiapterin (60 mg/kg/Tag) bei 3/3 publizierten Trägern dokumentiert (Lubout_P1, Lubout_P5, Pinto_P3; PMID 42775060, PMID 42942947)."
+        "summary_en": "Clinical improvement under oral sepiapterin (60 mg/kg/day) documented in 3/3 published patients (Lubout_P1, Lubout_P5, Pinto_P3; PMID 42775060, PMID 42942947).",
+        "summary_de": "Klinisches Ansprechen unter oralem Sepiapterin (60 mg/kg/Tag) bei 3/3 publizierten Patienten dokumentiert (Lubout_P1, Lubout_P5, Pinto_P3; PMID 42775060, PMID 42942947)."
       },
       "pubmed_watch": [
         {
@@ -2013,8 +2013,8 @@
         "pmids": [
           "42775060"
         ],
-        "summary_en": "Clinical improvement under oral sepiapterin (60 mg/kg/day) documented in 1/1 published carriers (Lubout_P7; PMID 42775060) (compound het p.[Arg241Cys];[Arg261Pro], allele effects not separated).",
-        "summary_de": "Klinisches Ansprechen unter oralem Sepiapterin (60 mg/kg/Tag) bei 1/1 publizierten Trägern dokumentiert (Lubout_P7; PMID 42775060) (compound-heterozygot p.[Arg241Cys];[Arg261Pro], Einzelallel-Effekt nicht getrennt)."
+        "summary_en": "Clinical improvement under oral sepiapterin (60 mg/kg/day) documented in 1/1 published patients (Lubout_P7; PMID 42775060) (compound het p.[Arg241Cys];[Arg261Pro], allele effects not separated).",
+        "summary_de": "Klinisches Ansprechen unter oralem Sepiapterin (60 mg/kg/Tag) bei 1/1 publizierten Patienten dokumentiert (Lubout_P7; PMID 42775060) (compound-heterozygot p.[Arg241Cys];[Arg261Pro], Einzelallel-Effekt nicht getrennt)."
       },
       "pubmed_watch": []
     },
@@ -2384,8 +2384,8 @@
         "pmids": [
           "42775060"
         ],
-        "summary_en": "Clinical improvement under oral sepiapterin (60 mg/kg/day) documented in 1/1 published carriers (Lubout_P7; PMID 42775060) (compound het p.[Arg241Cys];[Arg261Pro], allele effects not separated).",
-        "summary_de": "Klinisches Ansprechen unter oralem Sepiapterin (60 mg/kg/Tag) bei 1/1 publizierten Trägern dokumentiert (Lubout_P7; PMID 42775060) (compound-heterozygot p.[Arg241Cys];[Arg261Pro], Einzelallel-Effekt nicht getrennt)."
+        "summary_en": "Clinical improvement under oral sepiapterin (60 mg/kg/day) documented in 1/1 published patients (Lubout_P7; PMID 42775060) (compound het p.[Arg241Cys];[Arg261Pro], allele effects not separated).",
+        "summary_de": "Klinisches Ansprechen unter oralem Sepiapterin (60 mg/kg/Tag) bei 1/1 publizierten Patienten dokumentiert (Lubout_P7; PMID 42775060) (compound-heterozygot p.[Arg241Cys];[Arg261Pro], Einzelallel-Effekt nicht getrennt)."
       },
       "pubmed_watch": []
     },
@@ -2426,8 +2426,8 @@
           "42775060",
           "42942947"
         ],
-        "summary_en": "Clinical improvement under oral sepiapterin (60 mg/kg/day) documented in 3/3 published carriers (Lubout_P2, Pinto_P1, Pinto_P5; PMID 42775060, PMID 42942947).",
-        "summary_de": "Klinisches Ansprechen unter oralem Sepiapterin (60 mg/kg/Tag) bei 3/3 publizierten Trägern dokumentiert (Lubout_P2, Pinto_P1, Pinto_P5; PMID 42775060, PMID 42942947)."
+        "summary_en": "Clinical improvement under oral sepiapterin (60 mg/kg/day) documented in 3/3 published patients (Lubout_P2, Pinto_P1, Pinto_P5; PMID 42775060, PMID 42942947).",
+        "summary_de": "Klinisches Ansprechen unter oralem Sepiapterin (60 mg/kg/Tag) bei 3/3 publizierten Patienten dokumentiert (Lubout_P2, Pinto_P1, Pinto_P5; PMID 42775060, PMID 42942947)."
       },
       "pubmed_watch": [
         {
@@ -2700,24 +2700,24 @@
         "pmids": [
           "42775060"
         ],
-        "summary_en": "Prior sapropterin (Kuvan) nonresponder in Lubout_P4 (with splice null c.1315+1G>A); also nonresponder on sepiapterin (-9% Phe).",
-        "summary_de": "Vorbeschriebener Kuvan-/Sapropterin-Nonresponder in Lubout_P4 (mit c.1315+1G>A); ebenfalls kein ausreichendes Ansprechen auf Sepiapterin (-9 % Phe; PMID 42775060)."
+        "summary_en": "Prior sapropterin (Kuvan) nonresponder in Lubout_P4 (in trans with splice variant c.1315+1G>A; single compound-heterozygous case does not isolate allele effect).",
+        "summary_de": "Vorbeschriebener Kuvan-/Sapropterin-Nonresponder in Lubout_P4 (in trans mit Spleißvariante c.1315+1G>A; Einzelverlauf erlaubt keine isolierte Aussage über p.Tyr277Asp; PMID 42775060)."
       },
       "sepiapterin": {
-        "status": "No",
-        "status_de": "Nein",
-        "responders_n": 0,
+        "status": "Protocol-Met / Target Missed",
+        "status_de": "Protokoll erfüllt / Zielwert verfehlt",
+        "responders_n": null,
         "total_n": 1,
-        "cases_label": "No (0/1 published case)",
-        "cases_label_de": "Nein (0/1 publizierter Fall)",
+        "cases_label": "1 published case (protocol >=15% vs. screening; month-1 mean 658 > 360 umol/L)",
+        "cases_label_de": "1 publizierter Fall (Protokoll >=15 % vs. Screening; Monatsmittel 658 > 360 µmol/L)",
         "case_ids": [
           "Lubout_P4"
         ],
         "pmids": [
           "42775060"
         ],
-        "summary_en": "0/1 clinical sepiapterin responder (Lubout_P4: blood Phe 720 -> 658 umol/L, -9%, paired with splice null c.1315+1G>A).",
-        "summary_de": "0/1 klinischer Sepiapterin-Responder (Lubout_P4: Blut-Phe 720 auf 658 µmol/L, -9 %, in trans mit c.1315+1G>A; PMID 42775060)."
+        "summary_en": "Single published patient (Lubout_P4, in trans with splice variant c.1315+1G>A; PMID 42775060): central-laboratory blood Phe fell >=15% versus screening (meeting the APHENITY protocol responder criterion, Table 2 footnote e), whereas month-1 mean Phe (658 +/- 117 umol/L) was 9% below the prior-year mean (720 +/- 93 umol/L) and remained above the 360 umol/L clinical target. A single compound-heterozygous course does not establish an isolated allele effect for p.Tyr277Asp.",
+        "summary_de": "Einzelner publizierter Fall (Lubout_P4, in trans mit Spleißvariante c.1315+1G>A; PMID 42775060): Im Zentrallabor sank das Blutphenylalanin gegenüber dem Screening um mindestens 15 % (Ansprechkriterium nach Studienprotokoll erfüllt, Tabelle 2 Fußnote e). Der Mittelwert im ersten Monat lag mit 658 ± 117 µmol/L rund 9 % unter dem Vorjahresmittel von 720 ± 93 µmol/L und über dem Zielwert von 360 µmol/L. Ein einzelner compound-heterozygoter Verlauf erlaubt keine isolierte Aussage über p.Tyr277Asp."
       },
       "pubmed_watch": []
     },
@@ -3197,8 +3197,8 @@
         "pmids": [
           "42942947"
         ],
-        "summary_en": "Clinical improvement under oral sepiapterin (60 mg/kg/day) documented in 1/1 published carriers (Pinto_P2; PMID 42942947) (compound het p.[Ala309Val];[Glu368Gly], allele effects not separated).",
-        "summary_de": "Klinisches Ansprechen unter oralem Sepiapterin (60 mg/kg/Tag) bei 1/1 publizierten Trägern dokumentiert (Pinto_P2; PMID 42942947) (compound-heterozygot p.[Ala309Val];[Glu368Gly], Einzelallel-Effekt nicht getrennt)."
+        "summary_en": "Clinical improvement under oral sepiapterin (60 mg/kg/day) documented in 1/1 published patients (Pinto_P2; PMID 42942947) (compound het p.[Ala309Val];[Glu368Gly], allele effects not separated).",
+        "summary_de": "Klinisches Ansprechen unter oralem Sepiapterin (60 mg/kg/Tag) bei 1/1 publizierten Patienten dokumentiert (Pinto_P2; PMID 42942947) (compound-heterozygot p.[Ala309Val];[Glu368Gly], Einzelallel-Effekt nicht getrennt)."
       },
       "pubmed_watch": [
         {
@@ -3596,8 +3596,8 @@
           "42775060",
           "42942947"
         ],
-        "summary_en": "Clinical improvement under oral sepiapterin (60 mg/kg/day) documented in 2/2 published carriers (Lubout_P8, Pinto_P7; PMID 42775060, PMID 42942947) (improved clinically despite negative fixed-75-uM COS-7 cell assay: -5.35 pp).",
-        "summary_de": "Klinisches Ansprechen unter oralem Sepiapterin (60 mg/kg/Tag) bei 2/2 publizierten Trägern dokumentiert (Lubout_P8, Pinto_P7; PMID 42775060, PMID 42942947) (klinisch klares Ansprechen trotz negativem Fix-75-µM-COS-7-Zellassay: -5,35 pp)."
+        "summary_en": "Clinical improvement under oral sepiapterin (60 mg/kg/day) documented in 2/2 published patients (Lubout_P8, Pinto_P7; PMID 42775060, PMID 42942947) (improved clinically despite negative fixed-75-uM COS-7 cell assay: -5.35 pp).",
+        "summary_de": "Klinisches Ansprechen unter oralem Sepiapterin (60 mg/kg/Tag) bei 2/2 publizierten Patienten dokumentiert (Lubout_P8, Pinto_P7; PMID 42775060, PMID 42942947) (klinisch klares Ansprechen trotz negativem Fix-75-µM-COS-7-Zellassay: -5,35 pp)."
       },
       "pubmed_watch": []
     },
@@ -3808,8 +3808,8 @@
         "pmids": [
           "42942947"
         ],
-        "summary_en": "Clinical improvement under oral sepiapterin (60 mg/kg/day) documented in 1/1 published carriers (Pinto_P2; PMID 42942947) (compound het p.[Ala309Val];[Glu368Gly], allele effects not separated).",
-        "summary_de": "Klinisches Ansprechen unter oralem Sepiapterin (60 mg/kg/Tag) bei 1/1 publizierten Trägern dokumentiert (Pinto_P2; PMID 42942947) (compound-heterozygot p.[Ala309Val];[Glu368Gly], Einzelallel-Effekt nicht getrennt)."
+        "summary_en": "Clinical improvement under oral sepiapterin (60 mg/kg/day) documented in 1/1 published patients (Pinto_P2; PMID 42942947) (compound het p.[Ala309Val];[Glu368Gly], allele effects not separated).",
+        "summary_de": "Klinisches Ansprechen unter oralem Sepiapterin (60 mg/kg/Tag) bei 1/1 publizierten Patienten dokumentiert (Pinto_P2; PMID 42942947) (compound-heterozygot p.[Ala309Val];[Glu368Gly], Einzelallel-Effekt nicht getrennt)."
       },
       "pubmed_watch": []
     },
@@ -4318,8 +4318,8 @@
         "pmids": [
           "42942947"
         ],
-        "summary_en": "Clinical improvement under oral sepiapterin (60 mg/kg/day) documented in 2/2 published carriers (Pinto_P4, Pinto_P6; PMID 42942947) (both siblings were prior sapropterin/Kuvan nonresponders, paired with p.Arg408Trp).",
-        "summary_de": "Klinisches Ansprechen unter oralem Sepiapterin (60 mg/kg/Tag) bei 2/2 publizierten Trägern dokumentiert (Pinto_P4, Pinto_P6; PMID 42942947) (beide Geschwister waren zuvor Kuvan-/Sapropterin-Nonresponder, gepaart mit p.Arg408Trp)."
+        "summary_en": "Clinical improvement under oral sepiapterin (60 mg/kg/day) documented in 2/2 published patients (Pinto_P4, Pinto_P6; PMID 42942947) (both siblings were prior sapropterin/Kuvan nonresponders, paired with p.Arg408Trp).",
+        "summary_de": "Klinisches Ansprechen unter oralem Sepiapterin (60 mg/kg/Tag) bei 2/2 publizierten Patienten dokumentiert (Pinto_P4, Pinto_P6; PMID 42942947) (beide Geschwister waren zuvor Kuvan-/Sapropterin-Nonresponder, gepaart mit p.Arg408Trp)."
       },
       "pubmed_watch": []
     },
@@ -4360,8 +4360,8 @@
         "pmids": [
           "42942947"
         ],
-        "summary_en": "p.Arg408Trp is a severe Zone III hinge allele (APV 0.0, COS-7 +0.33 pp). All 4 published sepiapterin-treated carriers (Pinto_P4/P5/P6/P7) improved clinically in trans with a residual-activity partner allele (p.Arg408Gln, p.Arg261Gln, or p.Leu348Val).",
-        "summary_de": "p.Arg408Trp ist ein schweres Zone-III-Allel (APV 0,0; COS-7 +0,33 pp). Alle 4 publizierten Sepiapterin-Träger (Pinto_P4/P5/P6/P7) zeigten ein klinisches Ansprechen in Kombination mit einem Partnerallel mit Restaktivität (p.Arg408Gln, p.Arg261Gln oder p.Leu348Val; PMID 42942947)."
+        "summary_en": "p.Arg408Trp is a severe Zone III hinge allele (APV 0.0, COS-7 +0.33 pp). All 4 published sepiapterin-treated patients (Pinto_P4/P5/P6/P7) improved clinically in trans with a residual-activity partner allele (p.Arg408Gln, p.Arg261Gln, or p.Leu348Val).",
+        "summary_de": "p.Arg408Trp ist ein schweres Zone-III-Allel (APV 0,0; COS-7 +0,33 pp). Alle 4 publizierten Patienten unter Sepiapterin (Pinto_P4/P5/P6/P7) zeigten ein klinisches Ansprechen in Kombination mit einem Partnerallel mit Restaktivität (p.Arg408Gln, p.Arg261Gln oder p.Leu348Val; PMID 42942947)."
       },
       "pubmed_watch": [
         {
@@ -4521,8 +4521,8 @@
         "pmids": [
           "42775060"
         ],
-        "summary_en": "Clinical improvement under oral sepiapterin (60 mg/kg/day) documented in 1/1 published carriers (Lubout_P6; PMID 42775060).",
-        "summary_de": "Klinisches Ansprechen unter oralem Sepiapterin (60 mg/kg/Tag) bei 1/1 publizierten Trägern dokumentiert (Lubout_P6; PMID 42775060)."
+        "summary_en": "Clinical improvement under oral sepiapterin (60 mg/kg/day) documented in 1/1 published patients (Lubout_P6; PMID 42775060).",
+        "summary_de": "Klinisches Ansprechen unter oralem Sepiapterin (60 mg/kg/Tag) bei 1/1 publizierten Patienten dokumentiert (Lubout_P6; PMID 42775060)."
       },
       "pubmed_watch": [
         {

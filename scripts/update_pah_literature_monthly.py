@@ -366,8 +366,8 @@ GUNDOROVA_SUBPOP_NOTES: Dict[str, dict] = {
         "cases_label_de": "0/1 Kuvan-/Sapropterin-Responder (mit c.1315+1G>A)",
         "subpop": None,
         "pmids": ["42775060"],
-        "summary_en": "Prior sapropterin (Kuvan) nonresponder in Lubout_P4 (with splice null c.1315+1G>A); also nonresponder on sepiapterin (-9% Phe).",
-        "summary_de": "Vorbeschriebener Kuvan-/Sapropterin-Nonresponder in Lubout_P4 (mit c.1315+1G>A); ebenfalls kein ausreichendes Ansprechen auf Sepiapterin (-9 % Phe; PMID 42775060).",
+        "summary_en": "Prior sapropterin (Kuvan) nonresponder in Lubout_P4 (in trans with splice variant c.1315+1G>A; single compound-heterozygous case does not isolate allele effect).",
+        "summary_de": "Vorbeschriebener Kuvan-/Sapropterin-Nonresponder in Lubout_P4 (in trans mit Spleißvariante c.1315+1G>A; Einzelverlauf erlaubt keine isolierte Aussage über p.Tyr277Asp; PMID 42775060).",
     },
 }
 
@@ -659,8 +659,8 @@ def build_curated_variant_evidence(wt_seq: str) -> Dict[str, dict]:
         })
         case_ids = [c["id"] for c in clist]
         n_total = len(clist)
-        # Clinically Lubout_P4 (p.Tyr277Asp / splice null, -9% Phe) did not respond;
-        # all other 13 missense-bearing patients achieved >=30% Phe drop or major dietary protein liberalization.
+        # Lubout_P4 (p.Tyr277Asp / c.1315+1G>A) met the APHENITY central-lab protocol threshold (>=15% Phe drop vs. screening)
+        # while month-1 mean Phe (658 +/- 117 umol/L) was 9% below prior-year mean (720 +/- 93) and above the 360 umol/L target.
         responders = [c for c in clist if c["id"] != "Lubout_P4"]
         n_resp = len(responders)
 
@@ -675,8 +675,21 @@ def build_curated_variant_evidence(wt_seq: str) -> Dict[str, dict]:
                 "cases_label_de": "Schweres Allel (APV 0,0); 4/4 Compound-Het-Fälle besserten sich über Partnerallel",
                 "case_ids": case_ids,
                 "pmids": pmids,
-                "summary_en": "p.Arg408Trp is a severe Zone III hinge allele (APV 0.0, COS-7 +0.33 pp). All 4 published sepiapterin-treated carriers (Pinto_P4/P5/P6/P7) improved clinically in trans with a residual-activity partner allele (p.Arg408Gln, p.Arg261Gln, or p.Leu348Val).",
-                "summary_de": "p.Arg408Trp ist ein schweres Zone-III-Allel (APV 0,0; COS-7 +0,33 pp). Alle 4 publizierten Sepiapterin-Träger (Pinto_P4/P5/P6/P7) zeigten ein klinisches Ansprechen in Kombination mit einem Partnerallel mit Restaktivität (p.Arg408Gln, p.Arg261Gln oder p.Leu348Val; PMID 42942947).",
+                "summary_en": "p.Arg408Trp is a severe Zone III hinge allele (APV 0.0, COS-7 +0.33 pp). All 4 published sepiapterin-treated patients (Pinto_P4/P5/P6/P7) improved clinically in trans with a residual-activity partner allele (p.Arg408Gln, p.Arg261Gln, or p.Leu348Val).",
+                "summary_de": "p.Arg408Trp ist ein schweres Zone-III-Allel (APV 0,0; COS-7 +0,33 pp). Alle 4 publizierten Patienten unter Sepiapterin (Pinto_P4/P5/P6/P7) zeigten ein klinisches Ansprechen in Kombination mit einem Partnerallel mit Restaktivität (p.Arg408Gln, p.Arg261Gln oder p.Leu348Val; PMID 42942947).",
+            }
+        elif var == "Y277D":
+            rec["sepiapterin"] = {
+                "status": "Protocol-Met / Target Missed",
+                "status_de": "Protokoll erfüllt / Zielwert verfehlt",
+                "responders_n": None,
+                "total_n": n_total,
+                "cases_label": "1 published case (protocol >=15% vs. screening; month-1 mean 658 > 360 umol/L)",
+                "cases_label_de": "1 publizierter Fall (Protokoll >=15 % vs. Screening; Monatsmittel 658 > 360 µmol/L)",
+                "case_ids": case_ids,
+                "pmids": pmids,
+                "summary_en": "Single published patient (Lubout_P4, in trans with splice variant c.1315+1G>A; PMID 42775060): central-laboratory blood Phe fell >=15% versus screening (meeting the APHENITY protocol responder criterion, Table 2 footnote e), whereas month-1 mean Phe (658 +/- 117 umol/L) was 9% below the prior-year mean (720 +/- 93 umol/L) and remained above the 360 umol/L clinical target. A single compound-heterozygous course does not establish an isolated allele effect for p.Tyr277Asp.",
+                "summary_de": "Einzelner publizierter Fall (Lubout_P4, in trans mit Spleißvariante c.1315+1G>A; PMID 42775060): Im Zentrallabor sank das Blutphenylalanin gegenüber dem Screening um mindestens 15 % (Ansprechkriterium nach Studienprotokoll erfüllt, Tabelle 2 Fußnote e). Der Mittelwert im ersten Monat lag mit 658 ± 117 µmol/L rund 9 % unter dem Vorjahresmittel von 720 ± 93 µmol/L und über dem Zielwert von 360 µmol/L. Ein einzelner compound-heterozygoter Verlauf erlaubt keine isolierte Aussage über p.Tyr277Asp.",
             }
         elif n_resp == 0:
             rec["sepiapterin"] = {
@@ -688,8 +701,8 @@ def build_curated_variant_evidence(wt_seq: str) -> Dict[str, dict]:
                 "cases_label_de": f"Nein (0/{n_total} publizierter Fall)",
                 "case_ids": case_ids,
                 "pmids": pmids,
-                "summary_en": f"0/{n_total} clinical sepiapterin responder ({', '.join(case_ids)}: blood Phe 720 -> 658 umol/L, -9%, paired with splice null c.1315+1G>A).",
-                "summary_de": f"0/{n_total} klinischer Sepiapterin-Responder ({', '.join(case_ids)}: Blut-Phe 720 auf 658 µmol/L, -9 %, in trans mit c.1315+1G>A; PMID 42775060).",
+                "summary_en": f"0/{n_total} clinical sepiapterin responder ({', '.join(case_ids)}).",
+                "summary_de": f"0/{n_total} klinischer Sepiapterin-Responder ({', '.join(case_ids)}).",
             }
         else:
             comp_note_en = ""
@@ -716,8 +729,8 @@ def build_curated_variant_evidence(wt_seq: str) -> Dict[str, dict]:
                 "cases_label_de": f"Ja ({n_resp}/{n_total} {'publizierter Fall' if n_total == 1 else 'publizierte Fälle'})",
                 "case_ids": case_ids,
                 "pmids": pmids,
-                "summary_en": f"Clinical improvement under oral sepiapterin (60 mg/kg/day) documented in {n_resp}/{n_total} published carriers ({', '.join(case_ids)}; {pmid_str}){comp_note_en}.",
-                "summary_de": f"Klinisches Ansprechen unter oralem Sepiapterin (60 mg/kg/Tag) bei {n_resp}/{n_total} publizierten Trägern dokumentiert ({', '.join(case_ids)}; {pmid_str}){comp_note_de}.",
+                "summary_en": f"Clinical improvement under oral sepiapterin (60 mg/kg/day) documented in {n_resp}/{n_total} published patients ({', '.join(case_ids)}; {pmid_str}){comp_note_en}.",
+                "summary_de": f"Klinisches Ansprechen unter oralem Sepiapterin (60 mg/kg/Tag) bei {n_resp}/{n_total} publizierten Patienten dokumentiert ({', '.join(case_ids)}; {pmid_str}){comp_note_de}.",
             }
 
     return variants

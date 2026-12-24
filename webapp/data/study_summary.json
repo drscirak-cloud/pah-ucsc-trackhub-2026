@@ -31,7 +31,7 @@
     "n_variants": 16,
     "total_carriers": 2881,
     "BIOPKU_APV": {
-      "spearman_rho": 0.9435,
+      "spearman_rho": 0.943469,
       "spearman_p": 4.257e-08,
       "auroc_ge50": 1.0,
       "auroc_ge30": 0.975

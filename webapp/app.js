@@ -28,7 +28,7 @@
       patientExplain:
         "This change sits in the immediate structural shell around the BH4 binding pocket. Published fixed-cofactor COS-7 cell assays detected no responders here (0/10), yet clinical experience shows clear benefit in patients carrying variants such as p.Leu348Val.",
       expertExplain:
-        "Proximal pocket shell (8.0 < d_Ligand <= 12.0 A or d_Fe <= 10.0 A). 0/10 tested COS-7 variants reached >= +2.0 pp at 20 uM sepiapterin, while clinical BH4/sepiapterin responses occur (e.g. p.Leu348Val: 32.2% BIOPKU BH4 rate across 90 carriers, both Lubout_P8 and Pinto_P7 improved clinically)."
+        "Proximal pocket shell (8.0 < d_Ligand <= 12.0 A or d_Fe <= 10.0 A). 0/10 tested COS-7 variants reached >= +2.0 pp at 20 uM sepiapterin, while clinical BH4/sepiapterin responses occur (e.g. p.Leu348Val: 32.2% BIOPKU BH4 rate across 90 tested patients, both Lubout_P8 and Pinto_P7 improved clinically)."
     },
     Zone_IIA: {
       short: "Zone IIA",
@@ -247,7 +247,9 @@
     let txt = s.status;
     if (s.status === "Trans-Partner Only") {
       txt = `Partner-dep. (${s.responders_n}/${s.total_n} comp-het)`;
-    } else if (s.total_n !== null) {
+    } else if (s.status === "Protocol-Met / Target Missed") {
+      txt = `Protocol >=15% / >360 uM (n=${s.total_n})`;
+    } else if (s.total_n !== null && s.responders_n !== null) {
       txt = `${s.status} (${s.responders_n}/${s.total_n} ${s.total_n === 1 ? "case" : "cases"})`;
     }
     return `<span class="zone-pill ${cls}">${esc(txt)}</span>`;
