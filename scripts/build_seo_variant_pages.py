@@ -55,30 +55,30 @@ EXON_COORDS: Dict[int, Tuple[int, int, str]] = {
 ZONE_META: Dict[str, Dict[str, str]] = {
     "Zone_IA": {
         "short": "Zone IA",
-        "patient": "Inner Cofactor Pocket (<= 8 A)",
-        "expert": "Zone IA (<= 8.0 A from BH4)",
+        "patient": "Inner Cofactor Pocket (<= 8 A, BH4/Fe)",
+        "expert": "Zone IA (BH4 or Fe(II) <= 8.0 A)",
         "cls": "z-ia",
         "patient_explain": (
-            "This change sits directly inside the tetrahydrobiopterin (BH4) cofactor and catalytic iron pocket. "
+            "This change sits directly inside the tetrahydrobiopterin (BH4) cofactor and catalytic iron pocket (<= 8 A from BH4 or catalytic iron). "
             "In published COS-7 cell assays using a fixed 75 uM BH4 measurement buffer, none of the variants in this shell gained activity (0/9). "
             "Patients with variants close to the cofactor pocket can still benefit clinically from oral sepiapterin or BH4, so a negative cell assay does not exclude clinical response."
         ),
         "expert_explain": (
-            "Inner catalytic pocket shell (d_Ligand <= 8.0 A from the 17-atom bound BH4 ring in PDB 6HYC BIOMOLECULE 1). "
+            "Inner catalytic pocket shell (d_Ligand <= 8.0 A from the 17-atom bound BH4 ring or d_Fe <= 8.0 A from catalytic Fe(II) in PDB 6HYC BIOMOLECULE 1). "
             "Zero of nine tested COS-7 variants met >= +2.0 percentage points at 20 uM sepiapterin, whereas fixed 75 uM exogenous BH4 lysates can mask intracellular cofactor-saturation gains."
         ),
     },
     "Zone_IB": {
         "short": "Zone IB",
-        "patient": "Near Cofactor Pocket (8-12 A)",
-        "expert": "Zone IB (8.0-12.0 A from BH4 or <= 10.0 A from Fe)",
+        "patient": "Near Cofactor Pocket (8-12 A, BH4/Fe)",
+        "expert": "Zone IB (outside Zone IA, BH4 or Fe(II) <= 12.0 A)",
         "cls": "z-ib",
         "patient_explain": (
-            "This change sits in the immediate structural shell surrounding the BH4 cofactor binding pocket. "
+            "This change sits in the immediate structural shell surrounding the BH4 cofactor and catalytic iron pocket (outside Zone IA, within 12 A of BH4 or iron). "
             "Fixed-cofactor COS-7 cell tests detected no responders in this region (0/10), yet clinical reports document blood phenylalanine reductions in patients carrying Zone IB variants such as p.Leu348Val."
         ),
         "expert_explain": (
-            "Proximal cofactor shell (8.0 < d_Ligand <= 12.0 A or d_Fe <= 10.0 A). "
+            "Proximal cofactor shell (outside Zone IA, d_Ligand <= 12.0 A from 17-atom bound BH4 or d_Fe <= 12.0 A from catalytic Fe(II) in PDB 6HYC BIOMOLECULE 1). "
             "Zero of ten tested COS-7 variants responded (>= +2.0 pp at 20 uM sepiapterin), while clinical BH4 and sepiapterin responses occur (for example p.Leu348Val: 32.2% BIOPKU BH4 rate across 90 carriers, and clinical improvement in both reported sepiapterin-treated carriers)."
         ),
     },

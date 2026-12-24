@@ -10,25 +10,25 @@
   const ZONE_META = {
     Zone_IA: {
       short: "Zone IA",
-      patientLabel: "Inner Cofactor Pocket (<= 8 A)",
-      expertLabel: "Zone IA (<= 8 A)",
+      patientLabel: "Inner Cofactor Pocket (<= 8 A, BH4/Fe)",
+      expertLabel: "Zone IA (BH4 or Fe <= 8 A)",
       cls: "z-ia",
       color: "#BC3C29",
       patientExplain:
-        "This change sits directly inside the BH4 cofactor and iron pocket. In published COS-7 cell tests using a fixed BH4 level, none of the variants here gained activity (0/9). However, patients with variants close to the pocket can still respond clinically to sepiapterin or BH4, so a negative lab result never rules out a clinical trial.",
+        "This change sits directly inside the BH4 cofactor and catalytic iron pocket (<= 8 A from BH4 or iron). In published COS-7 cell tests using a fixed BH4 level, none of the variants here gained activity (0/9). However, patients with variants close to the pocket can still respond clinically to sepiapterin or BH4, so a negative lab result never rules out a clinical trial.",
       expertExplain:
-        "Inner catalytic pocket shell (d_Ligand <= 8.0 A from 17-atom bound BH4). 0/9 tested COS-7 variants met >= +2.0 pp at 20 uM sepiapterin (e.g. p.Ile306Val is clinically BH4-responsive in BIOPKU activity profiles despite negative fixed-75-uM COS-7 lysate gain)."
+        "Inner catalytic pocket shell (d_Ligand <= 8.0 A from 17-atom bound BH4 or d_Fe <= 8.0 A from catalytic Fe(II)). 0/9 tested COS-7 variants met >= +2.0 pp at 20 uM sepiapterin (e.g. p.Ile306Val is clinically BH4-responsive in BIOPKU activity profiles despite negative fixed-75-uM COS-7 lysate gain)."
     },
     Zone_IB: {
       short: "Zone IB",
-      patientLabel: "Near Cofactor Pocket (8-12 A)",
-      expertLabel: "Zone IB (8-12 A)",
+      patientLabel: "Near Cofactor Pocket (8-12 A, BH4/Fe)",
+      expertLabel: "Zone IB (outside IA, BH4/Fe <= 12 A)",
       cls: "z-ib",
       color: "#D95F02",
       patientExplain:
-        "This change sits in the immediate structural shell around the BH4 binding pocket. Published fixed-cofactor COS-7 cell assays detected no responders here (0/10), yet clinical experience shows clear benefit in patients carrying variants such as p.Leu348Val.",
+        "This change sits in the immediate structural shell around the BH4 cofactor and catalytic iron pocket (outside Zone IA, within 12 A of BH4 or iron). Published fixed-cofactor COS-7 cell assays detected no responders here (0/10), yet clinical experience shows clear benefit in patients carrying variants such as p.Leu348Val.",
       expertExplain:
-        "Proximal pocket shell (8.0 < d_Ligand <= 12.0 A or d_Fe <= 10.0 A). 0/10 tested COS-7 variants reached >= +2.0 pp at 20 uM sepiapterin, while clinical BH4/sepiapterin responses occur (e.g. p.Leu348Val: 32.2% BIOPKU BH4 rate across 90 tested patients, both Lubout_P8 and Pinto_P7 improved clinically)."
+        "Proximal pocket shell (outside Zone IA, d_Ligand <= 12.0 A from 17-atom bound BH4 or d_Fe <= 12.0 A from catalytic Fe(II)). 0/10 tested COS-7 variants reached >= +2.0 pp at 20 uM sepiapterin, while clinical BH4/sepiapterin responses occur (e.g. p.Leu348Val: 32.2% BIOPKU BH4 rate across 90 tested patients, both Lubout_P8 and Pinto_P7 improved clinically)."
     },
     Zone_IIA: {
       short: "Zone IIA",
@@ -306,10 +306,10 @@
     // 1. Structural mapping citation (PDB 6HYC, Flydal et al. 2019 + this atlas)
     const rStruct = d.dLig !== null ? addPmid("31118288") : null;
     const distDe = d.dLig !== null
-      ? `d_Ligand = ${fmt(d.dLig, 2)} Å zum BH4-Kofaktor (${zm.short}, ${d.dom}, Exon ${d.exon}) [${rStruct}]`
+      ? `d_Ligand = ${fmt(d.dLig, 2)} Å zu BH4 / d_Fe = ${fmt(d.dFe, 2)} Å zu Fe(II) (${zm.short}, ${d.dom}, Exon ${d.exon}) [${rStruct}]`
       : `sequenzbasierte Endregion ohne Kristallkoordinaten (${zm.short}, ${d.dom}, Exon ${d.exon})`;
     const distEn = d.dLig !== null
-      ? `d_Ligand = ${fmt(d.dLig, 2)} A from bound BH4 (${zm.short}, ${d.dom}, Exon ${d.exon}) [${rStruct}]`
+      ? `d_Ligand = ${fmt(d.dLig, 2)} A from BH4 / d_Fe = ${fmt(d.dFe, 2)} A from Fe(II) (${zm.short}, ${d.dom}, Exon ${d.exon}) [${rStruct}]`
       : `sequence-only terminal region (${zm.short}, ${d.dom}, Exon ${d.exon})`;
 
     // 2. BIOPKU APV citation (if variant has BIOPKU APV)

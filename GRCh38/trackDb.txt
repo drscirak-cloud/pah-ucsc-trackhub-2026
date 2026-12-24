@@ -1,7 +1,7 @@
 track PAH_Domains_and_3Zone_Architecture
 bigDataUrl PAH_Domains_and_3Zone_Architecture_GRCh38.bb
 shortLabel PAH Zones & Domains
-longLabel PAH Domains, Active-Site Landmarks & Three-Zone Structural Atlas (Crimson <=8A IA, Orange 8-12A IB, Navy ACT IIA, Teal Interface IIB, Slate IIC, Dark Amber Core/Hinge III)
+longLabel PAH Domains, Active-Site Landmarks & Three-Zone Structural Atlas (Crimson <=8A BH4/Fe IA, Orange 8-12A BH4/Fe IB, Navy ACT IIA, Teal Interface IIB, Slate IIC, Dark Amber Core/Hinge III)
 type bigBed 9
 itemRgb on
 visibility pack
