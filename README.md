@@ -8,7 +8,7 @@
 
 This open academic portal accompanies the study:
 
-> **Cirak S.** *Three-Dimensional Cofactor Proximity Outperforms Allelic Phenotype Value in Cellular Sepiapterin Assays While Tetramer Controls Expose Chain Bias in Phenylketonuria* (2026). Division of Neuropediatrics, Metabolic Medicine, and Social Pediatric Center (SPZ), Department of Pediatrics and Adolescent Medicine, Ulm University Medical Center, Ulm, Germany; German Center for Child and Adolescent Health (DZKJ), partner site Ulm.
+> **Cirak S.** *Cofactor-Pocket Geometry in the Phenylalanine Hydroxylase Holo-Tetramer Governs Sepiapterin Engagement and Variant Responsiveness in Phenylketonuria* (2026). Division of Neuropediatrics, Metabolic Medicine, and Social Pediatric Center (SPZ), Department of Pediatrics and Adolescent Medicine, Ulm University Medical Center, Ulm, Germany; German Center for Child and Adolescent Health (DZKJ), partner site Ulm.
 
 ### Dual-Audience Design
 - **Patients & Clinicians View (Plain Language):** Simplified variant search across all 8,569 possible *PAH* missense variants (`8,588` entries including 19 Met1 start-loss substitutions), plain-English explanation of 3D location relative to the BH4 cofactor pocket, summary of published cellular and clinical data, and clear clinical guidance explaining why negative single-point cellular assays do not exclude clinical benefit.
