@@ -1,9 +1,9 @@
 {
   "schema_version": "1.1",
   "license": "CC BY-NC-SA 4.0 (Academic & Non-Commercial Research Use Only)",
-  "generated_utc": "2026-12-21T12:53:22Z",
-  "generated_date": "2026-12-21",
-  "next_scheduled_utc": "2027-01-01T06:00:00Z",
+  "generated_utc": "2027-01-01T14:45:26Z",
+  "generated_date": "2027-01-01",
+  "next_scheduled_utc": "2027-02-01T06:00:00Z",
   "schedule_cron": "0 6 1 * * (Monthly, 1st of every month at 06:00 UTC via GitHub Actions)",
   "sources": [
     "NCBI PubMed E-utilities (https://pubmed.ncbi.nlm.nih.gov/)",
@@ -23,7 +23,7 @@
     "automated_feed_papers": 75,
     "automated_feed_sep_papers": 37,
     "automated_feed_bh4_papers": 69,
-    "variants_with_automated_pubmed_mentions": 39,
+    "variants_with_automated_pubmed_mentions": 43,
     "new_pmids_this_run": 0
   },
   "pmid_citations": {
@@ -851,7 +851,18 @@
       "biopku_cdna": "c.292T>G",
       "kuvan_bh4": null,
       "sepiapterin": null,
-      "pubmed_watch": []
+      "pubmed_watch": [
+        {
+          "pmid": "26322415",
+          "year": "2015",
+          "journal": "",
+          "title": "Correlation between genotype and the tetrahydrobiopterin-responsive phenotype in Chinese patients with phenylketonuria.",
+          "drug_tags": [
+            "Kuvan / Sapropterin (BH4)"
+          ],
+          "url": "https://pubmed.ncbi.nlm.nih.gov/26322415/"
+        }
+      ]
     },
     "D101N": {
       "var": "D101N",
@@ -2016,7 +2027,18 @@
         "summary_en": "Clinical improvement under oral sepiapterin (60 mg/kg/day) documented in 1/1 published patients (Lubout_P7; PMID 42775060) (compound het p.[Arg241Cys];[Arg261Pro], allele effects not separated).",
         "summary_de": "Klinisches Ansprechen unter oralem Sepiapterin (60 mg/kg/Tag) bei 1/1 publizierten Patienten dokumentiert (Lubout_P7; PMID 42775060) (compound-heterozygot p.[Arg241Cys];[Arg261Pro], Einzelallel-Effekt nicht getrennt)."
       },
-      "pubmed_watch": []
+      "pubmed_watch": [
+        {
+          "pmid": "26322415",
+          "year": "2015",
+          "journal": "",
+          "title": "Correlation between genotype and the tetrahydrobiopterin-responsive phenotype in Chinese patients with phenylketonuria.",
+          "drug_tags": [
+            "Kuvan / Sapropterin (BH4)"
+          ],
+          "url": "https://pubmed.ncbi.nlm.nih.gov/26322415/"
+        }
+      ]
     },
     "R241H": {
       "var": "R241H",
@@ -3428,7 +3450,18 @@
       "biopku_cdna": "c.964G>A",
       "kuvan_bh4": null,
       "sepiapterin": null,
-      "pubmed_watch": []
+      "pubmed_watch": [
+        {
+          "pmid": "26322415",
+          "year": "2015",
+          "journal": "",
+          "title": "Correlation between genotype and the tetrahydrobiopterin-responsive phenotype in Chinese patients with phenylketonuria.",
+          "drug_tags": [
+            "Kuvan / Sapropterin (BH4)"
+          ],
+          "url": "https://pubmed.ncbi.nlm.nih.gov/26322415/"
+        }
+      ]
     },
     "I324N": {
       "var": "I324N",
@@ -4630,7 +4663,18 @@
       "biopku_cdna": "c.1256A>G",
       "kuvan_bh4": null,
       "sepiapterin": null,
-      "pubmed_watch": []
+      "pubmed_watch": [
+        {
+          "pmid": "26322415",
+          "year": "2015",
+          "journal": "",
+          "title": "Correlation between genotype and the tetrahydrobiopterin-responsive phenotype in Chinese patients with phenylketonuria.",
+          "drug_tags": [
+            "Kuvan / Sapropterin (BH4)"
+          ],
+          "url": "https://pubmed.ncbi.nlm.nih.gov/26322415/"
+        }
+      ]
     },
     "I421T": {
       "var": "I421T",
@@ -4740,7 +4784,7 @@
       "pmcid": "",
       "doi": "10.1016/j.dmd.2026.100430",
       "year": "2026",
-      "pubdate": "2026 Nov",
+      "pubdate": "2026 Dec",
       "first_author": "Ma J et al.",
       "journal": "Drug Metab Dispos",
       "title": "Absorption, distribution, metabolism, and excretion of sepiapterin, a natural precursor of tetrahydrobiopterin.",
@@ -4774,7 +4818,7 @@
     },
     {
       "pmid": "43012090",
-      "pmcid": "",
+      "pmcid": "PMC13916550",
       "doi": "10.57264/cer-2026-0115",
       "year": "2026",
       "pubdate": "2026 Dec",
