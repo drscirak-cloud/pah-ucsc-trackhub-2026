@@ -1,5 +1,6 @@
 # PAH 3D Cofactor Proximity Atlas & UCSC Track Hub (GRCh38/hg38)
 
+**Preprint (Research Square):** https://doi.org/10.21203/rs.3.rs-12240552/v1 ([Europe PMC PPR1404373](https://europepmc.org/article/PPR/PPR1404373))  
 **Live Interactive Web Portal:** https://drscirak-cloud.github.io/pah-ucsc-trackhub-2026/  
 **UCSC Genome Browser Track Hub:** `https://drscirak-cloud.github.io/pah-ucsc-trackhub-2026/hub.txt`  
 **Reference Transcript:** Human *PAH* MANE Select `NM_000277.3` / `ENST00000553106.6` / `NP_000268.1` / `UniProt P00439` (`chr12:102,836,889-102,958,410`, minus strand, 13 exons, 452 residues)

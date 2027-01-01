@@ -21,3 +21,14 @@ keywords:
   - UCSC Track Hub
   - GRCh38
   - variant atlas
+preferred-citation:
+  type: article
+  title: "Cofactor-Pocket Geometry in the Phenylalanine Hydroxylase Holo-Tetramer Governs Sepiapterin Engagement and Variant Responsiveness in Phenylketonuria"
+  authors:
+    - family-names: Cirak
+      given-names: Sebahattin
+      orcid: "https://orcid.org/0009-0001-1011-2618"
+  year: 2026
+  journal: "Research Square"
+  doi: "10.21203/rs.3.rs-12240552/v1"
+  url: "https://doi.org/10.21203/rs.3.rs-12240552/v1"
